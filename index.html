@@ -1,0 +1,4503 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#040406" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>ATELIER NOIR — Spatial Classical Oil Painting Gallery</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23040406'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23d4b26f'/%3E%3C/svg%3E" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --void: #040406;
+      --gold: #d4b26f;
+      --ink: #f5f5f7;
+      --ink-muted: #a1a1a8;
+      --ink-subtle: #71717a;
+      --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
+      --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
+      --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
+      --frame-url: url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Cornice_veneziana_secolo_XVII.jpg/960px-Cornice_veneziana_secolo_XVII.jpg');
+      --frame-slice: 16.2% 13.3% 16.0% 13.8%;
+      --frame-width: clamp(26px, 3.2vw, 44px);
+      --frame-clip: inset(3px);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--void);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .font-serif-display {
+      font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+      letter-spacing: -0.015em;
+    }
+
+    /* Calm dark wall for Gallery & About Us */
+    .spatial-wall {
+      background:
+        radial-gradient(ellipse 65% 42% at 50% 0%, rgba(255, 255, 255, 0.055) 0%, rgba(212, 178, 111, 0.04) 36%, rgba(4, 4, 6, 0) 72%),
+        var(--void);
+    }
+
+    /* Showroom & Full Screen clean solid dark background */
+    .spatial-showroom-wall {
+      position: relative;
+      isolation: isolate;
+      overflow-x: clip;
+      background: var(--void);
+    }
+
+    .showroom-content-shell {
+      position: relative;
+      z-index: 2;
+    }
+
+    .showroom-stage {
+      position: relative;
+      isolation: isolate;
+    }
+
+    .showroom-stage > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Apple VisionOS Floating Glass Window with specular rim highlight */
+    .vision-glass {
+      position: relative;
+      background: linear-gradient(155deg, rgba(58, 58, 66, 0.42) 0%, rgba(26, 26, 32, 0.58) 52%, rgba(16, 16, 21, 0.72) 100%);
+      backdrop-filter: saturate(190%) blur(34px);
+      -webkit-backdrop-filter: saturate(190%) blur(34px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 34px 80px rgba(0, 0, 0, 0.72),
+        0 6px 20px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 1px 0 0 rgba(255, 255, 255, 0.1),
+        inset 0 -1px 0 rgba(255, 255, 255, 0.05);
+    }
+
+    /* Tactile press feedback for interactive controls and cards */
+    .pressable {
+      transition: scale 140ms var(--ease-out-quint), background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pressable:active {
+      scale: 0.97;
+    }
+
+    .vision-card {
+      background: linear-gradient(160deg, rgba(44, 44, 52, 0.36) 0%, rgba(18, 18, 24, 0.62) 100%);
+      backdrop-filter: saturate(170%) blur(24px);
+      -webkit-backdrop-filter: saturate(170%) blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      box-shadow:
+        0 20px 48px rgba(0, 0, 0, 0.52),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+      will-change: transform;
+      transition:
+        transform 260ms var(--ease-out-quint),
+        scale 140ms var(--ease-out-quint),
+        border-color 200ms ease,
+        box-shadow 200ms ease;
+    }
+
+    .vision-card:active {
+      scale: 0.97;
+    }
+
+    .vision-card img {
+      will-change: transform;
+      transition: transform 280ms var(--ease-out-quint);
+    }
+
+    .hero-img-zoom {
+      will-change: transform;
+      transition: transform 280ms var(--ease-out-quint);
+    }
+
+    /* Hover lifts and image zooms gated to devices with true hover + fine pointer */
+    @media (hover: hover) and (pointer: fine) {
+      .vision-card:hover {
+        border-color: rgba(255, 255, 255, 0.24);
+        box-shadow:
+          0 28px 60px rgba(0, 0, 0, 0.68),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
+        transform: translateY(-4px);
+      }
+
+      .vision-card:hover img {
+        transform: scale(1.04);
+      }
+
+      .hero-trigger:hover .hero-img-zoom {
+        transform: scale(1.03);
+      }
+    }
+
+    /* First-load hero fade-in */
+    .hero-entrance {
+      animation: heroFadeIn 260ms var(--ease-out-quint) both;
+    }
+
+    @keyframes heroFadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    /* Staggered card entrance used only when filtering/searching */
+    .card-filter-enter {
+      animation: cardRiseIn 220ms var(--ease-out-quint) both;
+      animation-delay: calc(var(--stagger-i, 0) * 30ms);
+    }
+
+    @keyframes cardRiseIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* VisionOS circular icon button */
+    .vision-circle-btn {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      transition:
+        scale 140ms var(--ease-out-quint),
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease,
+        box-shadow 180ms ease;
+    }
+
+    .vision-circle-btn:active {
+      scale: 0.97;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .vision-circle-btn:hover {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.28);
+      }
+    }
+
+    .vision-circle-btn[aria-pressed="true"] {
+      background: rgba(245, 245, 247, 0.94);
+      color: #040406;
+      border-color: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 0 22px rgba(255, 255, 255, 0.24);
+    }
+
+    .spotlight-input {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      transition: background-color 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .spotlight-input:focus-within {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(255, 255, 255, 0.32);
+      box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.08);
+    }
+
+    /* Flush Antique Carved Gold Museum Frame + Crisp Physical Wall Cast Shadows */
+    .frame-shadow-wrap {
+      display: inline-block;
+      line-height: 0;
+      font-size: 0;
+      padding: 0;
+      margin: 0;
+      max-width: 100%;
+      will-change: transform;
+      filter:
+        drop-shadow(0 18px 14px rgba(0, 0, 0, 0.96))
+        drop-shadow(12px 24px 18px rgba(0, 0, 0, 0.92))
+        drop-shadow(-8px 20px 16px rgba(0, 0, 0, 0.86))
+        drop-shadow(0 46px 38px rgba(0, 0, 0, 0.94));
+    }
+
+    .baroque-png-frame {
+      display: inline-block;
+      line-height: 0;
+      font-size: 0;
+      padding: 0;
+      margin: 0;
+      border-style: solid;
+      border-color: #7c6230;
+      border-width: var(--frame-width, clamp(26px, 3.2vw, 44px));
+      border-image-source: var(--frame-url);
+      border-image-slice: var(--frame-slice, 16.2% 13.3% 16.0% 13.8%);
+      border-image-width: 1;
+      border-image-outset: 0;
+      border-image-repeat: stretch;
+      background: #090807;
+      position: relative;
+      clip-path: var(--frame-clip, inset(3px));
+    }
+
+    /* Subtle top-down directional halogen sheen across the carved gold frame molding */
+    .baroque-png-frame::after {
+      content: "";
+      position: absolute;
+      inset: calc(-1 * var(--frame-width, clamp(26px, 3.2vw, 44px)));
+      pointer-events: none;
+      z-index: 5;
+      background: linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.13) 0%,
+        rgba(255, 255, 255, 0.03) 18%,
+        rgba(0, 0, 0, 0) 48%,
+        rgba(0, 0, 0, 0.24) 100%
+      );
+      mix-blend-mode: soft-light;
+    }
+
+    /* Compact VisionOS Frosted Glass Frame Popover (origin-aware scale from trigger button) */
+    .frame-popover {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform-origin: bottom center;
+      transform: translateX(-50%) scale(0.95);
+      min-width: 184px;
+      padding: 6px;
+      border-radius: 18px;
+      background: linear-gradient(155deg, rgba(48, 48, 56, 0.92) 0%, rgba(16, 16, 22, 0.96) 100%);
+      backdrop-filter: saturate(190%) blur(28px);
+      -webkit-backdrop-filter: saturate(190%) blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.82),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      will-change: transform, opacity;
+      transition:
+        opacity 145ms var(--ease-out-quint),
+        transform 145ms var(--ease-out-quint);
+    }
+
+    .frame-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) scale(1);
+      transition:
+        opacity 180ms var(--ease-out-quint),
+        transform 180ms var(--ease-out-quint);
+    }
+
+    .museum-canvas-well {
+      position: relative;
+      display: block;
+      line-height: 0;
+      font-size: 0;
+      padding: 0;
+      margin: 0;
+      overflow: hidden;
+      background: #070709;
+    }
+
+    /* Deep inner rabbet shadow + gentle top-lit gallery edge vignette on the canvas */
+    .museum-canvas-well::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 88% 82% at 50% 42%, rgba(255, 255, 255, 0.025) 0%, rgba(0, 0, 0, 0) 58%, rgba(0, 0, 0, 0.22) 100%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(0, 0, 0, 0) 26%, rgba(0, 0, 0, 0.11) 100%);
+      box-shadow:
+        inset 0 0 22px rgba(0, 0, 0, 0.88),
+        inset 0 4px 12px rgba(0, 0, 0, 0.76),
+        inset 0 0 0 1px rgba(0, 0, 0, 0.65);
+      z-index: 3;
+    }
+
+    .showroom-painting-img {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: min(62vh, 580px);
+      object-fit: contain;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    /* Interactive VisionOS Optical Magnifier Lens */
+    .museum-canvas-well.magnifier-active {
+      cursor: none;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    .museum-canvas-well.magnifier-active .showroom-painting-img {
+      -webkit-touch-callout: none;
+    }
+
+    .museum-canvas-well.magnifier-active #hover-zones-layer {
+      pointer-events: none;
+    }
+
+    .magnifier-lens {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 172px;
+      height: 172px;
+      border-radius: 9999px;
+      pointer-events: none;
+      z-index: 80;
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.95);
+      background-repeat: no-repeat;
+      background-color: #060608;
+      border: 1.5px solid rgba(255, 255, 255, 0.36);
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.78),
+        0 0 0 5px rgba(255, 255, 255, 0.05),
+        inset 0 0 18px rgba(0, 0, 0, 0.42),
+        inset 0 1px 1px rgba(255, 255, 255, 0.35);
+      will-change: transform, opacity;
+      transition:
+        opacity 160ms var(--ease-out-quint),
+        transform 160ms var(--ease-out-quint);
+    }
+
+    @media (max-width: 639px) {
+      .magnifier-lens {
+        width: 156px;
+        height: 156px;
+      }
+    }
+
+    .magnifier-lens::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 28% 22%, rgba(255, 255, 255, 0.16) 0%, transparent 44%);
+      pointer-events: none;
+    }
+
+    .magnifier-lens.visible {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Pure Dark-Room Full Screen Painting Mode */
+    html:fullscreen,
+    html:-webkit-full-screen {
+      background-color: var(--void);
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    html:fullscreen::backdrop,
+    html:-webkit-full-screen::backdrop {
+      background-color: var(--void);
+    }
+
+    body.fullscreen-painting-mode {
+      overflow: hidden;
+    }
+
+    body.fullscreen-painting-mode header {
+      display: none;
+    }
+
+    body.fullscreen-painting-mode #view-showroom {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      width: 100vw;
+      width: 100dvw;
+      height: 100vh;
+      height: 100dvh;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--void);
+      touch-action: none;
+    }
+
+    body.fullscreen-painting-mode #view-showroom > .showroom-content-shell {
+      max-width: 100%;
+      width: 100%;
+      height: 100%;
+      padding: clamp(36px, 6vh, 62px) 24px clamp(68px, 10vh, 88px) 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.fullscreen-painting-mode #showroom-inspector-aside,
+    body.fullscreen-painting-mode #museum-placard,
+    body.fullscreen-painting-mode #showroom-hint,
+    body.fullscreen-painting-mode #frame-picker-wrap {
+      display: none;
+    }
+
+    body.fullscreen-painting-mode #showroom-grid {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      height: 100%;
+      gap: 0;
+    }
+
+    body.fullscreen-painting-mode #showroom-stage {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.fullscreen-painting-mode .showroom-painting-img {
+      max-height: calc(100dvh - 2 * var(--frame-width, 38px) - 74px);
+      max-width: calc(100dvw - 2 * var(--frame-width, 38px) - 42px);
+    }
+
+    body.fullscreen-painting-mode #showroom-placard-bar {
+      position: fixed;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      margin-top: 0;
+      width: fit-content;
+      z-index: 70;
+    }
+
+    body.fullscreen-painting-mode #showroom-tool-btns {
+      gap: 10px;
+    }
+
+    /* Level 2 Full-Bleed Fill Button: shown only inside Full Screen */
+    #fullscreen-fill-btn {
+      display: none;
+    }
+
+    body.fullscreen-painting-mode #fullscreen-fill-btn {
+      display: inline-flex;
+    }
+
+    /* Level 2 Full-Bleed Edge-to-Edge Painting Mode (enters true OS Full Screen) */
+    body.fullscreen-painting-mode.fullscreen-fill-mode #view-showroom > .showroom-content-shell {
+      padding: 0;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode .frame-shadow-wrap {
+      filter: none;
+      width: 100vw;
+      width: 100dvw;
+      height: 100vh;
+      height: 100dvh;
+      max-width: none;
+      display: block;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode .baroque-png-frame {
+      display: block;
+      width: 100vw;
+      width: 100dvw;
+      height: 100vh;
+      height: 100dvh;
+      border-width: 0;
+      border-image-source: none;
+      clip-path: none;
+      background: #040406;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode .baroque-png-frame::after {
+      display: none;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode .museum-canvas-well {
+      width: 100vw;
+      width: 100dvw;
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #040406;
+      touch-action: none;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode .museum-canvas-well::after {
+      display: none;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode .museum-canvas-well.can-pan:not(.magnifier-active) {
+      cursor: grab;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode .museum-canvas-well.can-pan.is-panning:not(.magnifier-active) {
+      cursor: grabbing;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode #hover-zones-layer {
+      pointer-events: none;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode .showroom-painting-img {
+      max-width: none;
+      max-height: none;
+      flex-shrink: 0;
+      object-fit: fill;
+      transform-origin: center center;
+      will-change: transform;
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode .showroom-painting-img.is-zoom-animating {
+      transition: transform 240ms var(--ease-out-quint);
+    }
+
+    /* YouTube-style brief top-center frosted zoom pill */
+    .fs-zoom-badge {
+      position: fixed;
+      top: calc(22px + env(safe-area-inset-top, 0px));
+      left: 0;
+      right: 0;
+      margin-inline: auto;
+      width: fit-content;
+      z-index: 75;
+      pointer-events: none;
+      padding: 6px 14px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      font-variant-numeric: tabular-nums;
+      color: rgba(245, 245, 247, 0.94);
+      background: rgba(12, 12, 18, 0.72);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(-6px) scale(0.95);
+      will-change: transform, opacity;
+      transition:
+        opacity 180ms var(--ease-out-quint),
+        transform 180ms var(--ease-out-quint);
+    }
+
+    .fs-zoom-badge.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode #showroom-placard-bar {
+      will-change: transform, opacity;
+      transition:
+        opacity 240ms var(--ease-out-quint),
+        transform 240ms var(--ease-out-quint);
+    }
+
+    body.fullscreen-painting-mode.fullscreen-fill-mode #showroom-placard-bar.fs-controls-idle {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+    }
+
+    /* Invisible hover/tap zones: zero pins blocking the painting */
+    .hover-zone {
+      position: absolute;
+      z-index: 4;
+      cursor: pointer;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      outline: none;
+    }
+
+    .hover-zone:focus-visible {
+      outline: 2px solid rgba(255, 255, 255, 0.75);
+      outline-offset: -2px;
+    }
+
+    /* VisionOS Circular Optical-Loupe Detail Cutout */
+    .loupe-ring {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: #09090d;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow:
+        0 18px 42px rgba(0, 0, 0, 0.65),
+        inset 0 0 22px rgba(0, 0, 0, 0.45),
+        0 0 0 6px rgba(255, 255, 255, 0.04);
+    }
+
+    @media (min-width: 640px) {
+      .loupe-ring {
+        width: 204px;
+        height: 204px;
+      }
+    }
+
+    .loupe-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform, opacity;
+      transition:
+        transform 240ms var(--ease-out-quint),
+        opacity 200ms var(--ease-out-quint);
+    }
+
+    .loupe-glass-sheen {
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 30% 22%, rgba(255, 255, 255, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at center, transparent 62%, rgba(0, 0, 0, 0.5) 100%);
+    }
+
+    /* Progress dots that morph smoothly into an active pill with 44px touch hitboxes */
+    .detail-dot {
+      position: relative;
+      height: 6px;
+      width: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.25);
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+      transition:
+        width 220ms var(--ease-out-quint),
+        background-color 180ms ease,
+        scale 140ms var(--ease-out-quint);
+    }
+
+    .detail-dot::before {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-width: 28px;
+      min-height: 44px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .detail-dot:active {
+      scale: 0.92;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .detail-dot:not(.is-active):hover {
+        background: rgba(255, 255, 255, 0.52);
+      }
+    }
+
+    .detail-dot.is-active {
+      width: 24px;
+      background: #f5f5f7;
+    }
+
+    /* Instant override for keyboard-triggered actions */
+    .no-motion,
+    .no-motion * {
+      transition-duration: 0ms !important;
+      animation-duration: 0ms !important;
+    }
+
+    /* Soft 240ms page fade for Gallery, Showroom, and About Us */
+    .view-fade-fallback {
+      animation: viewSimpleFade 240ms var(--ease-out-quint) both;
+    }
+
+    @keyframes viewSimpleFade {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .view-panel:focus {
+      outline: none;
+    }
+
+    /* Reduced-motion preference: simple fades only, no zooms, glides, slides, or scales */
+    @media (prefers-reduced-motion: reduce) {
+      .pressable,
+      .pressable:active,
+      .vision-circle-btn,
+      .vision-circle-btn:active,
+      .vision-card,
+      .vision-card:active,
+      .detail-dot,
+      .detail-dot:active {
+        scale: 1;
+        transform: none;
+      }
+
+      .vision-card,
+      .vision-card img,
+      .hero-img-zoom {
+        transition: border-color 160ms ease, box-shadow 160ms ease;
+      }
+
+      .vision-card:hover,
+      .vision-card:hover img,
+      .hero-trigger:hover .hero-img-zoom {
+        transform: none;
+      }
+
+      .card-filter-enter {
+        animation: heroFadeIn 160ms ease-out both;
+        animation-delay: 0ms;
+      }
+
+      .hero-entrance {
+        animation: heroFadeIn 180ms ease-out both;
+      }
+
+      .frame-popover {
+        transform: translateX(-50%);
+        transition: opacity 160ms ease-out;
+      }
+
+      .frame-popover.open {
+        transform: translateX(-50%);
+        transition: opacity 160ms ease-out;
+      }
+
+      .magnifier-lens {
+        transform: translate(-50%, -50%);
+        transition: opacity 150ms ease-out;
+      }
+
+      .magnifier-lens.visible {
+        transform: translate(-50%, -50%);
+      }
+
+      .fs-zoom-badge {
+        transform: none;
+        transition: opacity 160ms ease-out;
+      }
+
+      .fs-zoom-badge.visible {
+        transform: none;
+      }
+
+      body.fullscreen-painting-mode.fullscreen-fill-mode #showroom-placard-bar {
+        transition: opacity 180ms ease-out;
+      }
+
+      body.fullscreen-painting-mode.fullscreen-fill-mode #showroom-placard-bar.fs-controls-idle {
+        transform: none;
+      }
+
+      body.fullscreen-painting-mode.fullscreen-fill-mode .showroom-painting-img.is-zoom-animating {
+        transition: none;
+      }
+
+      .loupe-img {
+        transition: opacity 160ms ease-out;
+      }
+
+      .detail-dot {
+        transition: background-color 160ms ease-out;
+      }
+
+      .view-fade-fallback {
+        animation: viewSimpleFade 160ms ease-out both;
+      }
+
+      .music-popover,
+      .music-popover.open {
+        transform: none;
+        transition: opacity 160ms ease-out;
+      }
+
+      .music-icon-btn,
+      .music-icon-btn:active {
+        scale: 1;
+      }
+    }
+
+    /* Ultra-Minimal Header YouTube Audio Controls & VisionOS Dropdown Panel */
+    .music-icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+      border: 0;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: color 160ms ease, scale 140ms var(--ease-out-quint);
+    }
+
+    .music-icon-btn:active {
+      scale: 0.94;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .music-icon-btn:hover {
+        color: var(--ink);
+      }
+    }
+
+    .music-icon-btn.is-active {
+      color: var(--ink);
+    }
+
+    .music-icon-btn.is-gold {
+      color: var(--gold);
+    }
+
+    .music-popover {
+      position: absolute;
+      top: calc(100% + 14px);
+      right: 0;
+      width: min(312px, calc(100vw - 24px));
+      padding: 20px;
+      border-radius: 22px;
+      background: #0d0d12;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 28px 64px rgba(0, 0, 0, 0.88),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      z-index: 55;
+      opacity: 0;
+      pointer-events: none;
+      transform-origin: top right;
+      transform: translateY(-4px) scale(0.95);
+      will-change: transform, opacity;
+      transition:
+        opacity 145ms var(--ease-out-quint),
+        transform 145ms var(--ease-out-quint);
+    }
+
+    .music-popover.open {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+      transition:
+        opacity 180ms var(--ease-out-quint),
+        transform 180ms var(--ease-out-quint);
+    }
+
+    .music-play-ring {
+      width: 48px;
+      height: 48px;
+      border-radius: 9999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      color: var(--ink);
+      cursor: pointer;
+      transition:
+        scale 140ms var(--ease-out-quint),
+        background-color 180ms ease,
+        border-color 180ms ease;
+    }
+
+    .music-play-ring:active {
+      scale: 0.96;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .music-play-ring:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.52);
+      }
+    }
+
+    .music-add-toggle svg {
+      transition: transform 180ms var(--ease-out-quint);
+    }
+
+    .music-add-toggle[aria-expanded="true"] svg {
+      transform: rotate(45deg);
+    }
+
+    .music-add-drawer {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      margin-bottom: 0;
+      pointer-events: none;
+      transition:
+        max-height 200ms var(--ease-out-quint),
+        opacity 180ms var(--ease-out-quint),
+        margin-bottom 200ms var(--ease-out-quint);
+    }
+
+    .music-add-drawer.open {
+      max-height: 68px;
+      opacity: 1;
+      margin-bottom: 12px;
+      pointer-events: auto;
+    }
+
+    .music-track-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      transition: color 160ms ease;
+    }
+
+    .music-track-row:last-child {
+      border-bottom: 0;
+      padding-bottom: 4px;
+    }
+
+    .music-track-num {
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+      width: 18px;
+      flex-shrink: 0;
+      color: #6e6e73;
+      transition: color 160ms ease;
+    }
+
+    .music-track-row.is-current .music-track-num {
+      color: var(--gold);
+    }
+
+    .music-track-remove {
+      opacity: 0.45;
+      transition: opacity 150ms ease, color 150ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .music-track-remove {
+        opacity: 0;
+      }
+      .music-track-row.is-current .music-track-remove {
+        opacity: 0.45;
+      }
+      .music-track-row:hover .music-track-remove,
+      .music-track-remove:focus-visible {
+        opacity: 0.9;
+      }
+      .music-track-remove:hover {
+        color: #ffffff;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .music-play-ring:active {
+        scale: 1;
+      }
+      .music-add-toggle svg {
+        transition: none;
+      }
+      .music-add-drawer {
+        transition: opacity 150ms ease-out;
+      }
+    }
+
+    /* Hidden off-screen YouTube audio host (lives outside header so Full Screen never pauses audio) */
+    .yt-audio-host {
+      position: fixed;
+      bottom: 0;
+      right: 0;
+      width: 1px;
+      height: 1px;
+      opacity: 0.001;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040406;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-[#040406] text-[#f5f5f7] selection:bg-white/20 selection:text-white">
+
+  <!-- Ultra-Minimal Header (Gallery, About Us & Whisper-Thin Audio Controls) -->
+  <header class="sticky top-0 z-40 bg-[#040406]/72 backdrop-blur-2xl border-b border-white/[0.06]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-9 h-16 flex items-center justify-between gap-2.5 sm:gap-4">
+      <button
+        id="brand-home-btn"
+        type="button"
+        class="pressable shrink-0 flex items-center text-left group cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-lg px-1 -mx-1"
+      >
+        <span class="font-serif-display whitespace-nowrap text-[13px] sm:text-base tracking-[0.16em] sm:tracking-[0.24em] uppercase text-[#f5f5f7] group-hover:text-white transition-colors">
+          ATELIER NOIR
+        </span>
+      </button>
+
+      <div class="flex items-center gap-2.5 sm:gap-6 shrink-0">
+        <nav aria-label="Primary" class="flex items-center gap-3.5 sm:gap-8">
+          <button
+            id="nav-gallery"
+            type="button"
+            class="pressable whitespace-nowrap text-xs sm:text-sm tracking-wide transition-colors cursor-pointer py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded"
+          >
+            Gallery
+          </button>
+          <button
+            id="nav-about"
+            type="button"
+            class="pressable whitespace-nowrap text-xs sm:text-sm tracking-wide transition-colors cursor-pointer py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded"
+          >
+            About Us
+          </button>
+        </nav>
+
+        <!-- Whisper-thin YouTube Audio Controls -->
+        <div id="music-header-controls" class="relative flex items-center gap-0.5 sm:gap-1 pl-2.5 sm:pl-4 border-l border-white/[0.12]">
+          <button
+            id="music-header-play-btn"
+            type="button"
+            aria-pressed="false"
+            aria-label="Play ambient music"
+            title="Play Music"
+            class="music-icon-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          >
+            <svg id="music-hdr-icon-play" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M8.5 6.2a.85.85 0 0 1 1.3-.72l8.5 5.8a.85.85 0 0 1 0 1.44l-8.5 5.8a.85.85 0 0 1-1.3-.72V6.2Z"></path>
+            </svg>
+            <svg id="music-hdr-icon-pause" class="w-3.5 h-3.5 hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+            </svg>
+          </button>
+
+          <button
+            id="music-playlist-toggle-btn"
+            type="button"
+            aria-haspopup="dialog"
+            aria-expanded="false"
+            aria-controls="music-popover"
+            aria-label="Show or hide music playlist"
+            title="Music Playlist"
+            class="music-icon-btn focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          >
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15V6"></path>
+              <path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"></path>
+              <path d="M12 12H3"></path>
+              <path d="M16 6H3"></path>
+              <path d="M12 18H3"></path>
+            </svg>
+          </button>
+
+          <!-- Floating Museum Editorial Dropdown Player -->
+          <div
+            id="music-popover"
+            role="dialog"
+            aria-label="Ambient YouTube music player"
+            class="music-popover text-left"
+          >
+            <!-- Top Row: Eyebrow + Subtle '+' Add-Link Toggle -->
+            <div class="flex items-center justify-between gap-2">
+              <p id="music-eyebrow" class="text-[10px] uppercase tracking-[0.22em] text-[#8e8e93] font-medium">Ready</p>
+              <button
+                id="music-add-toggle-btn"
+                type="button"
+                aria-expanded="false"
+                aria-controls="music-add-drawer"
+                aria-label="Add YouTube link"
+                title="Add YouTube Link"
+                class="music-icon-btn music-add-toggle -mr-1.5 w-7 h-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14"></path>
+                  <path d="M5 12h14"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Editorial Serif Track Title + Composer -->
+            <div class="mt-2">
+              <p id="music-now-title" class="font-serif-display text-[22px] text-[#f5f5f7] leading-tight truncate"></p>
+              <p id="music-now-artist" class="text-xs text-[#8e8e93] mt-1 truncate"></p>
+            </div>
+
+            <!-- Symmetrical Transport Row: Shuffle on left, Prev · [Play] · Next dead-center -->
+            <div class="grid grid-cols-[1fr_auto_1fr] items-center my-5">
+              <div class="flex items-center justify-start">
+                <button
+                  id="music-shuffle-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Toggle shuffle"
+                  title="Shuffle"
+                  class="music-icon-btn -ml-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"></path>
+                    <path d="m18 2 4 4-4 4"></path>
+                    <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"></path>
+                    <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"></path>
+                    <path d="m18 14 4 4-4 4"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <div class="flex items-center justify-center gap-4">
+                <button
+                  id="music-prev-btn"
+                  type="button"
+                  aria-label="Previous track"
+                  title="Previous"
+                  class="music-icon-btn text-[#e5e5ea] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="5" y="5" width="2.4" height="14" rx="1"></rect>
+                    <path d="M18.5 5.6v12.8a.9.9 0 0 1-1.38.76l-9.2-6.4a.9.9 0 0 1 0-1.52l9.2-6.4a.9.9 0 0 1 1.38.76Z"></path>
+                  </svg>
+                </button>
+
+                <button
+                  id="music-play-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Play music"
+                  title="Play / Pause"
+                  class="music-play-ring focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  <svg id="music-panel-icon-play" class="w-[18px] h-[18px]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M8.5 6.2a.85.85 0 0 1 1.3-.72l8.5 5.8a.85.85 0 0 1 0 1.44l-8.5 5.8a.85.85 0 0 1-1.3-.72V6.2Z"></path>
+                  </svg>
+                  <svg id="music-panel-icon-pause" class="w-[16px] h-[16px] hidden" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="4.5" width="4" height="15" rx="1"></rect>
+                    <rect x="14" y="4.5" width="4" height="15" rx="1"></rect>
+                  </svg>
+                </button>
+
+                <button
+                  id="music-next-btn"
+                  type="button"
+                  aria-label="Next track"
+                  title="Next"
+                  class="music-icon-btn text-[#e5e5ea] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <rect x="16.6" y="5" width="2.4" height="14" rx="1"></rect>
+                    <path d="M5.5 5.6v12.8a.9.9 0 0 0 1.38.76l9.2-6.4a.9.9 0 0 0 0-1.52l-9.2-6.4a.9.9 0 0 0-1.38.76Z"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <span aria-hidden="true"></span>
+            </div>
+
+            <!-- Collapsible Add YouTube Link Drawer (hidden until '+' is tapped) -->
+            <div id="music-add-drawer" class="music-add-drawer">
+              <form id="music-add-form" class="flex items-center gap-2 border-b border-white/[0.18] pb-2 pt-1">
+                <input
+                  id="music-url-input"
+                  type="text"
+                  inputmode="url"
+                  autocomplete="off"
+                  placeholder="Paste YouTube link…"
+                  aria-label="Paste YouTube link to add to playlist"
+                  class="w-full bg-transparent text-xs text-[#f5f5f7] placeholder-[#71717a] focus:outline-none"
+                />
+                <button
+                  id="music-add-btn"
+                  type="submit"
+                  aria-label="Add YouTube link to playlist"
+                  class="pressable shrink-0 text-[11px] font-medium tracking-wide text-[#d4b26f] hover:text-white px-2 py-0.5 rounded transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+                >
+                  Add
+                </button>
+              </form>
+            </div>
+            <p id="music-status-msg" class="hidden text-[11px] text-[#d4b26f] mb-2.5 leading-snug" role="status" aria-live="polite"></p>
+
+            <!-- Numbered Hairline Playlist -->
+            <div class="border-t border-white/[0.08] pt-1.5">
+              <div id="music-track-list" class="max-h-[196px] overflow-y-auto pr-0.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main id="app-root">
+
+    <!-- ==================== GALLERY VIEW ==================== -->
+    <section id="view-gallery" tabindex="-1" class="view-panel spatial-wall">
+      <!-- Hero: Today's Recommendation -->
+      <div id="hero-section" class="max-w-7xl mx-auto px-5 sm:px-9 pt-3 sm:pt-6 pb-7 sm:pb-8"></div>
+
+      <!-- Spotlight Search + Century Filter Bar -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-9 pb-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
+          <div class="spotlight-input flex items-center gap-3 px-4 py-2.5 rounded-full w-full md:max-w-sm">
+            <svg class="w-4 h-4 text-[#a1a1a8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+            <input
+              id="gallery-search"
+              type="search"
+              placeholder="Search paintings, masters, or movements…"
+              aria-label="Search paintings, masters, or movements"
+              class="w-full bg-transparent text-sm text-[#f5f5f7] placeholder-[#71717a] focus:outline-none"
+            />
+            <button
+              id="clear-search-btn"
+              type="button"
+              aria-label="Clear search"
+              class="pressable hidden text-xs text-[#a1a1a8] hover:text-white px-2 py-0.5 rounded-full bg-white/10 transition-colors cursor-pointer"
+            >
+              Clear
+            </button>
+          </div>
+
+          <div id="century-filters" class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0" role="tablist" aria-label="Filter by century"></div>
+        </div>
+
+        <div class="flex items-center justify-between mt-7 mb-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#a1a1a8] font-medium">Permanent Collection</p>
+            <h2 class="font-serif-display text-2xl sm:text-3xl text-[#f5f5f7] mt-1">Masterpieces Across Centuries</h2>
+          </div>
+          <p id="collection-count" class="text-xs sm:text-sm text-[#a1a1a8] tabular-nums"></p>
+        </div>
+
+        <!-- Paintings Grid -->
+        <div id="paintings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="hidden text-center py-20 vision-glass rounded-[32px] mt-4">
+          <p class="font-serif-display text-2xl text-[#f5f5f7]">No paintings match your search</p>
+          <p class="text-sm text-[#a1a1a8] mt-2">Try searching for Rembrandt, Vermeer, Van Gogh, or reset your filter.</p>
+          <button
+            id="reset-filters-btn"
+            type="button"
+            class="pressable mt-6 px-6 py-2.5 rounded-full text-xs font-medium tracking-wide bg-[#f5f5f7] text-[#040406] hover:bg-white transition-colors cursor-pointer"
+          >
+            Show All Masterpieces
+          </button>
+        </div>
+      </div>
+
+      <footer class="max-w-7xl mx-auto px-5 sm:px-9 py-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#71717a]">
+        <span>ATELIER NOIR · Spatial Dark-Room Archive</span>
+        <span>Public Domain Works via Wikimedia Commons</span>
+      </footer>
+    </section>
+
+    <!-- ==================== ABOUT US VIEW ==================== -->
+    <section id="view-about" tabindex="-1" class="hidden view-panel spatial-wall min-h-[calc(100vh-4rem)]">
+      <div class="max-w-5xl mx-auto px-5 sm:px-9 py-10 sm:py-16">
+        <p class="text-xs uppercase tracking-[0.28em] text-[#a1a1a8] font-medium">About Us</p>
+        <h1 class="font-serif-display text-4xl sm:text-6xl text-[#f5f5f7] mt-4 leading-[1.08]">
+          A spatial dark room for quiet looking,<br class="hidden sm:inline" />
+          without a single pin in the way.
+        </h1>
+        <p class="text-base sm:text-lg text-[#a1a1a8] mt-6 max-w-2xl leading-relaxed">
+          Classical oil paintings were created for candlelight, shadow, and slow contemplation.
+          Most digital archives surround them with bright white chrome, floating pins, and crowded captions.
+          ATELIER NOIR places each canvas under a calm museum spotlight, pairing it with a floating spatial glass
+          loupe so pigment, chiaroscuro, and brushwork command the room.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
+          <article class="vision-glass rounded-[28px] p-7">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#d4b26f]">01 · Dark Void</p>
+            <h2 class="font-serif-display text-2xl text-[#f5f5f7] mt-3">Overhead Museum Spotlight</h2>
+            <p class="text-sm text-[#a1a1a8] mt-3 leading-relaxed">
+              Our #040406 dark-room backdrop reduces glare and lets warm ochres, ultramarine lapis,
+              and carved antique gold breathe with true gallery depth.
+            </p>
+          </article>
+
+          <article class="vision-glass rounded-[28px] p-7">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#d4b26f]">02 · Pin-Free Canvas</p>
+            <h2 class="font-serif-display text-2xl text-[#f5f5f7] mt-3">Unobstructed Masterworks</h2>
+            <p class="text-sm text-[#a1a1a8] mt-3 leading-relaxed">
+              Nothing is ever pinned on top of a painting. Move your cursor naturally across the canvas—or step
+              through chapters—to inspect hidden stories in the floating glass loupe.
+            </p>
+          </article>
+
+          <article class="vision-glass rounded-[28px] p-7">
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#d4b26f]">03 · Optical Focus</p>
+            <h2 class="font-serif-display text-2xl text-[#f5f5f7] mt-3">Circular Loupe Cutouts</h2>
+            <p class="text-sm text-[#a1a1a8] mt-3 leading-relaxed">
+              Every work is paired with a magnified circular optical lens revealing the stories hidden in mirrors,
+              pearls, gestures, and brushwork from the 15th through 19th centuries.
+            </p>
+          </article>
+        </div>
+
+        <div class="vision-glass rounded-[32px] p-8 sm:p-10 mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] text-[#a1a1a8]">Curatorial Note</p>
+            <h3 class="font-serif-display text-2xl sm:text-3xl text-[#f5f5f7] mt-2">
+              Eight defining oil paintings, curated for intimate study.
+            </h3>
+            <p class="text-sm text-[#a1a1a8] mt-2 max-w-xl leading-relaxed">
+              From Jan van Eyck's convex mirror in 1434 to Vincent van Gogh's turbulent cypress in 1889,
+              step into the Showroom to explore each canvas detail by detail.
+            </p>
+          </div>
+          <button
+            id="about-enter-gallery-btn"
+            type="button"
+            class="pressable shrink-0 px-6 py-3 rounded-full text-sm font-medium bg-[#f5f5f7] text-[#040406] hover:bg-white transition-colors cursor-pointer"
+          >
+            Explore the Gallery
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SHOWROOM VIEW (SPATIAL VISIONOS) ==================== -->
+    <section id="view-showroom" tabindex="-1" class="hidden view-panel spatial-showroom-wall min-h-[calc(100vh-4rem)] flex items-center">
+      <div class="showroom-content-shell max-w-[1400px] w-full mx-auto px-5 sm:px-9 py-5 sm:py-7">
+        <div id="showroom-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+          <!-- LEFT: Unobstructed Framed Masterpiece under Overhead Spotlight -->
+          <div id="showroom-stage" class="showroom-stage lg:col-span-7 flex flex-col items-center justify-center min-w-0">
+            <div class="frame-shadow-wrap">
+              <div id="baroque-frame" class="baroque-png-frame">
+                <div id="canvas-well" class="museum-canvas-well">
+                  <img
+                    id="showroom-painting"
+                    src=""
+                    alt=""
+                    class="showroom-painting-img"
+                  />
+                  <!-- Invisible hover/tap zones (zero pins on painting) -->
+                  <div id="hover-zones-layer" class="absolute inset-0 z-[4]"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Subtle Museum Placard + Frame, Magnifier & Full Screen Circular Glass Controls -->
+            <div id="showroom-placard-bar" class="mt-5 w-full max-w-2xl flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-center">
+              <p id="museum-placard" class="text-xs sm:text-sm text-[#a1a1a8] tracking-wide"></p>
+              <div id="showroom-tool-btns" class="flex items-center gap-2">
+                <!-- Small Circular Frame Selector Button + Floating Frosted Popover -->
+                <div id="frame-picker-wrap" class="relative">
+                  <button
+                    id="frame-picker-btn"
+                    type="button"
+                    aria-haspopup="menu"
+                    aria-expanded="false"
+                    aria-controls="frame-popover"
+                    aria-label="Choose museum frame"
+                    title="Choose Frame"
+                    class="vision-circle-btn w-9 h-9 rounded-full inline-flex items-center justify-center text-[#d1d1d6] hover:text-white cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                      <rect x="7" y="7" width="10" height="10" rx="0.5"></rect>
+                      <path d="M3 3l4 4M21 3l-4 4M3 21l4-4M21 21l-4-4"></path>
+                    </svg>
+                  </button>
+                  <div
+                    id="frame-popover"
+                    role="menu"
+                    aria-label="Museum frame styles"
+                    class="frame-popover text-left"
+                  ></div>
+                </div>
+                <button
+                  id="magnifier-toggle-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Toggle magnifier (M)"
+                  title="Magnifier (M)"
+                  class="vision-circle-btn w-9 h-9 rounded-full inline-flex items-center justify-center text-[#d1d1d6] hover:text-white cursor-pointer"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7"></circle>
+                    <path d="m20 20-3.5-3.5"></path>
+                    <path d="M11 8v6"></path>
+                    <path d="M8 11h6"></path>
+                  </svg>
+                </button>
+                <button
+                  id="fullscreen-fill-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Fill entire screen"
+                  title="Fill Screen (Edge-to-Edge)"
+                  class="vision-circle-btn w-9 h-9 rounded-full items-center justify-center text-[#d1d1d6] hover:text-white cursor-pointer"
+                >
+                  <svg id="fs-fill-icon-expand" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path>
+                    <path d="M9 21H3v-6"></path>
+                    <path d="M21 3l-7 7"></path>
+                    <path d="M3 21l7-7"></path>
+                  </svg>
+                  <svg id="fs-fill-icon-framed" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                    <rect x="7" y="7" width="10" height="10" rx="0.5"></rect>
+                  </svg>
+                </button>
+                <button
+                  id="fullscreen-toggle-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-label="Toggle full screen (F)"
+                  title="Full Screen (F)"
+                  class="vision-circle-btn w-9 h-9 rounded-full inline-flex items-center justify-center text-[#d1d1d6] hover:text-white cursor-pointer"
+                >
+                  <svg id="fs-icon-enter" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 3H5a2 2 0 0 0-2 2v3"></path>
+                    <path d="M21 8V5a2 2 0 0 0-2-2h-3"></path>
+                    <path d="M3 16v3a2 2 0 0 0 2 2h3"></path>
+                    <path d="M16 21h3a2 2 0 0 0 2-2v-3"></path>
+                  </svg>
+                  <svg id="fs-icon-exit" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 3v3a2 2 0 0 1-2 2H3"></path>
+                    <path d="M21 8h-3a2 2 0 0 1-2-2V3"></path>
+                    <path d="M3 16h3a2 2 0 0 1 2 2v3"></path>
+                    <path d="M16 21v-3a2 2 0 0 1 2-2h3"></path>
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <p id="showroom-hint" class="mt-1.5 text-[11px] text-[#71717a] text-center">
+              Hover or tap to shift focus · M Magnifier · F Full Screen · ← → Details
+            </p>
+          </div>
+
+          <!-- RIGHT: Floating VisionOS Spatial Glass Inspector with Circular Optical Loupe -->
+          <aside id="showroom-inspector-aside" class="lg:col-span-5 w-full max-w-lg mx-auto lg:max-w-none min-w-0">
+            <div class="vision-glass rounded-[32px] p-6 sm:p-8 flex flex-col">
+              <!-- Centered Top Optical Focus Eyebrow -->
+              <p id="detail-eyebrow" class="text-[11px] uppercase tracking-[0.24em] text-[#a1a1a8] text-center font-medium"></p>
+
+              <!-- Circular Optical-Loupe Zoomed Cutout -->
+              <div class="mt-4 mb-5 flex justify-center">
+                <div class="loupe-ring">
+                  <img
+                    id="cutout-img"
+                    src=""
+                    alt=""
+                    class="loupe-img"
+                  />
+                  <div class="loupe-glass-sheen"></div>
+                </div>
+              </div>
+
+              <!-- Editorial Title + Story + Metadata Pills (paired crossfade/slide unit) -->
+              <div id="detail-copy-block">
+                <div>
+                  <h2 id="detail-title" class="font-serif-display text-2xl sm:text-[30px] text-[#f5f5f7] leading-tight"></h2>
+                  <p id="detail-painting-meta" class="text-xs text-[#a1a1a8] mt-1.5"></p>
+                </div>
+
+                <!-- Curatorial Story -->
+                <p id="detail-story" class="text-sm text-[#d1d1d6] leading-relaxed mt-4"></p>
+
+                <!-- Metadata Pills (Movement · Focal Point · Technique) -->
+                <div class="flex flex-wrap items-center gap-2 mt-5">
+                  <span id="pill-movement" class="px-3 py-1 rounded-lg text-[11px] font-medium bg-white/[0.07] text-[#e5e5ea] border border-white/[0.1]"></span>
+                  <span id="pill-focal" class="px-3 py-1 rounded-lg text-[11px] font-medium bg-white/[0.07] text-[#e5e5ea] border border-white/[0.1]"></span>
+                  <span id="pill-technique" class="px-3 py-1 rounded-lg text-[11px] font-medium bg-white/[0.07] text-[#e5e5ea] border border-white/[0.1]"></span>
+                </div>
+              </div>
+
+              <!-- Bottom Controls: Circular Prev/Next + Counter + Dots -->
+              <div class="flex items-center justify-between gap-3 mt-6 pt-5 border-t border-white/[0.1]">
+                <div class="flex items-center gap-2.5">
+                  <button
+                    id="prev-detail-btn"
+                    type="button"
+                    aria-label="Previous detail"
+                    class="vision-circle-btn w-11 h-11 rounded-full inline-flex items-center justify-center text-[#f5f5f7] cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m15 18-6-6 6-6"></path>
+                    </svg>
+                  </button>
+                  <button
+                    id="next-detail-btn"
+                    type="button"
+                    aria-label="Next detail"
+                    class="vision-circle-btn w-11 h-11 rounded-full inline-flex items-center justify-center text-[#f5f5f7] cursor-pointer"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6"></path>
+                    </svg>
+                  </button>
+                  <span id="detail-counter" class="ml-1.5 text-xs font-medium tabular-nums text-[#a1a1a8]">01 / 04</span>
+                </div>
+
+                <div id="detail-dots" class="flex items-center gap-1.5" role="tablist" aria-label="Painting details"></div>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- YouTube-style brief top-center zoom pill -->
+  <div id="fs-zoom-badge" class="fs-zoom-badge" role="status" aria-live="polite"></div>
+
+  <!-- Viewport-layer optical magnifier lens (floats unclipped above thumb on touch, centered on mouse cursor) -->
+  <div id="magnifier-lens" class="magnifier-lens" aria-hidden="true"></div>
+
+  <!-- Off-screen audio-only YouTube IFrame container (persists across views & Full Screen) -->
+  <div id="yt-audio-host" class="yt-audio-host" aria-hidden="true">
+    <div id="yt-audio-player"></div>
+  </div>
+
+  <script>
+    const MUSEUM_FRAMES = [
+      {
+        id: "baroque",
+        shortLabel: "Baroque",
+        era: "17th-C. Venetian",
+        url: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Cornice_veneziana_secolo_XVII.jpg/960px-Cornice_veneziana_secolo_XVII.jpg",
+        slice: "16.2% 13.3% 16.0% 13.8%",
+        width: "clamp(26px, 3.2vw, 44px)",
+        clip: "inset(3px)"
+      },
+      {
+        id: "salon",
+        shortLabel: "Salon",
+        era: "19th-C. Paris Gold",
+        url: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/93/Lehmann_-_Faustine_L%C3%A9o_-_with_original_frame.jpg/960px-Lehmann_-_Faustine_L%C3%A9o_-_with_original_frame.jpg",
+        slice: "11.0% 11.8% 11.0% 11.8%",
+        width: "clamp(24px, 3.0vw, 40px)",
+        clip: "inset(5px)"
+      },
+      {
+        id: "rosette",
+        shortLabel: "Rosette",
+        era: "1824 Neoclassical",
+        url: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Jacques-louis_david%2C_marte_disarmato_da_venere%2C_1824%2C_picture_frame.png/960px-Jacques-louis_david%2C_marte_disarmato_da_venere%2C_1824%2C_picture_frame.png",
+        slice: "7.1% 7.8% 6.9% 8.0%",
+        width: "clamp(22px, 2.8vw, 38px)",
+        clip: "inset(0px)"
+      }
+    ];
+
+    const FRAME_STORAGE_KEY = "atelier_noir_frame_v1";
+
+    const PAINTINGS = [
+      {
+        id: "night-watch",
+        featured: true,
+        title: "The Night Watch",
+        artist: "Rembrandt van Rijn",
+        year: "1642",
+        century: "16th–17th C.",
+        movement: "Dutch Golden Age",
+        museum: "Rijksmuseum, Amsterdam",
+        dimensions: "363 × 437 cm",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Night_Watch_-_HD.jpg/1280px-The_Night_Watch_-_HD.jpg",
+        imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Night_Watch_-_HD.jpg/3840px-The_Night_Watch_-_HD.jpg",
+        summary: "Captain Frans Banninck Cocq commands his civic guard into motion in a theatrical symphony of shadow, gold brocade, and kinetic light.",
+        details: [
+          {
+            eyebrow: "DETAIL · CHIAROSCURO & COMMAND",
+            title: "Captain Cocq's Shadowed Hand",
+            story: "Stepping forward in stark black and crimson sash, Captain Frans Banninck Cocq gives the order to march. Notice how the shadow of his outstretched left hand falls directly across Lieutenant Ruytenburch's yellow doublet—binding the two commanders in one dramatic shaft of light.",
+            focal: "Center Foreground",
+            technique: "Dramatic Tenebrism",
+            x: 47, y: 58, zoom: 2.9,
+            zone: { left: 36, top: 36, width: 22, height: 48 }
+          },
+          {
+            eyebrow: "DETAIL · MYSTERIOUS EMBLEM",
+            title: "The Golden Girl in the Crowd",
+            story: "Illuminated by an unexplained beam of light, a young girl in a luminous gold gown serves as the company's mascot. Hanging upside-down from her waist is a white chicken—its prominent claws (klauwen) a visual pun on the Kloveniers militia's name.",
+            focal: "Left Midground",
+            technique: "Impasto Gold Glaze",
+            x: 27, y: 55, zoom: 3.5,
+            zone: { left: 18, top: 38, width: 18, height: 38 }
+          },
+          {
+            eyebrow: "DETAIL · HIDDEN SIGNATURE",
+            title: "Rembrandt's Concealed Self-Portrait",
+            story: "Peering over the shoulder of the helmeted guardsman behind the standard-bearer is a single eye and beret—widely believed to be Rembrandt himself slipping quietly into the ranks of Amsterdam's militia.",
+            focal: "Upper Center-Left",
+            technique: "Subtle Scumbling",
+            x: 43, y: 34, zoom: 4.1,
+            zone: { left: 34, top: 18, width: 18, height: 22 }
+          },
+          {
+            eyebrow: "DETAIL · MOTION & SOUND",
+            title: "The Drummer & Barking Dog",
+            story: "At the far right edge, a drummer beats the call to arms while a startled dog barks at his feet. Rembrandt blurs the animal's silhouette into the dark background so the viewer feels the sudden commotion of the parade.",
+            focal: "Lower Right Edge",
+            technique: "Loose Alla Prima",
+            x: 84, y: 72, zoom: 3.1,
+            zone: { left: 72, top: 45, width: 28, height: 50 }
+          }
+        ]
+      },
+      {
+        id: "arnolfini-portrait",
+        title: "The Arnolfini Portrait",
+        artist: "Jan van Eyck",
+        year: "1434",
+        century: "15th C.",
+        movement: "Early Netherlandish",
+        museum: "National Gallery, London",
+        dimensions: "82.2 × 60 cm",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Van_Eyck_-_Arnolfini_Portrait.jpg/1280px-Van_Eyck_-_Arnolfini_Portrait.jpg",
+        imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Van_Eyck_-_Arnolfini_Portrait.jpg/3840px-Van_Eyck_-_Arnolfini_Portrait.jpg",
+        summary: "An astonishing optical tour de force of oil glazes, domestic symbolism, and a convex mirror that pulls the painter himself into the room.",
+        details: [
+          {
+            eyebrow: "DETAIL · OPTICAL ILLUSION",
+            title: "The Convex Mirror & Witnesses",
+            story: "At the exact center of the rear wall, a convex mirror reflects the backs of the couple plus two visitors standing in the doorway—one in red, likely Jan van Eyck himself. Above it, ornate Latin calligraphy declares: 'Jan van Eyck was here, 1434.'",
+            focal: "Center Rear Wall",
+            technique: "Microscopic Glaze",
+            x: 50, y: 46, zoom: 4.4,
+            zone: { left: 40, top: 36, width: 20, height: 22 }
+          },
+          {
+            eyebrow: "DETAIL · SACRED LIGHT",
+            title: "The Single Lit Candle",
+            story: "Though daylight pours through the left window, one lone candle burns in the ornate brass chandelier above Giovanni's side. Art historians read it as the all-seeing presence of Christ—or a poignant memorial flame.",
+            focal: "Upper Center",
+            technique: "Specular Brass Glaze",
+            x: 50, y: 20, zoom: 3.5,
+            zone: { left: 32, top: 4, width: 36, height: 30 }
+          },
+          {
+            eyebrow: "DETAIL · DEVOTION & WEALTH",
+            title: "The Terrier & Discarded Clogs",
+            story: "Between the couple's heavy robes stands a miniature Brussels Griffon—a symbol of loyalty and domestic fidelity. Nearby, wooden pattens lie cast aside, echoing the biblical motif of standing on sacred ground.",
+            focal: "Lower Center",
+            technique: "Hairline Brushwork",
+            x: 50, y: 86, zoom: 3.5,
+            zone: { left: 26, top: 72, width: 48, height: 26 }
+          },
+          {
+            eyebrow: "DETAIL · SOLEMN VOW",
+            title: "Joined Hands & Emerald Drapery",
+            story: "Giovanni raises his right hand in a gesture of oath while gently cradling his bride's hand. Her voluminous green wool gown—gathered at the front in the fashion of wealthy 15th-century Bruges—cascades with luminous fur trim.",
+            focal: "Center Midground",
+            technique: "Translucent Glaze",
+            x: 53, y: 58, zoom: 3.0,
+            zone: { left: 30, top: 48, width: 46, height: 26 }
+          }
+        ]
+      },
+      {
+        id: "girl-with-a-pearl-earring",
+        title: "Girl with a Pearl Earring",
+        artist: "Johannes Vermeer",
+        year: "c. 1665",
+        century: "16th–17th C.",
+        movement: "Dutch Golden Age",
+        museum: "Mauritshuis, The Hague",
+        dimensions: "44.5 × 39 cm",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/1280px-1665_Girl_with_a_Pearl_Earring.jpg",
+        imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/3840px-1665_Girl_with_a_Pearl_Earring.jpg",
+        summary: "An intimate tronie emerging from velvety darkness, defined by a fleeting glance over the shoulder and two breathtaking strokes of lead white.",
+        details: [
+          {
+            eyebrow: "DETAIL · OPTICAL FOCUS",
+            title: "The Impossible Pearl",
+            story: "Look closely and the famous pearl dissolves into just two masterly touches of paint—a crisp highlight catching the window light and a soft reflection of her white collar below. There is no hook or wire holding it in place.",
+            focal: "Lower-Left Cheek",
+            technique: "Lead-White Impasto",
+            x: 36, y: 63, zoom: 4.8,
+            zone: { left: 26, top: 54, width: 20, height: 18 }
+          },
+          {
+            eyebrow: "DETAIL · FLEETING INTIMACY",
+            title: "Parted Lips & Catchlights",
+            story: "Vermeer captures her mid-turn, as if she has just heard you enter the room. Tiny moist specular dots at the corners of her slightly parted lips and eyes give the canvas an uncanny, living presence.",
+            focal: "Center Face",
+            technique: "Sfumato Modeling",
+            x: 49, y: 44, zoom: 3.4,
+            zone: { left: 36, top: 30, width: 32, height: 24 }
+          },
+          {
+            eyebrow: "DETAIL · PRECIOUS PIGMENT",
+            title: "Ultramarine Turban",
+            story: "The vivid blue headscarf was painted with natural ultramarine ground from lapis lazuli—a pigment more expensive than gold in 17th-century Delft—paired with a warm ochre drape falling down her back.",
+            focal: "Upper Crown",
+            technique: "Lapis Lazuli Glaze",
+            x: 62, y: 26, zoom: 2.8,
+            zone: { left: 30, top: 6, width: 54, height: 28 }
+          },
+          {
+            eyebrow: "DETAIL · SILENT DEPTH",
+            title: "The Green-Black Void",
+            story: "What appears today as pure black was originally a deep, translucent dark green glaze made with indigo and weld, creating an atmospheric depth that pushes her warm sunlit profile forward.",
+            focal: "Outer Background",
+            technique: "Resinous Dark Glaze",
+            x: 18, y: 30, zoom: 2.5,
+            zone: { left: 0, top: 0, width: 26, height: 65 }
+          }
+        ]
+      },
+      {
+        id: "starry-night",
+        title: "The Starry Night",
+        artist: "Vincent van Gogh",
+        year: "1889",
+        century: "19th C.",
+        movement: "Post-Impressionism",
+        museum: "Museum of Modern Art, New York",
+        dimensions: "73.7 × 92.1 cm",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Van_Gogh_-_Starry_Night_2.jpg/1280px-Van_Gogh_-_Starry_Night_2.jpg",
+        imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Van_Gogh_-_Starry_Night_2.jpg/3840px-Van_Gogh_-_Starry_Night_2.jpg",
+        summary: "Painted from memory inside the asylum at Saint-Rémy-de-Provence, where swirling currents of cobalt sky meet a quiet imagined village.",
+        details: [
+          {
+            eyebrow: "DETAIL · FLAME OF EARTH",
+            title: "The Towering Cypress",
+            story: "Rising like dark green flames in the left foreground, the cypress tree bridges earth and cosmos. Traditionally linked to cemeteries and eternity, Van Gogh placed it close to the viewer to anchor the turbulent heavens.",
+            focal: "Left Foreground",
+            technique: "Rhythmic Impasto",
+            x: 18, y: 56, zoom: 2.9,
+            zone: { left: 4, top: 18, width: 26, height: 76 }
+          },
+          {
+            eyebrow: "DETAIL · TURBULENT FLOW",
+            title: "The Central Sky Vortex",
+            story: "Interlocking eddies of cobalt blue, ultramarine, and zinc white pulse across the center of the night sky. Physicists have noted that the luminance variations in these swirls remarkably mirror mathematical fluid turbulence.",
+            focal: "Upper Center",
+            technique: "Directional Strokes",
+            x: 52, y: 34, zoom: 3.0,
+            zone: { left: 32, top: 12, width: 42, height: 40 }
+          },
+          {
+            eyebrow: "DETAIL · RADIANT BEACON",
+            title: "The Crescent Moon & Halo",
+            story: "At the top right, a blazing golden crescent moon radiates concentric rings of lemon yellow and chrome orange—blending moonlight with the warmth of a miniature sun.",
+            focal: "Upper Right",
+            technique: "Concentric Halation",
+            x: 86, y: 18, zoom: 3.5,
+            zone: { left: 74, top: 4, width: 24, height: 34 }
+          },
+          {
+            eyebrow: "DETAIL · MEMORY OF HOME",
+            title: "The Dutch-Inspired Spire",
+            story: "Below the rolling Alpilles hills rests a serene village with warm lit windows. Its tall, pointed church steeple did not exist in Saint-Rémy—Van Gogh borrowed it from his memories of his native Brabant in the Netherlands.",
+            focal: "Lower Center-Right",
+            technique: "Structured Contours",
+            x: 56, y: 78, zoom: 3.2,
+            zone: { left: 32, top: 64, width: 58, height: 32 }
+          }
+        ]
+      },
+      {
+        id: "birth-of-venus",
+        title: "The Birth of Venus",
+        artist: "Sandro Botticelli",
+        year: "c. 1485",
+        century: "15th C.",
+        movement: "Early Renaissance",
+        museum: "Uffizi Gallery, Florence",
+        dimensions: "172.5 × 278.5 cm",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1280px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+        imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/3840px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
+        summary: "Classical myth reborn in luminous tempera and gilded contour, as the goddess of love drifts ashore on a scalloped sea shell.",
+        details: [
+          {
+            eyebrow: "DETAIL · IDEALIZED GRACE",
+            title: "Venus's Contrapposto & Gaze",
+            story: "Standing effortlessly atop a giant scallop shell, Venus adopts the classical Venus Pudica pose. Botticelli elongates her neck and slopes her shoulders beyond strict anatomy to achieve lyrical, weightless poise.",
+            focal: "Center Figure",
+            technique: "Tempera & Gold Leaf",
+            x: 50, y: 34, zoom: 3.3,
+            zone: { left: 38, top: 12, width: 24, height: 68 }
+          },
+          {
+            eyebrow: "DETAIL · BREATH OF SPRING",
+            title: "Zephyr & Aura in Flight",
+            story: "Locked in an airy embrace on the left, the west wind Zephyr and the nymph Aura blow gentle streams of breath across the water, showering pink roses—symbols of love's beauty and thorns—around Venus.",
+            focal: "Upper Left",
+            technique: "Flowing Contour",
+            x: 20, y: 36, zoom: 3.0,
+            zone: { left: 4, top: 10, width: 32, height: 55 }
+          },
+          {
+            eyebrow: "DETAIL · WELCOME TO SHORE",
+            title: "Hora of Spring's Floral Cloak",
+            story: "Waiting on the shore at right, one of the Horae rushes forward with a crimson mantle embroidered with daisies, primroses, and olive branches, ready to clothe the newly born goddess.",
+            focal: "Right Foreground",
+            technique: "Botanical Detail",
+            x: 80, y: 50, zoom: 3.0,
+            zone: { left: 66, top: 18, width: 30, height: 70 }
+          },
+          {
+            eyebrow: "DETAIL · MYTHIC VESSEL",
+            title: "The Gilded Scallop Shell",
+            story: "Stylized V-shaped waves ripple across a pale turquoise sea beneath the golden-rimmed shell, echoing medieval tapestry flatness while ushering in Renaissance humanist grace.",
+            focal: "Lower Center",
+            technique: "Shell-Gold Highlights",
+            x: 50, y: 84, zoom: 3.3,
+            zone: { left: 32, top: 74, width: 36, height: 24 }
+          }
+        ]
+      },
+      {
+        id: "wanderer-above-sea-of-fog",
+        title: "Wanderer above the Sea of Fog",
+        artist: "Caspar David Friedrich",
+        year: "c. 1818",
+        century: "19th C.",
+        movement: "German Romanticism",
+        museum: "Kunsthalle Hamburg",
+        dimensions: "94.8 × 74.8 cm",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg/1280px-Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg",
+        imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/a/af/Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg/3840px-Caspar_David_Friedrich_-_Wanderer_above_the_Sea_of_Fog.jpeg",
+        summary: "The quintessential emblem of the Romantic sublime: a solitary figure seen from behind, confronting an infinite, mist-shrouded abyss.",
+        details: [
+          {
+            eyebrow: "DETAIL · RÜCKENFIGUR",
+            title: "The Solitary Observer",
+            story: "By turning the wanderer's back to us, Friedrich invites you to step directly into his dark green overcoat and gaze into the mist through his eyes—experiencing both human mastery and quiet insignificance.",
+            focal: "Center Silhouette",
+            technique: "Backlit Contour",
+            x: 50, y: 36, zoom: 3.1,
+            zone: { left: 36, top: 18, width: 28, height: 48 }
+          },
+          {
+            eyebrow: "DETAIL · THE SUBLIME ABYSS",
+            title: "Billowing Sea of Mist",
+            story: "Translucent layers of pearl grey, slate blue, and pale rose mist swallow the valleys of the Elbe Sandstone Mountains, transforming solid geology into an ocean of uncertainty.",
+            focal: "Midground Horizon",
+            technique: "Atmospheric Scumbling",
+            x: 24, y: 58, zoom: 2.9,
+            zone: { left: 4, top: 44, width: 32, height: 34 }
+          },
+          {
+            eyebrow: "DETAIL · DISTANT PEAKS",
+            title: "Crags Piercing the Cloudbank",
+            story: "Faint silhouettes of distant ridges—composite studies Friedrich sketched in Saxony and Bohemia—emerge like islands from the fog, stretching the eye toward an unreachable horizon.",
+            focal: "Right Horizon",
+            technique: "Aerial Perspective",
+            x: 78, y: 50, zoom: 3.2,
+            zone: { left: 66, top: 38, width: 32, height: 32 }
+          },
+          {
+            eyebrow: "DETAIL · PRECARIOUS FOOTHOLD",
+            title: "The Dark Precipice",
+            story: "The jagged, deep-brown rock outcrop forms a dark triangular anchor at the bottom of the frame, heightening the vertigo of the luminous white void opening just beyond his walking stick.",
+            focal: "Lower Foreground",
+            technique: "Tonal Framing",
+            x: 50, y: 84, zoom: 2.9,
+            zone: { left: 20, top: 68, width: 60, height: 30 }
+          }
+        ]
+      },
+      {
+        id: "las-meninas",
+        title: "Las Meninas",
+        artist: "Diego Velázquez",
+        year: "1656",
+        century: "16th–17th C.",
+        movement: "Spanish Baroque",
+        museum: "Museo del Prado, Madrid",
+        dimensions: "318 × 276 cm",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/1280px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
+        imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/31/Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg/3840px-Las_Meninas%2C_by_Diego_Vel%C3%A1zquez%2C_from_Prado_in_Google_Earth.jpg",
+        summary: "A labyrinth of gazes, mirrors, and courtly light that questions who is truly being painted—and places the viewer in the shoes of the King and Queen.",
+        details: [
+          {
+            eyebrow: "DETAIL · RADIANT CENTER",
+            title: "Infanta Margaret Theresa",
+            story: "Bathed in warm daylight from the right window, the five-year-old princess stands at the luminous core of the composition, flanked by her two kneeling maids of honor (meninas) offering a red clay cup on a silver tray.",
+            focal: "Lower Center",
+            technique: "Fluid Impasto Silk",
+            x: 50, y: 74, zoom: 3.2,
+            zone: { left: 36, top: 58, width: 28, height: 36 }
+          },
+          {
+            eyebrow: "DETAIL · THE ARTIST'S CLAIM",
+            title: "Velázquez at His Giant Canvas",
+            story: "Standing tall behind a monumental stretcher, Velázquez pauses mid-stroke to stare straight out at us. The red Cross of the Order of Santiago on his doublet was added later—marking his hard-won elevation to nobility.",
+            focal: "Left Midground",
+            technique: "Painterly Brushwork",
+            x: 24, y: 54, zoom: 3.3,
+            zone: { left: 10, top: 36, width: 24, height: 42 }
+          },
+          {
+            eyebrow: "DETAIL · ROYAL REFLECTION",
+            title: "King Philip IV & Queen Mariana",
+            story: "Glowing softly on the dim rear wall is a mirror reflecting the blurred figures of the King and Queen—revealing that we, the viewers, are standing in the exact spot where the royal couple is posing.",
+            focal: "Center Rear Wall",
+            technique: "Soft Optical Blur",
+            x: 47, y: 45, zoom: 4.6,
+            zone: { left: 38, top: 36, width: 18, height: 18 }
+          },
+          {
+            eyebrow: "DETAIL · VANISHING POINT",
+            title: "The Chamberlain in the Doorway",
+            story: "At the sunlit staircase in the background, José Nieto Velázquez pauses with one hand on a curtain. Every perspective line in the room converges near his elbow, pulling the eye through layers of real air.",
+            focal: "Right Rear Doorway",
+            technique: "Backlit Silhouette",
+            x: 68, y: 48, zoom: 3.9,
+            zone: { left: 58, top: 36, width: 20, height: 24 }
+          }
+        ]
+      },
+      {
+        id: "impression-sunrise",
+        title: "Impression, Sunrise",
+        artist: "Claude Monet",
+        year: "1872",
+        century: "19th C.",
+        movement: "Impressionism",
+        museum: "Musée Marmottan Monet, Paris",
+        dimensions: "48 × 63 cm",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/1280px-Monet_-_Impression%2C_Sunrise.jpg",
+        imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Monet_-_Impression%2C_Sunrise.jpg/3840px-Monet_-_Impression%2C_Sunrise.jpg",
+        summary: "A rapid dawn sketch of Le Havre harbor whose luminous orange sun gave the entire Impressionist movement its name.",
+        details: [
+          {
+            eyebrow: "DETAIL · PERCEPTUAL LUMINESCENCE",
+            title: "The Equiluminant Sun",
+            story: "The glowing orange sun feels intensely bright, yet in greyscale it has the exact same luminance as the misty blue-grey sky around it—a visual trick that makes the orb appear to shimmer and pulse.",
+            focal: "Upper Center",
+            technique: "Chromatic Contrast",
+            x: 49, y: 34, zoom: 3.5,
+            zone: { left: 36, top: 18, width: 26, height: 28 }
+          },
+          {
+            eyebrow: "DETAIL · BROKEN COLOR",
+            title: "Rippling Reflection on Water",
+            story: "Rather than blending smooth gradients, Monet laid down bold horizontal dashes of vermilion and cadmium orange straight over cool blue-green water, letting the viewer's eye fuse them into dancing light.",
+            focal: "Center Foreground",
+            technique: "Broken Strokes",
+            x: 49, y: 66, zoom: 3.1,
+            zone: { left: 34, top: 50, width: 32, height: 38 }
+          },
+          {
+            eyebrow: "DETAIL · HARBOR SILHOUETTE",
+            title: "The Dark Rowboat",
+            story: "Anchored in the lower center-right, a small dark skiff with two silhouetted figures provides the only sharp tonal contrast in the canvas—giving immediate scale and depth to the vast misty basin.",
+            focal: "Lower Right",
+            technique: "Wet-on-Wet Sketch",
+            x: 64, y: 76, zoom: 3.5,
+            zone: { left: 52, top: 64, width: 28, height: 28 }
+          },
+          {
+            eyebrow: "DETAIL · INDUSTRIAL DAWN",
+            title: "Masts & Smokestacks in Mist",
+            story: "Along the left horizon, clipper masts, cranes, and factory chimneys dissolve into violet morning haze—celebrating modern industrial France with poetic atmosphere rather than academic detail.",
+            focal: "Left Horizon",
+            technique: "Atmospheric Wash",
+            x: 20, y: 42, zoom: 3.1,
+            zone: { left: 4, top: 24, width: 30, height: 38 }
+          }
+        ]
+      }
+    ];
+
+    const CENTURIES = ["All", "15th C.", "16th–17th C.", "19th C."];
+
+    const EASE_OUT_QUINT = "cubic-bezier(0.23, 1, 0.32, 1)";
+
+    function prefersReducedMotion() {
+      return Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    }
+
+    const state = {
+      view: "gallery",
+      search: "",
+      century: "All",
+      activePainting: PAINTINGS[0],
+      activeDetailIndex: 0,
+      activeFrameId: "baroque",
+      framePopoverOpen: false,
+      magnifierActive: false,
+      fullscreenActive: false,
+      fullscreenFill: false,
+      nativeFullscreenEntered: false,
+      fillZoom: 1,
+      coverW: 0,
+      coverH: 0,
+      panX: 0,
+      panY: 0,
+      maxPanX: 0,
+      maxPanY: 0,
+      isPanning: false,
+      panStartX: 0,
+      panStartY: 0,
+      panOriginX: 0,
+      panOriginY: 0,
+      panPointerId: null,
+      panLastX: 0,
+      panLastY: 0,
+      panLastTime: 0,
+      panVelX: 0,
+      panVelY: 0,
+      panRafId: null,
+      fsIdleTimer: null,
+      fsControlsHovered: false,
+      zoomBadgeTimer: null,
+      zoomAnimTimer: null,
+      lastRenderedGridIds: "",
+      flipAnims: [],
+      detailAnims: [],
+      activeViewTransition: null,
+      viewTransitionToken: 0
+    };
+
+    const views = {
+      gallery: document.getElementById("view-gallery"),
+      about: document.getElementById("view-about"),
+      showroom: document.getElementById("view-showroom")
+    };
+
+    const navBtns = {
+      gallery: document.getElementById("nav-gallery"),
+      about: document.getElementById("nav-about")
+    };
+
+    function runInstant(elements, fn) {
+      const list = (Array.isArray(elements) ? elements : [elements]).filter(Boolean);
+      list.forEach((el) => el.classList.add("no-motion"));
+      fn();
+      list.forEach((el) => void el.offsetWidth);
+      requestAnimationFrame(() => {
+        list.forEach((el) => el.classList.remove("no-motion"));
+      });
+    }
+
+    function cancelAnims(list) {
+      while (list.length) {
+        try {
+          list.pop().cancel();
+        } catch (_) {}
+      }
+    }
+
+    function playFlip(el, firstRect, lastRect, options = {}) {
+      if (!el || typeof el.animate !== "function") return;
+      const { duration = 250, reducedFade = true } = options;
+
+      if (prefersReducedMotion()) {
+        if (!reducedFade) return;
+        const anim = el.animate(
+          [{ opacity: 0 }, { opacity: 1 }],
+          { duration: 160, easing: "ease-out" }
+        );
+        state.flipAnims.push(anim);
+        anim.onfinish = () => {
+          const i = state.flipAnims.indexOf(anim);
+          if (i >= 0) state.flipAnims.splice(i, 1);
+        };
+        return;
+      }
+
+      if (!firstRect || !lastRect || firstRect.width < 2 || lastRect.width < 2 || firstRect.height < 2 || lastRect.height < 2) {
+        return;
+      }
+
+      const dx = (firstRect.left + firstRect.width / 2) - (lastRect.left + lastRect.width / 2);
+      const dy = (firstRect.top + firstRect.height / 2) - (lastRect.top + lastRect.height / 2);
+      const sx = Math.max(0.25, Math.min(2.6, firstRect.width / lastRect.width));
+      const sy = Math.max(0.25, Math.min(2.6, firstRect.height / lastRect.height));
+
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(sx - 1) < 0.01 && Math.abs(sy - 1) < 0.01) {
+        return;
+      }
+
+      const anim = el.animate(
+        [
+          { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${sx}, ${sy})` },
+          { transform: "translate3d(0, 0, 0) scale(1, 1)" }
+        ],
+        { duration, easing: EASE_OUT_QUINT }
+      );
+      state.flipAnims.push(anim);
+      const cleanup = () => {
+        const i = state.flipAnims.indexOf(anim);
+        if (i >= 0) state.flipAnims.splice(i, 1);
+      };
+      anim.onfinish = cleanup;
+      anim.oncancel = cleanup;
+    }
+
+    function playFadeIn(el, duration = 200) {
+      if (!el || typeof el.animate !== "function") return;
+      const anim = el.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: prefersReducedMotion() ? 150 : duration, easing: EASE_OUT_QUINT }
+      );
+      state.flipAnims.push(anim);
+      const cleanup = () => {
+        const i = state.flipAnims.indexOf(anim);
+        if (i >= 0) state.flipAnims.splice(i, 1);
+      };
+      anim.onfinish = cleanup;
+      anim.oncancel = cleanup;
+    }
+
+    function runViewTransition(updateDom, options = {}) {
+      const { instant = false, targetView = null } = options;
+
+      updateDom();
+      const viewEl = targetView ? views[targetView] : views[state.view];
+      if (!instant && viewEl) {
+        viewEl.classList.remove("view-fade-fallback");
+        void viewEl.offsetWidth;
+        viewEl.classList.add("view-fade-fallback");
+      }
+      viewEl?.focus?.({ preventScroll: true });
+    }
+
+    function updateNavStyles() {
+      Object.entries(navBtns).forEach(([key, btn]) => {
+        if (!btn) return;
+        const isActive = state.view === key;
+        if (isActive) {
+          btn.className = "pressable whitespace-nowrap text-xs sm:text-sm tracking-wide text-[#f5f5f7] font-medium border-b border-white/75 pb-0.5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-sm";
+          btn.setAttribute("aria-current", "page");
+        } else {
+          btn.className = "pressable whitespace-nowrap text-xs sm:text-sm tracking-wide text-[#a1a1a8] hover:text-[#f5f5f7] font-normal border-b border-transparent pb-0.5 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded-sm";
+          btn.removeAttribute("aria-current");
+        }
+      });
+    }
+
+    function navigateTo(viewName, options = {}) {
+      const { instant = false, sourceImg = null, targetImg = null } = options;
+
+      if (viewName !== "showroom") {
+        if (state.framePopoverOpen) setFramePopover(false, { instant: true });
+        if (state.fullscreenActive) setFullScreen(false, { instant: true });
+        if (state.magnifierActive) setMagnifier(false, { instant: true });
+      }
+      if (viewName === "showroom" && !state.activePainting) {
+        openShowroom(PAINTINGS[0].id, { instant });
+        return;
+      }
+      if (state.view === viewName && !sourceImg) return;
+
+      state.view = viewName;
+      runViewTransition(() => {
+        Object.entries(views).forEach(([key, el]) => {
+          if (!el) return;
+          el.classList.remove("view-fade-fallback");
+          el.classList.toggle("hidden", key !== viewName);
+        });
+        updateNavStyles();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }, { instant, sourceImg, targetImg, targetView: viewName });
+    }
+
+    function renderHero() {
+      const heroContainer = document.getElementById("hero-section");
+      if (!heroContainer) return;
+      const featured = PAINTINGS.find((p) => p.featured) || PAINTINGS[0];
+
+      heroContainer.innerHTML = `
+        <div class="hero-entrance vision-glass rounded-[32px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
+          <div class="hero-trigger lg:col-span-7 relative min-h-[280px] sm:min-h-[370px] lg:min-h-[430px] bg-[#08080c] overflow-hidden cursor-pointer" id="hero-image-trigger">
+            <img
+              src="${featured.image}"
+              alt="${featured.title} by ${featured.artist}"
+              fetchpriority="high"
+              class="hero-img-zoom w-full h-full object-cover object-center"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#040406]/85 via-transparent to-black/20 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#18181f]/85"></div>
+            <span class="absolute top-5 left-5 px-3.5 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.22em] bg-black/55 backdrop-blur-xl text-[#f5f5f7] border border-white/15">
+              Today's Recommendation
+            </span>
+          </div>
+
+          <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#a1a1a8]">${featured.movement} · ${featured.year}</p>
+              <h1 class="font-serif-display text-3xl sm:text-5xl text-[#f5f5f7] mt-2.5 leading-[1.08]">
+                ${featured.title}
+              </h1>
+              <p class="text-sm sm:text-base text-[#d4b26f] mt-2 font-medium">${featured.artist}</p>
+              <p class="text-sm text-[#c7c7cc] mt-4 leading-relaxed">
+                ${featured.summary}
+              </p>
+            </div>
+
+            <div class="space-y-4">
+              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#a1a1a8] pt-4 border-t border-white/[0.1]">
+                <span>${featured.museum}</span>
+                <span class="text-white/25">·</span>
+                <span>${featured.dimensions}</span>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <button
+                  id="hero-enter-showroom-btn"
+                  type="button"
+                  class="pressable inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-[#f5f5f7] text-[#040406] hover:bg-white transition-colors cursor-pointer"
+                >
+                  Enter Showroom
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </button>
+                <span class="text-xs text-[#a1a1a8]">${featured.details.length} optical cutouts</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const heroImg = heroContainer.querySelector("#hero-image-trigger img");
+      document.getElementById("hero-enter-showroom-btn")?.addEventListener("click", (e) => {
+        openShowroom(featured.id, { sourceImg: heroImg, instant: e.detail === 0 });
+      });
+      document.getElementById("hero-image-trigger")?.addEventListener("click", () => {
+        openShowroom(featured.id, { sourceImg: heroImg });
+      });
+    }
+
+    function renderCenturyFilters() {
+      const container = document.getElementById("century-filters");
+      if (!container) return;
+
+      container.innerHTML = CENTURIES.map((century) => {
+        const active = state.century === century;
+        return `
+          <button
+            type="button"
+            role="tab"
+            aria-selected="${active}"
+            data-century="${century}"
+            class="pressable shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-colors cursor-pointer ${
+              active
+                ? "bg-[#f5f5f7] text-[#040406]"
+                : "bg-white/[0.06] text-[#a1a1a8] hover:text-white hover:bg-white/[0.12] border border-white/[0.1]"
+            }"
+          >
+            ${century}
+          </button>
+        `;
+      }).join("");
+
+      container.querySelectorAll("button[data-century]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const next = btn.getAttribute("data-century") || "All";
+          if (next === state.century) return;
+          state.century = next;
+          renderCenturyFilters();
+          renderPaintingsGrid(true);
+        });
+      });
+    }
+
+    function getFilteredPaintings() {
+      const q = state.search.trim().toLowerCase();
+      return PAINTINGS.filter((p) => {
+        const matchesCentury = state.century === "All" || p.century === state.century;
+        if (!matchesCentury) return false;
+        if (!q) return true;
+        return (
+          p.title.toLowerCase().includes(q) ||
+          p.artist.toLowerCase().includes(q) ||
+          p.year.toLowerCase().includes(q) ||
+          p.movement.toLowerCase().includes(q) ||
+          p.museum.toLowerCase().includes(q) ||
+          p.summary.toLowerCase().includes(q)
+        );
+      });
+    }
+
+    function renderPaintingsGrid(animate = false) {
+      const grid = document.getElementById("paintings-grid");
+      const countEl = document.getElementById("collection-count");
+      const emptyEl = document.getElementById("empty-state");
+      if (!grid || !countEl || !emptyEl) return;
+
+      const list = getFilteredPaintings();
+      const nextIds = list.map((p) => p.id).join(",");
+      if (animate && nextIds === state.lastRenderedGridIds) {
+        return;
+      }
+      state.lastRenderedGridIds = nextIds;
+
+      countEl.textContent = `${list.length} ${list.length === 1 ? "work" : "works"}`;
+
+      if (list.length === 0) {
+        grid.innerHTML = "";
+        emptyEl.classList.remove("hidden");
+        return;
+      }
+
+      emptyEl.classList.add("hidden");
+      grid.innerHTML = list.map((p, index) => `
+        <article
+          data-painting-id="${p.id}"
+          tabindex="0"
+          role="button"
+          aria-label="Open ${p.title} by ${p.artist} in Showroom"
+          style="${animate ? `--stagger-i: ${index}` : ""}"
+          class="vision-card ${animate ? "card-filter-enter" : ""} rounded-[28px] overflow-hidden flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+        >
+          <div class="aspect-[4/3] bg-[#0a0a0e] overflow-hidden relative">
+            <img
+              src="${p.image}"
+              alt="${p.title} by ${p.artist}"
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[10px] font-medium bg-black/55 backdrop-blur-xl text-[#f5f5f7] border border-white/15">
+              ${p.year}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4b26f]">${p.century}</p>
+              <h3 class="font-serif-display text-xl text-[#f5f5f7] mt-1 leading-snug">${p.title}</h3>
+              <p class="text-xs text-[#a1a1a8] mt-1">${p.artist}</p>
+            </div>
+            <div class="flex items-center justify-between pt-3 border-t border-white/[0.08] text-[11px] text-[#a1a1a8]">
+              <span>${p.movement}</span>
+              <span class="text-[#f5f5f7] font-medium">Inspect →</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("article[data-painting-id]").forEach((card) => {
+        const id = card.getAttribute("data-painting-id");
+        const cardImg = card.querySelector("img");
+        card.addEventListener("click", () => openShowroom(id, { sourceImg: cardImg }));
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openShowroom(id, { instant: true });
+          }
+        });
+      });
+    }
+
+    const hiResLoaded = new Set();
+    const hiResInFlight = new Map();
+
+    function getBestPaintingSrc(painting) {
+      if (!painting) return "";
+      return hiResLoaded.has(painting.id) && painting.imageHiRes
+        ? painting.imageHiRes
+        : painting.image;
+    }
+
+    function applyUpgradedPaintingSrc(painting) {
+      if (!painting || state.activePainting?.id !== painting.id) return;
+      const hiSrc = painting.imageHiRes;
+      if (!hiSrc) return;
+
+      const paintingImg = document.getElementById("showroom-painting");
+      const cutoutImg = document.getElementById("cutout-img");
+      const lens = document.getElementById("magnifier-lens");
+
+      if (paintingImg && paintingImg.src !== hiSrc) {
+        paintingImg.src = hiSrc;
+      }
+      if (cutoutImg && cutoutImg.src !== hiSrc) {
+        cutoutImg.src = hiSrc;
+      }
+      if (lens && state.magnifierActive) {
+        lens.style.backgroundImage = `url('${hiSrc}')`;
+      }
+    }
+
+    function upgradeActivePaintingToHiRes(painting) {
+      if (!painting || !painting.imageHiRes) return;
+      if (hiResLoaded.has(painting.id)) {
+        applyUpgradedPaintingSrc(painting);
+        return;
+      }
+      if (hiResInFlight.has(painting.id)) return;
+
+      const loader = new Image();
+      loader.decoding = "async";
+      hiResInFlight.set(painting.id, loader);
+
+      const finish = () => {
+        hiResInFlight.delete(painting.id);
+        hiResLoaded.add(painting.id);
+        applyUpgradedPaintingSrc(painting);
+      };
+
+      loader.onload = () => {
+        if (typeof loader.decode === "function") {
+          loader.decode().then(finish, finish);
+        } else {
+          finish();
+        }
+      };
+
+      loader.onerror = () => {
+        hiResInFlight.delete(painting.id);
+      };
+
+      loader.src = painting.imageHiRes;
+    }
+
+    function openShowroom(paintingId, options = {}) {
+      const { sourceImg = null, instant = false } = options;
+      const painting = PAINTINGS.find((p) => p.id === paintingId);
+      if (!painting) return;
+
+      const paintingImg = document.getElementById("showroom-painting");
+      const fromGallery = state.view === "gallery";
+      state.view = "showroom";
+
+      const populateShowroom = () => {
+        state.activePainting = painting;
+        state.activeDetailIndex = 0;
+
+        const cutoutImg = document.getElementById("cutout-img");
+        const placard = document.getElementById("museum-placard");
+        const metaEl = document.getElementById("detail-painting-meta");
+        const initialSrc = getBestPaintingSrc(painting);
+
+        if (paintingImg) {
+          paintingImg.src = initialSrc;
+          paintingImg.alt = `${painting.title} by ${painting.artist}`;
+        }
+        if (cutoutImg) {
+          cutoutImg.src = initialSrc;
+          cutoutImg.alt = `Optical focus detail of ${painting.title}`;
+        }
+        if (placard) {
+          placard.innerHTML = `
+            <span class="text-[#f5f5f7] font-medium">${painting.title}</span>
+            <span class="mx-2 text-white/25">·</span>
+            <span>${painting.artist}, ${painting.year}</span>
+            <span class="mx-2 text-white/25 hidden sm:inline">·</span>
+            <span class="hidden sm:inline text-[#71717a]">${painting.museum}</span>
+          `;
+        }
+        if (metaEl) {
+          metaEl.textContent = `${painting.artist}, ${painting.year} · Oil on canvas · ${painting.museum}`;
+        }
+
+        renderInvisibleHoverZones(painting);
+        renderActiveDetail({ instant: true });
+        upgradeActivePaintingToHiRes(painting);
+
+        Object.entries(views).forEach(([key, el]) => {
+          if (!el) return;
+          el.classList.remove("view-fade-fallback");
+          el.classList.toggle("hidden", key !== "showroom");
+        });
+        updateNavStyles();
+        window.scrollTo({ top: 0, behavior: "instant" });
+      };
+
+      runViewTransition(populateShowroom, {
+        sourceImg: fromGallery ? sourceImg : null,
+        targetImg: paintingImg,
+        instant,
+        targetView: "showroom"
+      });
+    }
+
+    function renderInvisibleHoverZones(painting) {
+      const layer = document.getElementById("hover-zones-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+
+      painting.details.forEach((detail, idx) => {
+        const z = detail.zone;
+        if (!z) return;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "hover-zone";
+        btn.style.left = `${z.left}%`;
+        btn.style.top = `${z.top}%`;
+        btn.style.width = `${z.width}%`;
+        btn.style.height = `${z.height}%`;
+        btn.setAttribute("aria-label", `Inspect detail ${idx + 1}: ${detail.title}`);
+
+        btn.addEventListener("mouseenter", () => {
+          if (state.activeDetailIndex !== idx) {
+            const dir = idx > state.activeDetailIndex ? 1 : -1;
+            state.activeDetailIndex = idx;
+            renderActiveDetail({ direction: dir });
+          }
+        });
+        btn.addEventListener("click", (e) => {
+          if (state.activeDetailIndex !== idx) {
+            const dir = idx > state.activeDetailIndex ? 1 : -1;
+            state.activeDetailIndex = idx;
+            renderActiveDetail({ direction: dir, instant: e.detail === 0 });
+          }
+        });
+
+        layer.appendChild(btn);
+      });
+    }
+
+    function renderActiveDetail(options = {}) {
+      const { direction = 0, instant = false } = options;
+      const painting = state.activePainting;
+      if (!painting) return;
+
+      const total = painting.details.length;
+      const idx = ((state.activeDetailIndex % total) + total) % total;
+      state.activeDetailIndex = idx;
+      const detail = painting.details[idx];
+
+      const cutoutImg = document.getElementById("cutout-img");
+      const counter = document.getElementById("detail-counter");
+      const eyebrow = document.getElementById("detail-eyebrow");
+      const copyBlock = document.getElementById("detail-copy-block");
+      const title = document.getElementById("detail-title");
+      const story = document.getElementById("detail-story");
+      const pillMovement = document.getElementById("pill-movement");
+      const pillFocal = document.getElementById("pill-focal");
+      const pillTechnique = document.getElementById("pill-technique");
+      const dots = document.getElementById("detail-dots");
+
+      cancelAnims(state.detailAnims);
+
+      const applyCopyAndLoupe = () => {
+        if (cutoutImg) {
+          cutoutImg.style.transformOrigin = `${detail.x}% ${detail.y}%`;
+          cutoutImg.style.transform = `scale(${detail.zoom})`;
+        }
+        if (counter) {
+          counter.textContent = `${String(idx + 1).padStart(2, "0")} / ${String(total).padStart(2, "0")}`;
+        }
+        if (eyebrow) eyebrow.textContent = detail.eyebrow;
+        if (title) title.textContent = detail.title;
+        if (story) story.textContent = detail.story;
+        if (pillMovement) pillMovement.textContent = painting.movement;
+        if (pillFocal) pillFocal.textContent = detail.focal;
+        if (pillTechnique) pillTechnique.textContent = detail.technique;
+      };
+
+      const updateDots = () => {
+        if (!dots) return;
+        if (dots.dataset.paintingId !== painting.id) {
+          dots.dataset.paintingId = painting.id;
+          dots.innerHTML = painting.details.map((d, i) => `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${i === idx}"
+              aria-label="Detail ${i + 1}: ${d.title}"
+              data-detail-index="${i}"
+              class="detail-dot ${i === idx ? "is-active" : ""}"
+            ></button>
+          `).join("");
+
+          dots.querySelectorAll("button[data-detail-index]").forEach((dotBtn) => {
+            dotBtn.addEventListener("click", (e) => {
+              const targetIdx = Number(dotBtn.getAttribute("data-detail-index"));
+              if (targetIdx === state.activeDetailIndex) return;
+              const dir = targetIdx > state.activeDetailIndex ? 1 : -1;
+              state.activeDetailIndex = targetIdx;
+              renderActiveDetail({ direction: dir, instant: e.detail === 0 });
+            });
+          });
+        } else {
+          dots.querySelectorAll("button[data-detail-index]").forEach((dotBtn) => {
+            const i = Number(dotBtn.getAttribute("data-detail-index"));
+            const isActive = i === idx;
+            dotBtn.classList.toggle("is-active", isActive);
+            dotBtn.setAttribute("aria-selected", String(isActive));
+          });
+        }
+      };
+
+      if (instant) {
+        runInstant([cutoutImg, dots], () => {
+          applyCopyAndLoupe();
+          updateDots();
+        });
+        return;
+      }
+
+      // Snap loupe transformOrigin cleanly before running the synchronized crossfade/slide
+      runInstant(cutoutImg, () => {
+        applyCopyAndLoupe();
+      });
+      updateDots();
+
+      if (direction !== 0) {
+        const reduced = prefersReducedMotion();
+        const slideX = reduced ? 0 : direction * 6;
+        const duration = reduced ? 160 : 200;
+        const easing = reduced ? "ease-out" : EASE_OUT_QUINT;
+
+        [eyebrow, copyBlock].forEach((el) => {
+          if (!el || typeof el.animate !== "function") return;
+          const keyframes = reduced
+            ? [{ opacity: 0 }, { opacity: 1 }]
+            : [
+                { opacity: 0, transform: `translate3d(${slideX}px, 0, 0)` },
+                { opacity: 1, transform: "translate3d(0, 0, 0)" }
+              ];
+          const anim = el.animate(keyframes, { duration, easing });
+          state.detailAnims.push(anim);
+        });
+
+        if (cutoutImg && typeof cutoutImg.animate === "function") {
+          const loupeFrames = reduced
+            ? [{ opacity: 0.2 }, { opacity: 1 }]
+            : [
+                { opacity: 0.25, transform: `translate3d(${slideX}px, 0, 0) scale(${detail.zoom * 0.96})` },
+                { opacity: 1, transform: `translate3d(0, 0, 0) scale(${detail.zoom})` }
+              ];
+          const anim = cutoutImg.animate(loupeFrames, { duration, easing });
+          state.detailAnims.push(anim);
+        }
+      }
+    }
+
+    function updateShowroomHint() {
+      const hint = document.getElementById("showroom-hint");
+      if (!hint) return;
+      if (state.fullscreenActive) {
+        hint.textContent = state.magnifierActive
+          ? "Magnifier active (2.6×) · Move across canvas · M Off · ESC Exit Full Screen"
+          : "Full Screen Dark Room · M Magnifier · F or ESC to Exit";
+      } else if (state.magnifierActive) {
+        hint.textContent = "Magnifier active (2.6×) · Move across canvas to inspect brushwork · M or click lens to exit";
+      } else {
+        hint.textContent = "Hover or tap to shift focus · M Magnifier · F Full Screen · ← → Details";
+      }
+    }
+
+    function setMagnifier(active, options = {}) {
+      const { instant = false } = options;
+      state.magnifierActive = Boolean(active);
+      const well = document.getElementById("canvas-well");
+      const lens = document.getElementById("magnifier-lens");
+      const btn = document.getElementById("magnifier-toggle-btn");
+
+      const apply = () => {
+        well?.classList.toggle("magnifier-active", state.magnifierActive);
+        btn?.setAttribute("aria-pressed", String(state.magnifierActive));
+
+        if (!state.magnifierActive) {
+          lens?.classList.remove("visible");
+        } else if (lens && state.activePainting) {
+          lens.style.backgroundImage = `url('${getBestPaintingSrc(state.activePainting)}')`;
+        }
+        updateShowroomHint();
+      };
+
+      if (instant) {
+        runInstant([lens, btn], apply);
+      } else {
+        apply();
+      }
+    }
+
+    function positionMagnifier(clientX, clientY, pointerType = "mouse") {
+      if (!state.magnifierActive || !state.activePainting) return;
+      const well = document.getElementById("canvas-well");
+      const img = document.getElementById("showroom-painting");
+      const lens = document.getElementById("magnifier-lens");
+      if (!well || !img || !lens) return;
+
+      const wellRect = well.getBoundingClientRect();
+      const imgRect = img.getBoundingClientRect();
+      if (imgRect.width === 0 || imgRect.height === 0) return;
+
+      const wellX = clientX - wellRect.left;
+      const wellY = clientY - wellRect.top;
+      const imgX = clientX - imgRect.left;
+      const imgY = clientY - imgRect.top;
+
+      if (
+        wellX < 0 || wellY < 0 || wellX > wellRect.width || wellY > wellRect.height ||
+        imgX < 0 || imgY < 0 || imgX > imgRect.width || imgY > imgRect.height
+      ) {
+        lens.classList.remove("visible");
+        return;
+      }
+
+      const zoom = 2.6;
+      const lensRadius = (lens.offsetWidth || 172) / 2;
+      const bgW = imgRect.width * zoom;
+      const bgH = imgRect.height * zoom;
+      const bgX = -(imgX * zoom - lensRadius);
+      const bgY = -(imgY * zoom - lensRadius);
+
+      let lensX = clientX;
+      let lensY = clientY;
+      if (pointerType === "touch") {
+        const margin = 12;
+        const touchOffset = lensRadius + 52;
+        lensY = clientY - touchOffset;
+        if (lensY - lensRadius < margin) {
+          lensY = clientY + touchOffset;
+        }
+        lensX = Math.max(lensRadius + margin, Math.min(window.innerWidth - lensRadius - margin, lensX));
+        lensY = Math.max(lensRadius + margin, Math.min(window.innerHeight - lensRadius - margin, lensY));
+      }
+
+      lens.style.backgroundImage = `url('${getBestPaintingSrc(state.activePainting)}')`;
+      lens.style.backgroundSize = `${bgW}px ${bgH}px`;
+      lens.style.backgroundPosition = `${bgX}px ${bgY}px`;
+      lens.style.left = `${lensX}px`;
+      lens.style.top = `${lensY}px`;
+      lens.classList.add("visible");
+    }
+
+    function clearFullscreenIdleTimer() {
+      if (state.fsIdleTimer) {
+        clearTimeout(state.fsIdleTimer);
+        state.fsIdleTimer = null;
+      }
+      document.getElementById("showroom-placard-bar")?.classList.remove("fs-controls-idle");
+    }
+
+    function showFullscreenControls() {
+      const bar = document.getElementById("showroom-placard-bar");
+      if (!bar) return;
+      if (!state.fullscreenActive || !state.fullscreenFill) {
+        clearFullscreenIdleTimer();
+        return;
+      }
+      bar.classList.remove("fs-controls-idle");
+      if (state.fsIdleTimer) {
+        clearTimeout(state.fsIdleTimer);
+        state.fsIdleTimer = null;
+      }
+      if (!state.fsControlsHovered) {
+        state.fsIdleTimer = setTimeout(() => {
+          if (state.fullscreenActive && state.fullscreenFill && !state.fsControlsHovered) {
+            bar.classList.add("fs-controls-idle");
+          }
+        }, 2000);
+      }
+    }
+
+    function hideZoomBadge() {
+      if (state.zoomBadgeTimer) {
+        clearTimeout(state.zoomBadgeTimer);
+        state.zoomBadgeTimer = null;
+      }
+      document.getElementById("fs-zoom-badge")?.classList.remove("visible");
+    }
+
+    function showZoomBadge(label) {
+      const badge = document.getElementById("fs-zoom-badge");
+      if (!badge || !state.fullscreenActive) return;
+      badge.textContent = label;
+      badge.classList.add("visible");
+      if (state.zoomBadgeTimer) {
+        clearTimeout(state.zoomBadgeTimer);
+      }
+      state.zoomBadgeTimer = setTimeout(() => {
+        badge.classList.remove("visible");
+        state.zoomBadgeTimer = null;
+      }, 1050);
+    }
+
+    function stopPanPhysics() {
+      if (state.panRafId !== null) {
+        cancelAnimationFrame(state.panRafId);
+        state.panRafId = null;
+      }
+      state.panVelX = 0;
+      state.panVelY = 0;
+    }
+
+    function applyRubberBand(val, maxVal) {
+      if (maxVal <= 1) return 0;
+      if (val > maxVal) {
+        const over = val - maxVal;
+        return maxVal + (over * 0.35) / (1 + over / 240);
+      }
+      if (val < -maxVal) {
+        const over = -maxVal - val;
+        return -maxVal - (over * 0.35) / (1 + over / 240);
+      }
+      return val;
+    }
+
+    function updatePanBounds() {
+      const well = document.getElementById("canvas-well");
+      if (!state.fullscreenActive || !state.fullscreenFill || !state.coverW || !state.coverH) {
+        state.maxPanX = 0;
+        state.maxPanY = 0;
+        well?.classList.remove("can-pan");
+        return;
+      }
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      state.maxPanX = Math.max(0, (state.coverW * state.fillZoom - vw) / 2);
+      state.maxPanY = Math.max(0, (state.coverH * state.fillZoom - vh) / 2);
+      well?.classList.toggle("can-pan", state.maxPanX > 1 || state.maxPanY > 1);
+    }
+
+    function applyPanTransform(options = {}) {
+      const { clamp = true } = options;
+      const img = document.getElementById("showroom-painting");
+      if (!img) return;
+      if (state.fullscreenActive && state.fullscreenFill) {
+        updatePanBounds();
+        if (clamp) {
+          state.panX = Math.max(-state.maxPanX, Math.min(state.maxPanX, state.panX));
+          state.panY = Math.max(-state.maxPanY, Math.min(state.maxPanY, state.panY));
+        }
+        img.style.transform = `translate3d(${state.panX}px, ${state.panY}px, 0) scale(${state.fillZoom})`;
+      } else {
+        stopPanPhysics();
+        state.fillZoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        state.maxPanX = 0;
+        state.maxPanY = 0;
+        img.classList.remove("is-zoom-animating");
+        img.style.transform = "";
+      }
+    }
+
+    function startPanPhysics() {
+      if (!state.fullscreenActive || !state.fullscreenFill) return;
+      updatePanBounds();
+
+      const clampedX0 = Math.max(-state.maxPanX, Math.min(state.maxPanX, state.panX));
+      const clampedY0 = Math.max(-state.maxPanY, Math.min(state.maxPanY, state.panY));
+      const outOfBounds = Math.abs(state.panX - clampedX0) > 0.3 || Math.abs(state.panY - clampedY0) > 0.3;
+
+      if (prefersReducedMotion()) {
+        stopPanPhysics();
+        applyPanTransform({ clamp: true });
+        return;
+      }
+
+      // Clamp initial flick speed so momentum feels controlled and natural
+      const maxSpeed = 2.4; // px/ms
+      const speed = Math.hypot(state.panVelX, state.panVelY);
+      if (speed > maxSpeed) {
+        const s = maxSpeed / speed;
+        state.panVelX *= s;
+        state.panVelY *= s;
+      }
+
+      if (!outOfBounds && speed < 0.08) {
+        stopPanPhysics();
+        applyPanTransform({ clamp: true });
+        return;
+      }
+
+      let vx = state.panVelX * 1000; // px/sec
+      let vy = state.panVelY * 1000;
+      let lastTime = performance.now();
+
+      const stepAxis = (pos, vel, maxVal, dt) => {
+        if (maxVal <= 1) return [0, 0];
+        const target = Math.max(-maxVal, Math.min(maxVal, pos));
+        const disp = pos - target;
+        if (Math.abs(disp) > 0.25) {
+          // Critically-damped spring back to edge (stiffness 260, damping 28)
+          const accel = -260 * disp - 28 * vel;
+          vel += accel * dt;
+          pos += vel * dt;
+          // Prevent excessive rubber-band overshoot on fast flick into edge
+          const limit = maxVal + 96;
+          if (pos > limit) {
+            pos = limit;
+            vel = Math.min(0, vel);
+          } else if (pos < -limit) {
+            pos = -limit;
+            vel = Math.max(0, vel);
+          }
+          return [pos, vel];
+        }
+        // Smooth momentum glide inside bounds
+        const decay = Math.pow(0.0018, dt);
+        vel *= decay;
+        pos += vel * dt;
+        return [pos, vel];
+      };
+
+      const tick = (now) => {
+        if (!state.fullscreenActive || !state.fullscreenFill || state.isPanning) {
+          state.panRafId = null;
+          return;
+        }
+        const dt = Math.min(0.032, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now;
+
+        updatePanBounds();
+        const [nextX, nextVx] = stepAxis(state.panX, vx, state.maxPanX, dt);
+        const [nextY, nextVy] = stepAxis(state.panY, vy, state.maxPanY, dt);
+        state.panX = nextX;
+        state.panY = nextY;
+        vx = nextVx;
+        vy = nextVy;
+
+        const targetX = Math.max(-state.maxPanX, Math.min(state.maxPanX, state.panX));
+        const targetY = Math.max(-state.maxPanY, Math.min(state.maxPanY, state.panY));
+        const settled =
+          Math.abs(vx) < 12 &&
+          Math.abs(vy) < 12 &&
+          Math.abs(state.panX - targetX) < 0.4 &&
+          Math.abs(state.panY - targetY) < 0.4;
+
+        if (settled) {
+          state.panX = targetX;
+          state.panY = targetY;
+          state.panRafId = null;
+          state.panVelX = 0;
+          state.panVelY = 0;
+          applyPanTransform({ clamp: true });
+          return;
+        }
+
+        applyPanTransform({ clamp: false });
+        state.panRafId = requestAnimationFrame(tick);
+      };
+
+      if (state.panRafId !== null) cancelAnimationFrame(state.panRafId);
+      state.panRafId = requestAnimationFrame(tick);
+    }
+
+    function zoomFillTo(targetZoom, focalX = window.innerWidth / 2, focalY = window.innerHeight / 2, options = {}) {
+      if (!state.fullscreenActive || !state.fullscreenFill) return;
+      stopPanPhysics();
+      cancelAnims(state.flipAnims);
+
+      const { animate = false, showBadge = true } = options;
+      const img = document.getElementById("showroom-painting");
+      const oldZoom = state.fillZoom || 1;
+      const nextZoom = Math.max(1, Math.min(5, targetZoom));
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const ratio = nextZoom / oldZoom;
+
+      state.panX = (focalX - cx) - ((focalX - cx) - state.panX) * ratio;
+      state.panY = (focalY - cy) - ((focalY - cy) - state.panY) * ratio;
+      state.fillZoom = nextZoom;
+
+      if (img) {
+        if (state.zoomAnimTimer) {
+          clearTimeout(state.zoomAnimTimer);
+          state.zoomAnimTimer = null;
+        }
+        if (animate && !prefersReducedMotion()) {
+          img.classList.add("is-zoom-animating");
+          state.zoomAnimTimer = setTimeout(() => {
+            img.classList.remove("is-zoom-animating");
+            state.zoomAnimTimer = null;
+          }, 260);
+        } else {
+          img.classList.remove("is-zoom-animating");
+        }
+      }
+
+      applyPanTransform({ clamp: true });
+
+      if (showBadge) {
+        showZoomBadge(state.fillZoom <= 1.03 ? "Zoomed to fill" : `${state.fillZoom.toFixed(1)}×`);
+      }
+    }
+
+    function fitFullscreenPainting() {
+      const img = document.getElementById("showroom-painting");
+      const frame = document.getElementById("baroque-frame");
+      const well = document.getElementById("canvas-well");
+      if (!img) return;
+
+      if (!state.fullscreenActive) {
+        img.style.width = "";
+        img.style.height = "";
+        state.coverW = 0;
+        state.coverH = 0;
+        well?.classList.remove("can-pan", "is-panning");
+        applyPanTransform();
+        return;
+      }
+
+      const natW = img.naturalWidth;
+      const natH = img.naturalHeight;
+      if (!natW || !natH) return;
+
+      if (state.fullscreenFill) {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scale = Math.max(vw / natW, vh / natH);
+        const dispW = Math.ceil(natW * scale);
+        const dispH = Math.ceil(natH * scale);
+
+        state.coverW = dispW;
+        state.coverH = dispH;
+        img.style.width = `${dispW}px`;
+        img.style.height = `${dispH}px`;
+        applyPanTransform();
+        return;
+      }
+
+      const borderW = frame ? parseFloat(getComputedStyle(frame).borderTopWidth) || 38 : 38;
+      const padH = Math.max(64, Math.round(window.innerWidth * 0.08));
+      const padV = Math.max(132, Math.round(window.innerHeight * 0.18));
+      const availW = Math.max(240, window.innerWidth - borderW * 2 - padH);
+      const availH = Math.max(240, window.innerHeight - borderW * 2 - padV);
+      const scale = Math.min(availW / natW, availH / natH);
+
+      state.coverW = 0;
+      state.coverH = 0;
+      img.style.width = `${Math.floor(natW * scale)}px`;
+      img.style.height = `${Math.floor(natH * scale)}px`;
+      well?.classList.remove("can-pan", "is-panning");
+      applyPanTransform();
+    }
+
+    function getNativeFullscreenElement() {
+      return document.fullscreenElement || document.webkitFullscreenElement || null;
+    }
+
+    function requestNativeFullscreen() {
+      const root = document.documentElement;
+      const reqFs = root.requestFullscreen || root.webkitRequestFullscreen;
+      if (!reqFs || getNativeFullscreenElement()) return;
+
+      state.nativeFullscreenEntered = false;
+      const markEnteredLater = () => {
+        setTimeout(() => {
+          if (getNativeFullscreenElement() && state.fullscreenActive && state.fullscreenFill) {
+            state.nativeFullscreenEntered = true;
+          }
+        }, 400);
+      };
+
+      try {
+        let promise;
+        try {
+          promise = reqFs.call(root, { navigationUI: "hide" });
+        } catch (_) {
+          promise = reqFs.call(root);
+        }
+        if (promise && typeof promise.then === "function") {
+          promise.then(markEnteredLater).catch(() => {});
+        } else {
+          markEnteredLater();
+        }
+      } catch (_) {}
+    }
+
+    function exitNativeFullscreen() {
+      state.nativeFullscreenEntered = false;
+      const exitFs = document.exitFullscreen || document.webkitExitFullscreen;
+      if (getNativeFullscreenElement() && exitFs) {
+        try {
+          const p = exitFs.call(document);
+          if (p && typeof p.catch === "function") p.catch(() => {});
+        } catch (_) {}
+      }
+    }
+
+    function setFullscreenFill(active, options = {}) {
+      const { showBadge = true, instant = false } = options;
+      const wasFill = state.fullscreenFill;
+      const next = Boolean(active) && state.fullscreenActive;
+      const shouldAnimate = !instant && next !== wasFill && state.fullscreenActive;
+
+      stopPanPhysics();
+      cancelAnims(state.flipAnims);
+
+      // Trigger true OS full screen synchronously within the user gesture for Level 2
+      if (next) {
+        requestNativeFullscreen();
+      } else if (wasFill) {
+        exitNativeFullscreen();
+      }
+
+      const img = document.getElementById("showroom-painting");
+      const frameWrap = document.querySelector("#showroom-stage .frame-shadow-wrap");
+      const firstRect = shouldAnimate && img ? img.getBoundingClientRect() : null;
+
+      state.fullscreenFill = next;
+      state.fillZoom = 1;
+      state.panX = 0;
+      state.panY = 0;
+      state.isPanning = false;
+      state.panPointerId = null;
+
+      document.body.classList.toggle("fullscreen-fill-mode", state.fullscreenFill);
+      document.getElementById("canvas-well")?.classList.remove("is-panning");
+
+      const fillBtn = document.getElementById("fullscreen-fill-btn");
+      const iconExpand = document.getElementById("fs-fill-icon-expand");
+      const iconFramed = document.getElementById("fs-fill-icon-framed");
+
+      fillBtn?.setAttribute("aria-label", state.fullscreenFill ? "Return to framed full screen" : "Fill entire screen");
+      fillBtn?.setAttribute("title", state.fullscreenFill ? "Framed View" : "Fill Screen (Edge-to-Edge)");
+      iconExpand?.classList.toggle("hidden", state.fullscreenFill);
+      iconFramed?.classList.toggle("hidden", !state.fullscreenFill);
+
+      fitFullscreenPainting();
+
+      if (shouldAnimate && firstRect) {
+        if (state.fullscreenFill && img) {
+          const lastRect = img.getBoundingClientRect();
+          playFlip(img, firstRect, lastRect, { duration: 250 });
+        } else if (!state.fullscreenFill && frameWrap && img) {
+          const lastImgRect = img.getBoundingClientRect();
+          playFlip(frameWrap, firstRect, lastImgRect, { duration: 250 });
+        }
+      }
+
+      if (state.fullscreenFill) {
+        showFullscreenControls();
+        if (showBadge) showZoomBadge("Zoomed to fill");
+      } else {
+        clearFullscreenIdleTimer();
+        if (showBadge && wasFill && state.fullscreenActive) showZoomBadge("Framed");
+      }
+      updateShowroomHint();
+    }
+
+    function syncFullscreenUI(active, options = {}) {
+      const { instant = false } = options;
+      const wasActive = state.fullscreenActive;
+      const wasFill = state.fullscreenFill;
+      const next = Boolean(active);
+      const shouldAnimate = !instant && next !== wasActive;
+
+      stopPanPhysics();
+      cancelAnims(state.flipAnims);
+
+      const frameWrap = document.querySelector("#showroom-stage .frame-shadow-wrap");
+      const img = document.getElementById("showroom-painting");
+      const placardBar = document.getElementById("showroom-placard-bar");
+      const inspectorAside = document.getElementById("showroom-inspector-aside");
+
+      let firstRect = null;
+      if (shouldAnimate) {
+        const sourceEl = (!next && wasFill) ? img : frameWrap;
+        firstRect = sourceEl ? sourceEl.getBoundingClientRect() : null;
+      }
+
+      state.fullscreenActive = next;
+      if (!state.fullscreenActive) {
+        state.fullscreenFill = false;
+        state.fillZoom = 1;
+        state.coverW = 0;
+        state.coverH = 0;
+        state.isPanning = false;
+        state.panPointerId = null;
+        state.fsControlsHovered = false;
+        document.body.classList.remove("fullscreen-fill-mode");
+        clearFullscreenIdleTimer();
+        hideZoomBadge();
+
+        const fillBtn = document.getElementById("fullscreen-fill-btn");
+        fillBtn?.setAttribute("aria-label", "Fill entire screen");
+        fillBtn?.setAttribute("title", "Fill Screen (Edge-to-Edge)");
+        document.getElementById("fs-fill-icon-expand")?.classList.remove("hidden");
+        document.getElementById("fs-fill-icon-framed")?.classList.add("hidden");
+      }
+
+      document.body.classList.toggle("fullscreen-painting-mode", state.fullscreenActive);
+
+      const btn = document.getElementById("fullscreen-toggle-btn");
+      const iconEnter = document.getElementById("fs-icon-enter");
+      const iconExit = document.getElementById("fs-icon-exit");
+
+      btn?.setAttribute("aria-label", state.fullscreenActive ? "Exit full screen (F)" : "Enter full screen (F)");
+      btn?.setAttribute("title", state.fullscreenActive ? "Exit Full Screen (F)" : "Full Screen (F)");
+      iconEnter?.classList.toggle("hidden", state.fullscreenActive);
+      iconExit?.classList.toggle("hidden", !state.fullscreenActive);
+      fitFullscreenPainting();
+      updateShowroomHint();
+
+      if (shouldAnimate && frameWrap && firstRect) {
+        const targetRect = (!next && wasFill && img)
+          ? img.getBoundingClientRect()
+          : frameWrap.getBoundingClientRect();
+        playFlip(frameWrap, firstRect, targetRect, { duration: 250 });
+        if (next) {
+          playFadeIn(placardBar, 200);
+        } else {
+          playFadeIn(inspectorAside, 220);
+          playFadeIn(placardBar, 200);
+        }
+      }
+    }
+
+    function setFullScreen(active, options = {}) {
+      const { instant = false } = options;
+      const target = Boolean(active);
+      if (target) {
+        setMusicPopover(false, { instant: true });
+      } else {
+        exitNativeFullscreen();
+      }
+      syncFullscreenUI(target, { instant });
+    }
+
+    function getSavedFrameId() {
+      try {
+        const saved = localStorage.getItem(FRAME_STORAGE_KEY);
+        if (saved && MUSEUM_FRAMES.some((f) => f.id === saved)) return saved;
+      } catch (_) {}
+      return "baroque";
+    }
+
+    function applyFrame(frameId, persist = true) {
+      const frame = MUSEUM_FRAMES.find((f) => f.id === frameId) || MUSEUM_FRAMES[0];
+      if (!frame) return;
+
+      state.activeFrameId = frame.id;
+      const root = document.documentElement;
+      root.style.setProperty("--frame-url", `url('${frame.url}')`);
+      root.style.setProperty("--frame-slice", frame.slice);
+      root.style.setProperty("--frame-width", frame.width);
+      root.style.setProperty("--frame-clip", frame.clip);
+
+      if (persist) {
+        try {
+          localStorage.setItem(FRAME_STORAGE_KEY, frame.id);
+        } catch (_) {}
+      }
+
+      const btn = document.getElementById("frame-picker-btn");
+      if (btn) {
+        btn.setAttribute("title", `Frame: ${frame.shortLabel}`);
+        btn.setAttribute("aria-label", `Choose museum frame (current: ${frame.shortLabel})`);
+      }
+      renderFramePopover();
+    }
+
+    function setFramePopover(open, options = {}) {
+      const { instant = false } = options;
+      state.framePopoverOpen = Boolean(open);
+      const popover = document.getElementById("frame-popover");
+      const btn = document.getElementById("frame-picker-btn");
+
+      const apply = () => {
+        popover?.classList.toggle("open", state.framePopoverOpen);
+        btn?.setAttribute("aria-expanded", String(state.framePopoverOpen));
+        btn?.setAttribute("aria-pressed", String(state.framePopoverOpen));
+      };
+
+      if (instant) {
+        runInstant([popover, btn], apply);
+      } else {
+        apply();
+      }
+    }
+
+    function renderFramePopover() {
+      const popover = document.getElementById("frame-popover");
+      if (!popover) return;
+      popover.innerHTML = MUSEUM_FRAMES.map((f) => {
+        const active = f.id === state.activeFrameId;
+        return `
+          <button
+            type="button"
+            role="menuitemradio"
+            aria-checked="${active}"
+            data-frame-id="${f.id}"
+            class="pressable w-full px-3 py-2 rounded-xl flex items-center justify-between gap-3 text-left transition-colors cursor-pointer ${
+              active
+                ? "bg-white/[0.14] text-[#f5f5f7]"
+                : "text-[#c7c7cc] hover:bg-white/[0.08] hover:text-white"
+            }"
+          >
+            <span class="flex flex-col leading-tight">
+              <span class="text-xs font-medium">${f.shortLabel}</span>
+              <span class="text-[10px] text-[#8e8e93] mt-0.5">${f.era}</span>
+            </span>
+            <span class="w-2 h-2 rounded-full shrink-0 ${active ? "bg-[#d4b26f] shadow-[0_0_8px_rgba(212,178,111,0.85)]" : "bg-white/15"}"></span>
+          </button>
+        `;
+      }).join("");
+
+      popover.querySelectorAll("button[data-frame-id]").forEach((item) => {
+        item.addEventListener("click", (e) => {
+          const id = item.getAttribute("data-frame-id");
+          if (id) applyFrame(id, true);
+          setFramePopover(false, { instant: e.detail === 0 });
+        });
+      });
+    }
+
+    function setupListeners() {
+      document.getElementById("brand-home-btn")?.addEventListener("click", (e) => navigateTo("gallery", { instant: e.detail === 0 }));
+      navBtns.gallery?.addEventListener("click", (e) => navigateTo("gallery", { instant: e.detail === 0 }));
+      navBtns.about?.addEventListener("click", (e) => navigateTo("about", { instant: e.detail === 0 }));
+      document.getElementById("about-enter-gallery-btn")?.addEventListener("click", (e) => navigateTo("gallery", { instant: e.detail === 0 }));
+
+      // Search
+      const searchInput = document.getElementById("gallery-search");
+      const clearBtn = document.getElementById("clear-search-btn");
+      searchInput?.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        clearBtn?.classList.toggle("hidden", !state.search.trim());
+        renderPaintingsGrid(true);
+      });
+
+      clearBtn?.addEventListener("click", () => {
+        state.search = "";
+        if (searchInput) searchInput.value = "";
+        clearBtn.classList.add("hidden");
+        renderPaintingsGrid(true);
+        searchInput?.focus();
+      });
+
+      document.getElementById("reset-filters-btn")?.addEventListener("click", () => {
+        state.search = "";
+        state.century = "All";
+        if (searchInput) searchInput.value = "";
+        clearBtn?.classList.add("hidden");
+        renderCenturyFilters();
+        renderPaintingsGrid(true);
+      });
+
+      // Detail prev / next
+      document.getElementById("prev-detail-btn")?.addEventListener("click", (e) => {
+        if (!state.activePainting) return;
+        state.activeDetailIndex -= 1;
+        renderActiveDetail({ direction: -1, instant: e.detail === 0 });
+      });
+
+      document.getElementById("next-detail-btn")?.addEventListener("click", (e) => {
+        if (!state.activePainting) return;
+        state.activeDetailIndex += 1;
+        renderActiveDetail({ direction: 1, instant: e.detail === 0 });
+      });
+
+      // Frame selector popover
+      const frameWrap = document.getElementById("frame-picker-wrap");
+      document.getElementById("frame-picker-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setFramePopover(!state.framePopoverOpen, { instant: e.detail === 0 });
+      });
+
+      document.addEventListener("click", (e) => {
+        if (state.framePopoverOpen && frameWrap && !frameWrap.contains(e.target)) {
+          setFramePopover(false);
+        }
+      });
+
+      // Magnifier toggle + pointer/touch tracking + Level 2 drag-to-pan with momentum & edge spring
+      document.getElementById("magnifier-toggle-btn")?.addEventListener("click", (e) => {
+        setFramePopover(false, { instant: e.detail === 0 });
+        setMagnifier(!state.magnifierActive, { instant: e.detail === 0 });
+        if (state.fullscreenActive && state.fullscreenFill) showFullscreenControls();
+      });
+
+      const showroomEl = document.getElementById("view-showroom");
+      const well = document.getElementById("canvas-well");
+      const lens = document.getElementById("magnifier-lens");
+      let magPointerId = null;
+
+      // Multi-touch 2-finger pinch tracking across Level 1 <-> Level 2 Full Screen
+      const activeTouches = new Map();
+      let pinchActive = false;
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1;
+      let pinchLastMidX = 0;
+      let pinchLastMidY = 0;
+      let pinchCooldown = false;
+
+      const endMagnifierTouch = (e) => {
+        if (e && e.pointerType === "mouse") return;
+        if (e && magPointerId !== null && e.pointerId !== magPointerId) return;
+        if (magPointerId !== null && well?.hasPointerCapture?.(magPointerId)) {
+          try {
+            well.releasePointerCapture(magPointerId);
+          } catch (_) {}
+        }
+        magPointerId = null;
+        if (state.magnifierActive) {
+          lens?.classList.remove("visible");
+        }
+      };
+
+      const endPan = (e, { launchPhysics = true } = {}) => {
+        endMagnifierTouch(e);
+        if (!state.isPanning) return;
+        if (e && state.panPointerId !== null && e.pointerId !== state.panPointerId) return;
+        state.isPanning = false;
+        if (state.panPointerId !== null && well?.hasPointerCapture?.(state.panPointerId)) {
+          try {
+            well.releasePointerCapture(state.panPointerId);
+          } catch (_) {}
+        }
+        state.panPointerId = null;
+        well?.classList.remove("is-panning");
+
+        // Zero velocity if user paused finger/mouse before releasing
+        if (performance.now() - state.panLastTime > 85) {
+          state.panVelX = 0;
+          state.panVelY = 0;
+        }
+        if (launchPhysics) {
+          startPanPhysics();
+        } else {
+          stopPanPhysics();
+          applyPanTransform({ clamp: true });
+        }
+      };
+
+      showroomEl?.addEventListener("pointerdown", (e) => {
+        if (!state.fullscreenActive || e.pointerType !== "touch") return;
+        if (e.target?.closest?.("#showroom-placard-bar")) return;
+        activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (activeTouches.size === 2) {
+          pinchActive = true;
+          pinchCooldown = false;
+          stopPanPhysics();
+          cancelAnims(state.flipAnims);
+          endPan(null, { launchPhysics: false });
+          lens?.classList.remove("visible");
+          const pts = Array.from(activeTouches.values());
+          pinchStartDist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+          pinchStartZoom = state.fullscreenFill ? state.fillZoom : 1;
+          pinchLastMidX = (pts[0].x + pts[1].x) / 2;
+          pinchLastMidY = (pts[0].y + pts[1].y) / 2;
+        }
+      }, { capture: true });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!state.fullscreenActive || e.pointerType !== "touch" || !activeTouches.has(e.pointerId)) return;
+        activeTouches.set(e.pointerId, { x: e.clientX, y: e.clientY });
+        if (!pinchActive || activeTouches.size < 2) return;
+
+        const pts = Array.from(activeTouches.values());
+        const dist = Math.max(10, Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y));
+        const midX = (pts[0].x + pts[1].x) / 2;
+        const midY = (pts[0].y + pts[1].y) / 2;
+        const ratio = dist / pinchStartDist;
+
+        if (!state.fullscreenFill) {
+          if (!pinchCooldown && ratio >= 1.14) {
+            setFullscreenFill(true, { showBadge: true });
+            pinchStartDist = dist;
+            pinchStartZoom = 1;
+            pinchLastMidX = midX;
+            pinchLastMidY = midY;
+          }
+          return;
+        }
+
+        const rawZoom = pinchStartZoom * ratio;
+        if (rawZoom < 0.86) {
+          setFullscreenFill(false, { showBadge: true });
+          pinchCooldown = true;
+          pinchStartDist = dist;
+          pinchStartZoom = 1;
+          return;
+        }
+
+        state.panX += (midX - pinchLastMidX);
+        state.panY += (midY - pinchLastMidY);
+        zoomFillTo(rawZoom, midX, midY, { animate: false, showBadge: true });
+        pinchLastMidX = midX;
+        pinchLastMidY = midY;
+        showFullscreenControls();
+      });
+
+      const releaseActiveTouch = (e) => {
+        if (!activeTouches.has(e.pointerId)) return;
+        activeTouches.delete(e.pointerId);
+        if (activeTouches.size < 2) {
+          pinchActive = false;
+          pinchCooldown = false;
+        }
+      };
+      window.addEventListener("pointerup", releaseActiveTouch);
+      window.addEventListener("pointercancel", releaseActiveTouch);
+
+      // Desktop mouse wheel & trackpad pinch zoom seamlessly bridging Level 1 <-> Level 2
+      let wheelAccum = 0;
+      let wheelResetTimer = null;
+      showroomEl?.addEventListener("wheel", (e) => {
+        if (!state.fullscreenActive) return;
+        e.preventDefault();
+        stopPanPhysics();
+
+        if (wheelResetTimer) clearTimeout(wheelResetTimer);
+        wheelResetTimer = setTimeout(() => {
+          wheelAccum = 0;
+          wheelResetTimer = null;
+        }, 220);
+
+        if (!state.fullscreenFill) {
+          if (e.deltaY < 0) {
+            wheelAccum += Math.abs(e.deltaY);
+            const enterThreshold = e.ctrlKey ? 8 : 30;
+            if (wheelAccum >= enterThreshold) {
+              wheelAccum = 0;
+              setFullscreenFill(true, { showBadge: true });
+            }
+          } else {
+            wheelAccum = 0;
+          }
+          return;
+        }
+
+        if (state.fillZoom <= 1.02 && e.deltaY > 0) {
+          wheelAccum += e.deltaY;
+          const exitThreshold = e.ctrlKey ? 18 : 90;
+          if (wheelAccum >= exitThreshold) {
+            wheelAccum = 0;
+            setFullscreenFill(false, { showBadge: true });
+          }
+          return;
+        }
+
+        wheelAccum = 0;
+        const step = e.ctrlKey
+          ? Math.exp(-e.deltaY * 0.012)
+          : Math.exp(-Math.max(-140, Math.min(140, e.deltaY)) * 0.0028);
+        zoomFillTo(state.fillZoom * step, e.clientX, e.clientY, { animate: false, showBadge: true });
+        showFullscreenControls();
+      }, { passive: false });
+
+      well?.addEventListener("pointerdown", (e) => {
+        if (pinchActive || activeTouches.size >= 2) return;
+        if (state.magnifierActive) {
+          if (e.pointerType !== "mouse") {
+            magPointerId = e.pointerId;
+            try {
+              well.setPointerCapture(e.pointerId);
+            } catch (_) {}
+            e.preventDefault();
+          }
+          positionMagnifier(e.clientX, e.clientY, e.pointerType);
+          return;
+        }
+        if (
+          state.fullscreenActive &&
+          state.fullscreenFill &&
+          (state.maxPanX > 1 || state.maxPanY > 1) &&
+          (e.pointerType !== "mouse" || e.button === 0)
+        ) {
+          stopPanPhysics();
+          cancelAnims(state.flipAnims);
+          state.isPanning = true;
+          state.panPointerId = e.pointerId;
+          state.panStartX = e.clientX;
+          state.panStartY = e.clientY;
+          state.panOriginX = state.panX;
+          state.panOriginY = state.panY;
+          state.panLastX = e.clientX;
+          state.panLastY = e.clientY;
+          state.panLastTime = performance.now();
+          state.panVelX = 0;
+          state.panVelY = 0;
+          well.classList.add("is-panning");
+          try {
+            well.setPointerCapture(e.pointerId);
+          } catch (_) {}
+          e.preventDefault();
+        }
+      });
+
+      well?.addEventListener("pointermove", (e) => {
+        if (pinchActive || activeTouches.size >= 2) return;
+        if (state.magnifierActive) {
+          if (e.pointerType !== "mouse" && magPointerId !== null && e.pointerId !== magPointerId) {
+            return;
+          }
+          positionMagnifier(e.clientX, e.clientY, e.pointerType);
+          return;
+        }
+        if (state.isPanning && (state.panPointerId === null || e.pointerId === state.panPointerId)) {
+          const now = performance.now();
+          const dt = Math.max(4, now - state.panLastTime);
+          const instVx = (e.clientX - state.panLastX) / dt;
+          const instVy = (e.clientY - state.panLastY) / dt;
+          state.panVelX = state.panVelX * 0.45 + instVx * 0.55;
+          state.panVelY = state.panVelY * 0.45 + instVy * 0.55;
+          state.panLastX = e.clientX;
+          state.panLastY = e.clientY;
+          state.panLastTime = now;
+
+          updatePanBounds();
+          const rawX = state.panOriginX + (e.clientX - state.panStartX);
+          const rawY = state.panOriginY + (e.clientY - state.panStartY);
+          if (prefersReducedMotion()) {
+            state.panX = Math.max(-state.maxPanX, Math.min(state.maxPanX, rawX));
+            state.panY = Math.max(-state.maxPanY, Math.min(state.maxPanY, rawY));
+            applyPanTransform({ clamp: true });
+          } else {
+            state.panX = applyRubberBand(rawX, state.maxPanX);
+            state.panY = applyRubberBand(rawY, state.maxPanY);
+            applyPanTransform({ clamp: false });
+          }
+        }
+      });
+
+      well?.addEventListener("pointerup", (e) => endPan(e, { launchPhysics: true }));
+      well?.addEventListener("pointercancel", (e) => endPan(e, { launchPhysics: true }));
+      well?.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "mouse") {
+          lens?.classList.remove("visible");
+        }
+      });
+
+      well?.addEventListener("dblclick", (e) => {
+        if (state.fullscreenActive && state.fullscreenFill && !state.magnifierActive) {
+          stopPanPhysics();
+          if (state.fillZoom > 1.05 || Math.abs(state.panX) > 4 || Math.abs(state.panY) > 4) {
+            state.panX = 0;
+            state.panY = 0;
+            zoomFillTo(1, window.innerWidth / 2, window.innerHeight / 2, { animate: true, showBadge: true });
+          } else {
+            zoomFillTo(2.2, e.clientX, e.clientY, { animate: true, showBadge: true });
+          }
+        }
+      });
+
+      // Level 2 Full-Bleed Fill Screen toggle + idle auto-hide controls
+      document.getElementById("fullscreen-fill-btn")?.addEventListener("click", (e) => {
+        setFramePopover(false, { instant: e.detail === 0 });
+        setFullscreenFill(!state.fullscreenFill, { instant: e.detail === 0 });
+      });
+
+      const placardBar = document.getElementById("showroom-placard-bar");
+      placardBar?.addEventListener("pointerenter", (e) => {
+        if (e.pointerType !== "mouse") return;
+        state.fsControlsHovered = true;
+        if (state.fullscreenActive && state.fullscreenFill) {
+          clearFullscreenIdleTimer();
+        }
+      });
+      placardBar?.addEventListener("pointerleave", (e) => {
+        if (e.pointerType !== "mouse") return;
+        state.fsControlsHovered = false;
+        if (state.fullscreenActive && state.fullscreenFill) {
+          showFullscreenControls();
+        }
+      });
+
+      const handleFullscreenActivity = () => {
+        if (state.fullscreenActive && state.fullscreenFill) {
+          showFullscreenControls();
+        }
+      };
+      document.addEventListener("pointermove", handleFullscreenActivity, { passive: true });
+      document.addEventListener("pointerdown", handleFullscreenActivity, { passive: true });
+      document.addEventListener("keydown", handleFullscreenActivity);
+
+      // Full Screen toggle + native fullscreenchange sync (standard + Safari webkit)
+      document.getElementById("fullscreen-toggle-btn")?.addEventListener("click", (e) => {
+        setFramePopover(false, { instant: e.detail === 0 });
+        setFullScreen(!state.fullscreenActive, { instant: e.detail === 0 });
+      });
+
+      const handleNativeFullscreenChange = () => {
+        if (!getNativeFullscreenElement() && state.fullscreenActive && state.fullscreenFill && state.nativeFullscreenEntered) {
+          state.nativeFullscreenEntered = false;
+          setFullscreenFill(false, { showBadge: true, instant: true });
+        } else if (state.fullscreenActive) {
+          stopPanPhysics();
+          cancelAnims(state.flipAnims);
+          fitFullscreenPainting();
+          requestAnimationFrame(() => {
+            if (state.fullscreenActive) fitFullscreenPainting();
+          });
+        }
+      };
+      document.addEventListener("fullscreenchange", handleNativeFullscreenChange);
+      document.addEventListener("webkitfullscreenchange", handleNativeFullscreenChange);
+      const handleViewportResize = () => {
+        if (state.fullscreenActive) {
+          stopPanPhysics();
+          fitFullscreenPainting();
+        }
+      };
+      window.addEventListener("resize", handleViewportResize);
+      window.visualViewport?.addEventListener("resize", handleViewportResize);
+      document.getElementById("showroom-painting")?.addEventListener("load", () => {
+        if (state.fullscreenActive) fitFullscreenPainting();
+      });
+
+      // Keyboard navigation (Escape closes music popover from any view; Showroom shortcuts stay instant)
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && musicState.popoverOpen) {
+          e.preventDefault();
+          setMusicPopover(false, { instant: true });
+          return;
+        }
+        if (state.view !== "showroom" || !state.activePainting) return;
+        const tag = e.target?.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA") return;
+
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          state.activeDetailIndex += 1;
+          renderActiveDetail({ direction: 1, instant: true });
+        } else if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          state.activeDetailIndex -= 1;
+          renderActiveDetail({ direction: -1, instant: true });
+        } else if (e.key === "m" || e.key === "M") {
+          e.preventDefault();
+          setFramePopover(false, { instant: true });
+          setMagnifier(!state.magnifierActive, { instant: true });
+        } else if (e.key === "f" || e.key === "F") {
+          e.preventDefault();
+          setFramePopover(false, { instant: true });
+          setFullScreen(!state.fullscreenActive, { instant: true });
+        } else if (e.key === "Escape") {
+          e.preventDefault();
+          if (state.framePopoverOpen) {
+            setFramePopover(false, { instant: true });
+          } else if (state.fullscreenActive && state.fullscreenFill) {
+            setFullscreenFill(false, { showBadge: true, instant: true });
+          } else if (state.fullscreenActive) {
+            setFullScreen(false, { instant: true });
+          } else if (state.magnifierActive) {
+            setMagnifier(false, { instant: true });
+          } else {
+            navigateTo("gallery", { instant: true });
+          }
+        }
+      });
+    }
+
+    // ==================== ULTRA-MINIMAL YOUTUBE AUDIO PLAYER ====================
+    const MUSIC_STORAGE_KEY = "atelier_noir_music_v1";
+    const DEFAULT_MUSIC_TRACKS = [
+      { id: "CvFH_6DNRCY", title: "Clair de Lune — Claude Debussy" },
+      { id: "S-Xm7s9eGxU", title: "Gymnopédie No. 1 — Erik Satie" },
+      { id: "mGQLXRTl3Z0", title: "Cello Suite No. 1 — J.S. Bach" }
+    ];
+
+    const musicState = {
+      tracks: [],
+      activeIndex: 0,
+      isPlaying: false,
+      isBuffering: false,
+      shuffle: false,
+      popoverOpen: false,
+      addDrawerOpen: false,
+      shuffleHistory: [],
+      ytApiPromise: null,
+      ytPlayer: null,
+      ytReady: false,
+      pendingLoadId: null,
+      pendingAutoPlay: false,
+      consecutiveErrors: 0,
+      statusTimer: null
+    };
+
+    function setMusicAddDrawer(open, options = {}) {
+      const { focusInput = false, instant = false } = options;
+      musicState.addDrawerOpen = Boolean(open);
+      const drawer = document.getElementById("music-add-drawer");
+      const toggleBtn = document.getElementById("music-add-toggle-btn");
+
+      const apply = () => {
+        drawer?.classList.toggle("open", musicState.addDrawerOpen);
+        toggleBtn?.setAttribute("aria-expanded", String(musicState.addDrawerOpen));
+        toggleBtn?.classList.toggle("is-active", musicState.addDrawerOpen);
+      };
+
+      if (instant) {
+        runInstant([drawer, toggleBtn], apply);
+      } else {
+        apply();
+      }
+
+      if (musicState.addDrawerOpen && focusInput) {
+        setTimeout(() => document.getElementById("music-url-input")?.focus(), 40);
+      }
+    }
+
+    function splitTrackDisplay(fullTitle) {
+      const text = String(fullTitle || "").trim();
+      const emParts = text.split(" — ");
+      if (emParts.length >= 2) {
+        return { main: emParts[0].trim(), sub: emParts.slice(1).join(" — ").trim() };
+      }
+      const dashParts = text.split(" - ");
+      if (dashParts.length >= 2) {
+        return { main: dashParts[0].trim(), sub: dashParts.slice(1).join(" - ").trim() };
+      }
+      return { main: text, sub: "" };
+    }
+
+    function loadSavedMusicState() {
+      try {
+        const raw = localStorage.getItem(MUSIC_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.tracks)) {
+            musicState.tracks = parsed.tracks
+              .filter((t) => t && typeof t.id === "string" && /^[a-zA-Z0-9_-]{11}$/.test(t.id))
+              .map((t) => ({ id: t.id, title: String(t.title || `YouTube Track (${t.id})`).slice(0, 140) }));
+            musicState.shuffle = Boolean(parsed.shuffle);
+            const idx = Number(parsed.activeIndex);
+            musicState.activeIndex = musicState.tracks.length
+              ? Math.max(0, Math.min(musicState.tracks.length - 1, Number.isFinite(idx) ? idx : 0))
+              : 0;
+            return;
+          }
+        }
+      } catch (_) {}
+      musicState.tracks = DEFAULT_MUSIC_TRACKS.map((t) => ({ ...t }));
+      musicState.activeIndex = 0;
+      musicState.shuffle = false;
+    }
+
+    function persistMusicState() {
+      try {
+        localStorage.setItem(MUSIC_STORAGE_KEY, JSON.stringify({
+          tracks: musicState.tracks,
+          activeIndex: musicState.activeIndex,
+          shuffle: musicState.shuffle
+        }));
+      } catch (_) {}
+    }
+
+    function extractYouTubeId(raw) {
+      const trimmed = String(raw || "").trim();
+      if (!trimmed) return null;
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+
+      let candidate = trimmed;
+      if (!/^https?:\/\//i.test(candidate)) {
+        candidate = "https://" + candidate;
+      }
+      try {
+        const url = new URL(candidate);
+        const host = url.hostname.replace(/^www\./i, "").toLowerCase();
+        if (host === "youtu.be") {
+          const seg = url.pathname.split("/").filter(Boolean)[0] || "";
+          if (/^[a-zA-Z0-9_-]{11}$/.test(seg)) return seg;
+        }
+        if (host === "youtube.com" || host === "m.youtube.com" || host === "music.youtube.com" || host === "youtube-nocookie.com") {
+          const vParam = url.searchParams.get("v");
+          if (vParam && /^[a-zA-Z0-9_-]{11}$/.test(vParam)) return vParam;
+          const parts = url.pathname.split("/").filter(Boolean);
+          if (parts.length >= 2 && ["shorts", "embed", "live", "v"].includes(parts[0]) && /^[a-zA-Z0-9_-]{11}$/.test(parts[1])) {
+            return parts[1];
+          }
+        }
+      } catch (_) {}
+
+      const fallbackMatch = trimmed.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([a-zA-Z0-9_-]{11})/);
+      return fallbackMatch ? fallbackMatch[1] : null;
+    }
+
+    function showMusicStatus(msg, durationMs = 2600) {
+      const el = document.getElementById("music-status-msg");
+      if (!el) return;
+      if (musicState.statusTimer) {
+        clearTimeout(musicState.statusTimer);
+        musicState.statusTimer = null;
+      }
+      if (!msg) {
+        el.textContent = "";
+        el.classList.add("hidden");
+        return;
+      }
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      if (durationMs > 0) {
+        musicState.statusTimer = setTimeout(() => {
+          el.classList.add("hidden");
+          musicState.statusTimer = null;
+        }, durationMs);
+      }
+    }
+
+    function setMusicPopover(open, options = {}) {
+      const { instant = false } = options;
+      musicState.popoverOpen = Boolean(open);
+      const popover = document.getElementById("music-popover");
+      const toggleBtn = document.getElementById("music-playlist-toggle-btn");
+
+      if (!musicState.popoverOpen && musicState.addDrawerOpen) {
+        setMusicAddDrawer(false, { instant: true });
+      }
+
+      const apply = () => {
+        popover?.classList.toggle("open", musicState.popoverOpen);
+        toggleBtn?.setAttribute("aria-expanded", String(musicState.popoverOpen));
+        toggleBtn?.classList.toggle("is-active", musicState.popoverOpen);
+      };
+
+      if (instant) {
+        runInstant([popover, toggleBtn], apply);
+      } else {
+        apply();
+      }
+    }
+
+    function getCurrentMusicTrack() {
+      if (!musicState.tracks.length) return null;
+      const idx = Math.max(0, Math.min(musicState.tracks.length - 1, musicState.activeIndex));
+      musicState.activeIndex = idx;
+      return musicState.tracks[idx];
+    }
+
+    function renderMusicUI() {
+      const track = getCurrentMusicTrack();
+      const eyebrow = document.getElementById("music-eyebrow");
+      const nowTitle = document.getElementById("music-now-title");
+      const nowArtist = document.getElementById("music-now-artist");
+      const hdrPlayBtn = document.getElementById("music-header-play-btn");
+      const hdrIconPlay = document.getElementById("music-hdr-icon-play");
+      const hdrIconPause = document.getElementById("music-hdr-icon-pause");
+      const panelPlayBtn = document.getElementById("music-play-btn");
+      const panelIconPlay = document.getElementById("music-panel-icon-play");
+      const panelIconPause = document.getElementById("music-panel-icon-pause");
+      const shuffleBtn = document.getElementById("music-shuffle-btn");
+      const listEl = document.getElementById("music-track-list");
+
+      const playingVisual = musicState.isPlaying || musicState.isBuffering;
+
+      if (eyebrow) {
+        if (!track) {
+          eyebrow.textContent = "Playlist Empty";
+        } else if (musicState.isBuffering) {
+          eyebrow.textContent = "Connecting…";
+        } else if (musicState.isPlaying) {
+          eyebrow.textContent = "Now Playing";
+        } else {
+          eyebrow.textContent = "Ready";
+        }
+      }
+      if (nowTitle) {
+        if (track) {
+          const { main, sub } = splitTrackDisplay(track.title);
+          nowTitle.textContent = main;
+          nowTitle.classList.remove("text-[#8e8e93]");
+          nowTitle.classList.add("text-[#f5f5f7]");
+          if (nowArtist) {
+            nowArtist.textContent = sub;
+            nowArtist.classList.toggle("hidden", !sub);
+          }
+        } else {
+          nowTitle.textContent = "No Tracks Yet";
+          nowTitle.classList.remove("text-[#f5f5f7]");
+          nowTitle.classList.add("text-[#8e8e93]");
+          if (nowArtist) {
+            nowArtist.textContent = "Tap + to add a YouTube link";
+            nowArtist.classList.remove("hidden");
+          }
+        }
+      }
+
+      hdrIconPlay?.classList.toggle("hidden", playingVisual);
+      hdrIconPause?.classList.toggle("hidden", !playingVisual);
+      hdrPlayBtn?.setAttribute("aria-pressed", String(playingVisual));
+      hdrPlayBtn?.setAttribute("aria-label", playingVisual ? "Pause ambient music" : "Play ambient music");
+      hdrPlayBtn?.setAttribute("title", playingVisual ? "Pause Music" : "Play Music");
+      hdrPlayBtn?.classList.toggle("is-gold", playingVisual);
+
+      panelIconPlay?.classList.toggle("hidden", playingVisual);
+      panelIconPause?.classList.toggle("hidden", !playingVisual);
+      panelPlayBtn?.setAttribute("aria-pressed", String(playingVisual));
+      panelPlayBtn?.setAttribute("aria-label", playingVisual ? "Pause music" : "Play music");
+
+      shuffleBtn?.setAttribute("aria-pressed", String(musicState.shuffle));
+      shuffleBtn?.classList.toggle("is-gold", musicState.shuffle);
+
+      if (listEl) {
+        listEl.innerHTML = "";
+        if (!musicState.tracks.length) {
+          const empty = document.createElement("p");
+          empty.className = "text-xs text-[#71717a] text-center py-5 px-2";
+          empty.textContent = "Tap + above to paste any YouTube link.";
+          listEl.appendChild(empty);
+          return;
+        }
+
+        musicState.tracks.forEach((item, idx) => {
+          const isCurrent = idx === musicState.activeIndex;
+          const row = document.createElement("div");
+          row.className = `music-track-row ${isCurrent ? "is-current" : ""}`;
+
+          const playTrigger = document.createElement("button");
+          playTrigger.type = "button";
+          playTrigger.className = "pressable flex-1 min-w-0 flex items-center gap-3 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded";
+          playTrigger.setAttribute("aria-label", `Play ${item.title}`);
+
+          const num = document.createElement("span");
+          num.className = "music-track-num";
+          num.textContent = String(idx + 1).padStart(2, "0");
+
+          const label = document.createElement("span");
+          label.className = `text-[13px] truncate transition-colors ${isCurrent ? "text-[#f5f5f7] font-normal" : "text-[#98989f] hover:text-[#e5e5ea]"}`;
+          label.textContent = item.title;
+
+          playTrigger.appendChild(num);
+          playTrigger.appendChild(label);
+          playTrigger.addEventListener("click", () => {
+            playMusicTrackAt(idx, true);
+          });
+
+          const removeBtn = document.createElement("button");
+          removeBtn.type = "button";
+          removeBtn.className = "music-track-remove pressable w-6 h-6 shrink-0 rounded-full inline-flex items-center justify-center text-[#8e8e93] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60";
+          removeBtn.setAttribute("aria-label", `Remove ${item.title}`);
+          removeBtn.setAttribute("title", "Remove");
+          removeBtn.innerHTML = `<svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>`;
+          removeBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            removeMusicTrackAt(idx);
+          });
+
+          row.appendChild(playTrigger);
+          row.appendChild(removeBtn);
+          listEl.appendChild(row);
+        });
+      }
+    }
+
+    function loadYouTubeIframeApi() {
+      if (window.YT && typeof window.YT.Player === "function") {
+        return Promise.resolve(window.YT);
+      }
+      if (musicState.ytApiPromise) return musicState.ytApiPromise;
+
+      musicState.ytApiPromise = new Promise((resolve, reject) => {
+        const prevReady = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => {
+          if (typeof prevReady === "function") {
+            try { prevReady(); } catch (_) {}
+          }
+          resolve(window.YT);
+        };
+        const script = document.createElement("script");
+        script.src = "https://www.youtube.com/iframe_api";
+        script.async = true;
+        script.onerror = () => {
+          musicState.ytApiPromise = null;
+          reject(new Error("YouTube API failed to load"));
+        };
+        document.head.appendChild(script);
+      });
+
+      return musicState.ytApiPromise;
+    }
+
+    function ensureYouTubePlayer(initialVideoId, autoPlay) {
+      if (musicState.ytPlayer && musicState.ytReady) {
+        return Promise.resolve(musicState.ytPlayer);
+      }
+
+      musicState.pendingLoadId = initialVideoId;
+      musicState.pendingAutoPlay = Boolean(autoPlay);
+
+      return loadYouTubeIframeApi().then((YT) => {
+        if (musicState.ytPlayer) return musicState.ytPlayer;
+
+        return new Promise((resolve) => {
+          musicState.ytPlayer = new YT.Player("yt-audio-player", {
+            height: "1",
+            width: "1",
+            videoId: musicState.pendingLoadId || initialVideoId,
+            playerVars: {
+              autoplay: musicState.pendingAutoPlay ? 1 : 0,
+              controls: 0,
+              disablekb: 1,
+              fs: 0,
+              iv_load_policy: 3,
+              modestbranding: 1,
+              playsinline: 1,
+              rel: 0
+            },
+            events: {
+              onReady: (ev) => {
+                musicState.ytReady = true;
+                try { ev.target.setVolume(80); } catch (_) {}
+                const targetId = musicState.pendingLoadId;
+                const shouldPlay = musicState.pendingAutoPlay;
+                musicState.pendingLoadId = null;
+                musicState.pendingAutoPlay = false;
+                if (targetId && shouldPlay) {
+                  try {
+                    const currentUrl = ev.target.getVideoUrl?.() || "";
+                    if (!currentUrl.includes(targetId)) {
+                      ev.target.loadVideoById(targetId);
+                    } else {
+                      ev.target.playVideo();
+                    }
+                  } catch (_) {}
+                }
+                resolve(ev.target);
+              },
+              onStateChange: (ev) => {
+                const S = window.YT?.PlayerState;
+                if (!S) return;
+                if (ev.data === S.PLAYING) {
+                  musicState.isPlaying = true;
+                  musicState.isBuffering = false;
+                  musicState.consecutiveErrors = 0;
+                  renderMusicUI();
+                } else if (ev.data === S.BUFFERING) {
+                  musicState.isBuffering = true;
+                  renderMusicUI();
+                } else if (ev.data === S.PAUSED || ev.data === S.CUED || ev.data === S.UNSTARTED) {
+                  musicState.isPlaying = false;
+                  musicState.isBuffering = false;
+                  renderMusicUI();
+                } else if (ev.data === S.ENDED) {
+                  musicState.isPlaying = false;
+                  musicState.isBuffering = false;
+                  playNextMusicTrack(true);
+                }
+              },
+              onError: () => {
+                musicState.isPlaying = false;
+                musicState.isBuffering = false;
+                musicState.consecutiveErrors += 1;
+                if (musicState.tracks.length > 1 && musicState.consecutiveErrors < musicState.tracks.length) {
+                  showMusicStatus("Track unavailable for embed — skipping");
+                  playNextMusicTrack(true);
+                } else {
+                  showMusicStatus("This YouTube video cannot be embedded");
+                  renderMusicUI();
+                }
+              }
+            }
+          });
+        });
+      }).catch(() => {
+        musicState.isPlaying = false;
+        musicState.isBuffering = false;
+        showMusicStatus("Could not reach YouTube audio player");
+        renderMusicUI();
+        return null;
+      });
+    }
+
+    function playMusicTrackAt(index, recordHistory = false) {
+      if (!musicState.tracks.length) {
+        setMusicPopover(true);
+        setMusicAddDrawer(true, { focusInput: true });
+        showMusicStatus("Paste a YouTube link first");
+        return;
+      }
+      const nextIdx = ((index % musicState.tracks.length) + musicState.tracks.length) % musicState.tracks.length;
+      if (recordHistory && nextIdx !== musicState.activeIndex) {
+        musicState.shuffleHistory.push(musicState.activeIndex);
+        if (musicState.shuffleHistory.length > 30) musicState.shuffleHistory.shift();
+      }
+      musicState.activeIndex = nextIdx;
+      const track = musicState.tracks[nextIdx];
+      musicState.isBuffering = true;
+      musicState.isPlaying = true;
+      persistMusicState();
+      renderMusicUI();
+
+      if (musicState.ytPlayer && musicState.ytReady) {
+        try {
+          musicState.ytPlayer.loadVideoById(track.id);
+          musicState.ytPlayer.playVideo();
+        } catch (_) {}
+      } else {
+        ensureYouTubePlayer(track.id, true);
+      }
+    }
+
+    function toggleMusicPlayback() {
+      const track = getCurrentMusicTrack();
+      if (!track) {
+        setMusicPopover(true);
+        setMusicAddDrawer(true, { focusInput: true });
+        showMusicStatus("Paste a YouTube link to start playing");
+        return;
+      }
+
+      if (musicState.isPlaying || musicState.isBuffering) {
+        musicState.isPlaying = false;
+        musicState.isBuffering = false;
+        musicState.pendingAutoPlay = false;
+        if (musicState.ytPlayer && musicState.ytReady) {
+          try { musicState.ytPlayer.pauseVideo(); } catch (_) {}
+        }
+        renderMusicUI();
+        return;
+      }
+
+      musicState.isBuffering = true;
+      musicState.isPlaying = true;
+      renderMusicUI();
+
+      if (musicState.ytPlayer && musicState.ytReady) {
+        try {
+          const currentUrl = musicState.ytPlayer.getVideoUrl?.() || "";
+          if (!currentUrl.includes(track.id)) {
+            musicState.ytPlayer.loadVideoById(track.id);
+          } else {
+            musicState.ytPlayer.playVideo();
+          }
+        } catch (_) {}
+      } else {
+        ensureYouTubePlayer(track.id, true);
+      }
+    }
+
+    function playNextMusicTrack(forcePlay = false) {
+      const len = musicState.tracks.length;
+      if (!len) return;
+      const shouldPlay = forcePlay || musicState.isPlaying || musicState.isBuffering;
+      let nextIdx = (musicState.activeIndex + 1) % len;
+      if (musicState.shuffle && len > 1) {
+        const candidates = [];
+        for (let i = 0; i < len; i += 1) {
+          if (i !== musicState.activeIndex) candidates.push(i);
+        }
+        nextIdx = candidates[Math.floor(Math.random() * candidates.length)];
+      }
+      if (shouldPlay) {
+        playMusicTrackAt(nextIdx, true);
+      } else {
+        musicState.shuffleHistory.push(musicState.activeIndex);
+        musicState.activeIndex = nextIdx;
+        persistMusicState();
+        renderMusicUI();
+      }
+    }
+
+    function playPrevMusicTrack() {
+      const len = musicState.tracks.length;
+      if (!len) return;
+
+      // If more than 3 seconds into a playing track, restart it like a native player
+      if (musicState.ytPlayer && musicState.ytReady && musicState.isPlaying) {
+        try {
+          if ((musicState.ytPlayer.getCurrentTime?.() || 0) > 3) {
+            musicState.ytPlayer.seekTo(0, true);
+            return;
+          }
+        } catch (_) {}
+      }
+
+      let prevIdx = (musicState.activeIndex - 1 + len) % len;
+      if (musicState.shuffle && musicState.shuffleHistory.length) {
+        const popped = musicState.shuffleHistory.pop();
+        if (typeof popped === "number" && popped >= 0 && popped < len) {
+          prevIdx = popped;
+        }
+      }
+
+      if (musicState.isPlaying || musicState.isBuffering) {
+        playMusicTrackAt(prevIdx, false);
+      } else {
+        musicState.activeIndex = prevIdx;
+        persistMusicState();
+        renderMusicUI();
+      }
+    }
+
+    function removeMusicTrackAt(idx) {
+      if (idx < 0 || idx >= musicState.tracks.length) return;
+      const removingCurrent = idx === musicState.activeIndex;
+      const wasPlaying = musicState.isPlaying || musicState.isBuffering;
+
+      musicState.tracks.splice(idx, 1);
+      musicState.shuffleHistory = [];
+
+      if (!musicState.tracks.length) {
+        musicState.activeIndex = 0;
+        musicState.isPlaying = false;
+        musicState.isBuffering = false;
+        if (musicState.ytPlayer && musicState.ytReady) {
+          try { musicState.ytPlayer.stopVideo(); } catch (_) {}
+        }
+        persistMusicState();
+        renderMusicUI();
+        return;
+      }
+
+      if (idx < musicState.activeIndex) {
+        musicState.activeIndex -= 1;
+      } else if (musicState.activeIndex >= musicState.tracks.length) {
+        musicState.activeIndex = 0;
+      }
+
+      persistMusicState();
+      if (removingCurrent && wasPlaying) {
+        playMusicTrackAt(musicState.activeIndex, false);
+      } else {
+        renderMusicUI();
+      }
+    }
+
+    function fetchYouTubeTitle(videoId) {
+      const endpoint = `https://www.youtube.com/oembed?url=${encodeURIComponent(`https://www.youtube.com/watch?v=${videoId}`)}&format=json`;
+      fetch(endpoint)
+        .then((res) => (res.ok ? res.json() : null))
+        .then((data) => {
+          if (!data || !data.title) return;
+          const target = musicState.tracks.find((t) => t.id === videoId);
+          if (!target) return;
+          target.title = String(data.title).trim().slice(0, 140);
+          persistMusicState();
+          renderMusicUI();
+        })
+        .catch(() => {});
+    }
+
+    function addYouTubeTrackFromInput(rawUrl) {
+      const videoId = extractYouTubeId(rawUrl);
+      if (!videoId) {
+        showMusicStatus("Paste a valid YouTube link (youtube.com or youtu.be)");
+        return false;
+      }
+
+      const existingIdx = musicState.tracks.findIndex((t) => t.id === videoId);
+      if (existingIdx >= 0) {
+        showMusicStatus("Already in playlist — playing now");
+        setMusicAddDrawer(false);
+        playMusicTrackAt(existingIdx, true);
+        return true;
+      }
+
+      const wasEmpty = musicState.tracks.length === 0;
+      musicState.tracks.push({ id: videoId, title: `YouTube Track (${videoId})` });
+      if (wasEmpty) {
+        musicState.activeIndex = 0;
+      }
+      persistMusicState();
+      renderMusicUI();
+      setMusicAddDrawer(false);
+      showMusicStatus("Added to playlist");
+      fetchYouTubeTitle(videoId);
+      return true;
+    }
+
+    function setupMusicPlayer() {
+      loadSavedMusicState();
+      renderMusicUI();
+
+      const controlsWrap = document.getElementById("music-header-controls");
+
+      document.getElementById("music-header-play-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        toggleMusicPlayback();
+      });
+
+      document.getElementById("music-playlist-toggle-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMusicPopover(!musicState.popoverOpen, { instant: e.detail === 0 });
+      });
+
+      document.getElementById("music-add-toggle-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const nextOpen = !musicState.addDrawerOpen;
+        setMusicAddDrawer(nextOpen, { focusInput: nextOpen, instant: e.detail === 0 });
+      });
+
+      document.getElementById("music-play-btn")?.addEventListener("click", () => {
+        toggleMusicPlayback();
+      });
+
+      document.getElementById("music-next-btn")?.addEventListener("click", () => {
+        playNextMusicTrack(false);
+      });
+
+      document.getElementById("music-prev-btn")?.addEventListener("click", () => {
+        playPrevMusicTrack();
+      });
+
+      document.getElementById("music-shuffle-btn")?.addEventListener("click", () => {
+        musicState.shuffle = !musicState.shuffle;
+        persistMusicState();
+        renderMusicUI();
+      });
+
+      document.getElementById("music-add-form")?.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const input = document.getElementById("music-url-input");
+        if (!input) return;
+        if (addYouTubeTrackFromInput(input.value)) {
+          input.value = "";
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        if (musicState.popoverOpen && controlsWrap && !controlsWrap.contains(e.target)) {
+          setMusicPopover(false);
+        }
+      });
+    }
+
+    function initApp() {
+      applyFrame(getSavedFrameId(), false);
+      renderHero();
+      renderCenturyFilters();
+      renderPaintingsGrid(false);
+      setupListeners();
+      setupMusicPlayer();
+      updateNavStyles();
+    }
+
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", initApp);
+    } else {
+      initApp();
+    }
+  </script>
+</body>
+</html>
