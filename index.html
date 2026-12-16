@@ -4873,6 +4873,9 @@
       ytReady: false,
       pendingLoadId: null,
       pendingAutoPlay: false,
+      autoPlayArmed: false,
+      userInteractedWithMusic: false,
+      silentAutoPlayError: false,
       consecutiveErrors: 0,
       statusTimer: null
     };
@@ -5216,13 +5219,15 @@
       return musicState.ytApiPromise;
     }
 
-    function ensureYouTubePlayer(initialVideoId, autoPlay) {
+    function ensureYouTubePlayer(initialVideoId, autoPlay, options = {}) {
+      const { silentError = false } = options;
       if (musicState.ytPlayer && musicState.ytReady) {
         return Promise.resolve(musicState.ytPlayer);
       }
 
       musicState.pendingLoadId = initialVideoId;
       musicState.pendingAutoPlay = Boolean(autoPlay);
+      musicState.silentAutoPlayError = Boolean(silentError);
 
       return loadYouTubeIframeApi().then((YT) => {
         if (musicState.ytPlayer) return musicState.ytPlayer;
@@ -5268,6 +5273,8 @@
                 if (ev.data === S.PLAYING) {
                   musicState.isPlaying = true;
                   musicState.isBuffering = false;
+                  musicState.autoPlayArmed = false;
+                  musicState.silentAutoPlayError = false;
                   musicState.consecutiveErrors = 0;
                   renderMusicUI();
                 } else if (ev.data === S.BUFFERING) {
@@ -5291,7 +5298,9 @@
                   showMusicStatus("Track unavailable for embed — skipping");
                   playNextMusicTrack(true);
                 } else {
-                  showMusicStatus("This YouTube video cannot be embedded");
+                  if (!musicState.silentAutoPlayError) {
+                    showMusicStatus("This YouTube video cannot be embedded");
+                  }
                   renderMusicUI();
                 }
               }
@@ -5301,7 +5310,9 @@
       }).catch(() => {
         musicState.isPlaying = false;
         musicState.isBuffering = false;
-        showMusicStatus("Could not reach YouTube audio player");
+        if (!musicState.silentAutoPlayError) {
+          showMusicStatus("Could not reach YouTube audio player");
+        }
         renderMusicUI();
         return null;
       });
@@ -5319,6 +5330,9 @@
         musicState.shuffleHistory.push(musicState.activeIndex);
         if (musicState.shuffleHistory.length > 30) musicState.shuffleHistory.shift();
       }
+      musicState.autoPlayArmed = false;
+      musicState.userInteractedWithMusic = true;
+      musicState.silentAutoPlayError = false;
       musicState.activeIndex = nextIdx;
       const track = musicState.tracks[nextIdx];
       musicState.isBuffering = true;
@@ -5336,13 +5350,20 @@
       }
     }
 
-    function toggleMusicPlayback() {
+    function toggleMusicPlayback(options = {}) {
+      const { fromAutoUnlock = false } = options;
       const track = getCurrentMusicTrack();
       if (!track) {
         setMusicPopover(true);
         setMusicAddDrawer(true, { focusInput: true });
         showMusicStatus("Paste a YouTube link to start playing");
         return;
+      }
+
+      musicState.autoPlayArmed = false;
+      if (!fromAutoUnlock) {
+        musicState.userInteractedWithMusic = true;
+        musicState.silentAutoPlayError = false;
       }
 
       if (musicState.isPlaying || musicState.isBuffering) {
@@ -5370,7 +5391,7 @@
           }
         } catch (_) {}
       } else {
-        ensureYouTubePlayer(track.id, true);
+        ensureYouTubePlayer(track.id, true, { silentError: fromAutoUnlock });
       }
     }
 
@@ -5585,6 +5606,38 @@
         }
         setMusicPopover(false);
       });
+
+      const initialTrack = getCurrentMusicTrack();
+      if (initialTrack) {
+        musicState.autoPlayArmed = true;
+        ensureYouTubePlayer(initialTrack.id, true, { silentError: true });
+
+        const unlockAutoPlay = (e) => {
+          if (!musicState.autoPlayArmed || musicState.userInteractedWithMusic || musicState.isPlaying) {
+            document.removeEventListener("pointerdown", unlockAutoPlay, true);
+            document.removeEventListener("keydown", unlockAutoPlay, true);
+            return;
+          }
+          const target = e.target;
+          if (
+            target?.closest?.("#music-header-play-btn") ||
+            target?.closest?.("#music-play-btn") ||
+            target?.closest?.("#fs-music-play-btn")
+          ) {
+            musicState.autoPlayArmed = false;
+            document.removeEventListener("pointerdown", unlockAutoPlay, true);
+            document.removeEventListener("keydown", unlockAutoPlay, true);
+            return;
+          }
+          musicState.autoPlayArmed = false;
+          document.removeEventListener("pointerdown", unlockAutoPlay, true);
+          document.removeEventListener("keydown", unlockAutoPlay, true);
+          toggleMusicPlayback({ fromAutoUnlock: true });
+        };
+
+        document.addEventListener("pointerdown", unlockAutoPlay, { capture: true, passive: true });
+        document.addEventListener("keydown", unlockAutoPlay, { capture: true });
+      }
     }
 
     function initApp() {
