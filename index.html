@@ -2049,6 +2049,7 @@
         century: "15th C.",
         movement: "Early Netherlandish",
         museum: "National Gallery, London",
+        medium: "Oil on oak panel",
         dimensions: "82.2 × 60 cm",
         image: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Van_Eyck_-_Arnolfini_Portrait.jpg/1280px-Van_Eyck_-_Arnolfini_Portrait.jpg",
         imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/33/Van_Eyck_-_Arnolfini_Portrait.jpg/3840px-Van_Eyck_-_Arnolfini_Portrait.jpg",
@@ -2202,6 +2203,7 @@
         century: "15th C.",
         movement: "Early Renaissance",
         museum: "Uffizi Gallery, Florence",
+        medium: "Tempera on canvas",
         dimensions: "172.5 × 278.5 cm",
         image: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1280px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
         imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/3840px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg",
@@ -2406,6 +2408,7 @@
         century: "16th–17th C.",
         movement: "High Renaissance",
         museum: "Louvre Museum, Paris",
+        medium: "Oil on poplar panel",
         dimensions: "77 × 53 cm",
         image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1280px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
         imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/3840px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
@@ -2414,7 +2417,7 @@
           {
             eyebrow: "DETAIL · SFUMATO",
             title: "The Elusive Sfumato Smile",
-            story: "Leonardo built the corners of her mouth from up to forty whisper-thin translucent oil glazes without a single hard outline. Because peripheral vision reads broad shadows more readily than direct gaze, her smile seems to brighten when you look at her eyes and soften when you look straight at her lips.",
+            story: "X-ray fluorescence analysis at the Louvre (C2RMF) revealed that Leonardo modeled the shadows around her mouth with ultra-thin translucent glazes—each only 1–2 micrometers thick, totaling 30–40 micrometers—tinted with manganese oxide rather than hard outlines. Because peripheral vision reads soft shadows more readily than direct gaze, her smile seems to shift as your eyes move.",
             focal: "Center Upper",
             technique: "Multi-Layer Sfumato",
             ox: 50, oy: 22, x: 45, y: 38, zoom: 3.4,
@@ -2423,7 +2426,7 @@
           {
             eyebrow: "DETAIL · OPTICAL GAZE",
             title: "The Following Gaze & Sheer Veil",
-            story: "Subtly shaded tear ducts and soft orbital shadows give her eyes an uncanny sense of presence from almost any angle. Tracing across her forehead and temples is a gossamer dark guarnello veil, painted with translucent strokes so delicate they nearly vanish into her hairline.",
+            story: "Subtly shaded tear ducts and soft orbital shadows give her eyes an uncanny sense of presence from almost any angle. Tracing across her forehead and temples is a gossamer dark silk head veil, painted with strokes so delicate they nearly vanish into her hairline.",
             focal: "Upper Center",
             technique: "Translucent Glaze",
             ox: 50, oy: 0, x: 46, y: 34, zoom: 3.2,
@@ -2431,8 +2434,8 @@
           },
           {
             eyebrow: "DETAIL · TEXTILE CRAFT",
-            title: "Embroidered Bodice & Knotwork",
-            story: "Along the pleated neckline of her dark Florentine gown runs a ribbon of intricate gold-brown interlacing knots—a signature Leonardesque motif echoing his geometric studies of woven cords and braided water currents.",
+            title: "Embroidered Bodice & Guarnello",
+            story: "Along the pleated neckline of her Florentine gown runs a ribbon of intricate gold-brown interlacing knots. Infrared imaging at the Louvre also identified a sheer gauze overdress—a guarnello—draped over her shoulders, a garment traditionally worn by expectant or new mothers.",
             focal: "Center Chest",
             technique: "Fine Linear Glazing",
             ox: 50, oy: 50, x: 41, y: 54, zoom: 3.5,
@@ -3420,7 +3423,7 @@
           `;
         }
         if (metaEl) {
-          metaEl.textContent = `${painting.artist}, ${painting.year} · Oil on canvas · ${painting.museum}`;
+          metaEl.textContent = `${painting.artist}, ${painting.year} · ${painting.medium || "Oil on canvas"} · ${painting.museum}`;
         }
 
         renderInvisibleHoverZones(painting);
