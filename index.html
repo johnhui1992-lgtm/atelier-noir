@@ -2397,6 +2397,66 @@
             zone: { left: 4, top: 24, width: 30, height: 38 }
           }
         ]
+      },
+      {
+        id: "mona-lisa",
+        title: "Mona Lisa",
+        artist: "Leonardo da Vinci",
+        year: "c. 1503–1506",
+        century: "16th–17th C.",
+        movement: "High Renaissance",
+        museum: "Louvre Museum, Paris",
+        dimensions: "77 × 53 cm",
+        image: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/1280px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+        imageHiRes: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/3840px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+        summary: "Lisa Gherardini emerges from smoky sfumato glazes before a primeval valley—an enduring study of living breath, quiet poise, and optical ambiguity.",
+        details: [
+          {
+            eyebrow: "DETAIL · SFUMATO",
+            title: "The Elusive Sfumato Smile",
+            story: "Leonardo built the corners of her mouth from up to forty whisper-thin translucent oil glazes without a single hard outline. Because peripheral vision reads broad shadows more readily than direct gaze, her smile seems to brighten when you look at her eyes and soften when you look straight at her lips.",
+            focal: "Center Upper",
+            technique: "Multi-Layer Sfumato",
+            ox: 50, oy: 22, x: 45, y: 38, zoom: 3.4,
+            zone: { left: 34, top: 26, width: 24, height: 12 }
+          },
+          {
+            eyebrow: "DETAIL · OPTICAL GAZE",
+            title: "The Following Gaze & Sheer Veil",
+            story: "Subtly shaded tear ducts and soft orbital shadows give her eyes an uncanny sense of presence from almost any angle. Tracing across her forehead and temples is a gossamer dark guarnello veil, painted with translucent strokes so delicate they nearly vanish into her hairline.",
+            focal: "Upper Center",
+            technique: "Translucent Glaze",
+            ox: 50, oy: 0, x: 46, y: 34, zoom: 3.2,
+            zone: { left: 32, top: 14, width: 28, height: 12 }
+          },
+          {
+            eyebrow: "DETAIL · TEXTILE CRAFT",
+            title: "Embroidered Bodice & Knotwork",
+            story: "Along the pleated neckline of her dark Florentine gown runs a ribbon of intricate gold-brown interlacing knots—a signature Leonardesque motif echoing his geometric studies of woven cords and braided water currents.",
+            focal: "Center Chest",
+            technique: "Fine Linear Glazing",
+            ox: 50, oy: 50, x: 41, y: 54, zoom: 3.5,
+            zone: { left: 28, top: 46, width: 28, height: 14 }
+          },
+          {
+            eyebrow: "DETAIL · POISE & ANATOMY",
+            title: "The Folded Hands in Repose",
+            story: "Resting effortlessly on the wooden arm of her loggia chair, her right hand drapes over her left wrist with relaxed anatomical weight. The pyramid formed by her head and folded hands became the archetype for Renaissance portraiture.",
+            focal: "Lower Center",
+            technique: "Chiaroscuro Modeling",
+            ox: 50, oy: 100, x: 41, y: 74, zoom: 2.3,
+            zone: { left: 20, top: 72, width: 42, height: 20 }
+          },
+          {
+            eyebrow: "DETAIL · AERIAL PERSPECTIVE",
+            title: "The Arched Bridge & Distant Valley",
+            story: "Beyond her left shoulder, a miniature stone bridge spans a winding Tuscan river before dissolving into cool blue-grey peaks. Leonardo deliberately set the right horizon slightly higher than the left, lending the landscape a dreamlike, primordial depth.",
+            focal: "Right Midground",
+            technique: "Aerial Perspective",
+            ox: 50, oy: 45, x: 96, y: 48, zoom: 3.6,
+            zone: { left: 68, top: 34, width: 30, height: 22 }
+          }
+        ]
       }
     ];
 
@@ -3446,6 +3506,9 @@
 
       const applyCopyAndLoupe = () => {
         if (cutoutImg) {
+          const ox = Number.isFinite(detail.ox) ? detail.ox : 50;
+          const oy = Number.isFinite(detail.oy) ? detail.oy : 50;
+          cutoutImg.style.objectPosition = `${ox}% ${oy}%`;
           cutoutImg.style.transformOrigin = `${detail.x}% ${detail.y}%`;
           cutoutImg.style.transform = `scale(${detail.zoom})`;
         }
