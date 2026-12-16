@@ -461,9 +461,25 @@
       justify-content: center;
     }
 
+    #view-showroom.details-hidden #showroom-inspector-aside {
+      display: none;
+    }
+
+    #view-showroom.details-hidden #showroom-stage {
+      grid-column: 1 / -1;
+    }
+
+    @media (min-width: 1024px) {
+      #view-showroom.details-hidden .showroom-painting-img {
+        max-height: min(66vh, 620px);
+        max-width: min(84vw, 960px);
+      }
+    }
+
     body.fullscreen-painting-mode #showroom-inspector-aside,
     body.fullscreen-painting-mode #museum-placard,
-    body.fullscreen-painting-mode #frame-picker-wrap {
+    body.fullscreen-painting-mode #frame-picker-wrap,
+    body.fullscreen-painting-mode #details-toggle-btn {
       display: none;
     }
 
@@ -1706,6 +1722,20 @@
                   </svg>
                 </button>
                 <button
+                  id="details-toggle-btn"
+                  type="button"
+                  aria-pressed="false"
+                  aria-controls="showroom-inspector-aside"
+                  aria-label="Hide details panel (D)"
+                  title="Hide Details (D)"
+                  class="vision-circle-btn w-9 h-9 rounded-full inline-flex items-center justify-center text-[#d1d1d6] hover:text-white cursor-pointer"
+                >
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="16" rx="2.5"></rect>
+                    <path d="M14.5 4v16"></path>
+                  </svg>
+                </button>
+                <button
                   id="fs-music-play-btn"
                   type="button"
                   aria-pressed="false"
@@ -2577,6 +2607,7 @@
       activeDetailIndex: 0,
       activeFrameId: "baroque",
       framePopoverOpen: false,
+      detailsHidden: false,
       magnifierActive: false,
       fullscreenActive: false,
       fullscreenFill: false,
@@ -3481,6 +3512,7 @@
         }
 
         renderInvisibleHoverZones(painting);
+        setDetailsHidden(false, { instant: true });
         renderActiveDetail({ instant: true });
         upgradeActivePaintingToHiRes(painting);
 
@@ -3662,6 +3694,44 @@
       } else {
         apply();
       }
+    }
+
+    function setDetailsHidden(hidden, options = {}) {
+      const { instant = false } = options;
+      const next = Boolean(hidden);
+      const changed = state.detailsHidden !== next;
+      state.detailsHidden = next;
+
+      const showroomEl = document.getElementById("view-showroom");
+      const gridEl = document.getElementById("showroom-grid");
+      const btn = document.getElementById("details-toggle-btn");
+
+      const apply = () => {
+        showroomEl?.classList.toggle("details-hidden", state.detailsHidden);
+        if (btn) {
+          btn.setAttribute("aria-pressed", String(state.detailsHidden));
+          const label = state.detailsHidden ? "Show details panel (D)" : "Hide details panel (D)";
+          const title = state.detailsHidden ? "Show Details (D)" : "Hide Details (D)";
+          btn.setAttribute("aria-label", label);
+          btn.setAttribute("title", title);
+        }
+      };
+
+      if (instant || !changed || !gridEl) {
+        cancelFadeSlot("showroom-layout");
+        apply();
+        return;
+      }
+
+      runFadeSwap(
+        "showroom-layout",
+        gridEl,
+        apply,
+        {
+          fadeOutMs: FADE_TIMING.contentOut,
+          fadeInMs: FADE_TIMING.contentIn
+        }
+      );
     }
 
     function positionMagnifier(clientX, clientY, pointerType = "mouse") {
@@ -4594,6 +4664,12 @@
       document.addEventListener("pointerdown", handleFullscreenActivity, { passive: true });
       document.addEventListener("keydown", handleFullscreenActivity);
 
+      // Hide/Show Details toggle
+      document.getElementById("details-toggle-btn")?.addEventListener("click", (e) => {
+        setFramePopover(false, { instant: e.detail === 0 });
+        setDetailsHidden(!state.detailsHidden, { instant: e.detail === 0 });
+      });
+
       // Full Screen toggle + native fullscreenchange sync (standard + Safari webkit)
       document.getElementById("fullscreen-toggle-btn")?.addEventListener("click", (e) => {
         setFramePopover(false, { instant: e.detail === 0 });
@@ -4650,6 +4726,10 @@
           e.preventDefault();
           setFramePopover(false, { instant: true });
           setMagnifier(!state.magnifierActive, { instant: true });
+        } else if ((e.key === "d" || e.key === "D") && !state.fullscreenActive) {
+          e.preventDefault();
+          setFramePopover(false, { instant: true });
+          setDetailsHidden(!state.detailsHidden, { instant: true });
         } else if (e.key === "f" || e.key === "F") {
           e.preventDefault();
           setFramePopover(false, { instant: true });
