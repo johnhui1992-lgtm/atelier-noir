@@ -1279,20 +1279,28 @@
       transform: rotate(45deg);
     }
 
-    .music-add-drawer {
+    .music-add-drawer,
+    .music-help-drawer {
       overflow: hidden;
       max-height: 0;
       opacity: 0;
       margin-bottom: 0;
       pointer-events: none;
       transition:
-        max-height 200ms var(--ease-out-quint),
+        max-height 220ms var(--ease-out-quint),
         opacity 180ms var(--ease-out-quint),
-        margin-bottom 200ms var(--ease-out-quint);
+        margin-bottom 220ms var(--ease-out-quint);
     }
 
     .music-add-drawer.open {
       max-height: 68px;
+      opacity: 1;
+      margin-bottom: 12px;
+      pointer-events: auto;
+    }
+
+    .music-help-drawer.open {
+      max-height: 220px;
       opacity: 1;
       margin-bottom: 12px;
       pointer-events: auto;
@@ -1355,7 +1363,8 @@
       .music-add-toggle svg {
         transition: none;
       }
-      .music-add-drawer {
+      .music-add-drawer,
+      .music-help-drawer {
         transition: opacity 150ms ease-out;
       }
     }
@@ -1826,23 +1835,40 @@
     aria-label="Ambient YouTube music player"
     class="music-popover text-left"
   >
-    <!-- Top Row: Eyebrow + Subtle '+' Add-Link Toggle -->
+    <!-- Top Row: Eyebrow + Subtle '?' Help & '+' Add-Link Toggles -->
     <div class="flex items-center justify-between gap-2">
       <p id="music-eyebrow" class="text-[10px] uppercase tracking-[0.22em] text-[#8e8e93] font-medium">Ready</p>
-      <button
-        id="music-add-toggle-btn"
-        type="button"
-        aria-expanded="false"
-        aria-controls="music-add-drawer"
-        aria-label="Add YouTube link"
-        title="Add YouTube Link"
-        class="music-icon-btn music-add-toggle -mr-1.5 w-7 h-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-      >
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 5v14"></path>
-          <path d="M5 12h14"></path>
-        </svg>
-      </button>
+      <div class="flex items-center gap-0.5 -mr-1.5">
+        <button
+          id="music-help-toggle-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="music-help-drawer"
+          aria-label="How this player works"
+          title="How this player works"
+          class="music-icon-btn w-7 h-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"></circle>
+            <path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.6-2.4 2.1-2.4 3.3"></path>
+            <circle cx="12" cy="17.2" r="0.6" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </button>
+        <button
+          id="music-add-toggle-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="music-add-drawer"
+          aria-label="Add YouTube link"
+          title="Add YouTube Link"
+          class="music-icon-btn music-add-toggle w-7 h-7 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 5v14"></path>
+            <path d="M5 12h14"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Editorial Serif Track Title + Composer -->
@@ -1851,26 +1877,9 @@
       <p id="music-now-artist" class="text-xs text-[#8e8e93] mt-1 truncate"></p>
     </div>
 
-    <!-- Symmetrical Transport Row: Shuffle on left, Prev · [Play] · Next dead-center -->
+    <!-- Symmetrical Transport Row: Prev · [Play] · Next dead-center, Shuffle on right -->
     <div class="grid grid-cols-[1fr_auto_1fr] items-center my-5">
-      <div class="flex items-center justify-start">
-        <button
-          id="music-shuffle-btn"
-          type="button"
-          aria-pressed="false"
-          aria-label="Toggle shuffle"
-          title="Shuffle"
-          class="music-icon-btn -ml-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"></path>
-            <path d="m18 2 4 4-4 4"></path>
-            <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"></path>
-            <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"></path>
-            <path d="m18 14 4 4-4 4"></path>
-          </svg>
-        </button>
-      </div>
+      <span aria-hidden="true"></span>
 
       <div class="flex items-center justify-center gap-4">
         <button
@@ -1917,7 +1926,24 @@
         </button>
       </div>
 
-      <span aria-hidden="true"></span>
+      <div class="flex items-center justify-end">
+        <button
+          id="music-shuffle-btn"
+          type="button"
+          aria-pressed="false"
+          aria-label="Toggle shuffle"
+          title="Shuffle"
+          class="music-icon-btn -mr-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22"></path>
+            <path d="m18 2 4 4-4 4"></path>
+            <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2"></path>
+            <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8"></path>
+            <path d="m18 14 4 4-4 4"></path>
+          </svg>
+        </button>
+      </div>
     </div>
 
     <!-- Collapsible Add YouTube Link Drawer (hidden until '+' is tapped) -->
@@ -1941,6 +1967,18 @@
           Add
         </button>
       </form>
+    </div>
+
+    <!-- Collapsible Player Help Drawer (hidden until '?' is tapped) -->
+    <div id="music-help-drawer" class="music-help-drawer" role="region" aria-label="How this music player works">
+      <div class="border-t border-white/[0.08] pt-3 pb-1 space-y-2 text-[11px] leading-relaxed text-[#a1a1a8]">
+        <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4b26f]">How This Player Works</p>
+        <ul class="space-y-1.5 list-none m-0 p-0">
+          <li><span class="text-[#d4b26f] mr-1.5">·</span>Tap <span class="text-[#f5f5f7]">+</span> to paste any YouTube link into your playlist.</li>
+          <li><span class="text-[#d4b26f] mr-1.5">·</span>Tracks you add stay saved privately in your own browser only and won't affect anyone else.</li>
+          <li><span class="text-[#d4b26f] mr-1.5">·</span>Music keeps playing seamlessly across Gallery, Showroom, and Full Screen.</li>
+        </ul>
+      </div>
     </div>
     <p id="music-status-msg" class="hidden text-[11px] text-[#d4b26f] mb-2.5 leading-snug" role="status" aria-live="polite"></p>
 
@@ -4629,6 +4667,7 @@
       shuffle: false,
       popoverOpen: false,
       addDrawerOpen: false,
+      helpDrawerOpen: false,
       shuffleHistory: [],
       ytApiPromise: null,
       ytPlayer: null,
@@ -4639,9 +4678,34 @@
       statusTimer: null
     };
 
+    function setMusicHelpDrawer(open, options = {}) {
+      const { instant = false } = options;
+      musicState.helpDrawerOpen = Boolean(open);
+      if (musicState.helpDrawerOpen && musicState.addDrawerOpen) {
+        setMusicAddDrawer(false, { instant: true });
+      }
+      const drawer = document.getElementById("music-help-drawer");
+      const toggleBtn = document.getElementById("music-help-toggle-btn");
+
+      const apply = () => {
+        drawer?.classList.toggle("open", musicState.helpDrawerOpen);
+        toggleBtn?.setAttribute("aria-expanded", String(musicState.helpDrawerOpen));
+        toggleBtn?.classList.toggle("is-active", musicState.helpDrawerOpen);
+      };
+
+      if (instant) {
+        runInstant([drawer, toggleBtn], apply);
+      } else {
+        apply();
+      }
+    }
+
     function setMusicAddDrawer(open, options = {}) {
       const { focusInput = false, instant = false } = options;
       musicState.addDrawerOpen = Boolean(open);
+      if (musicState.addDrawerOpen && musicState.helpDrawerOpen) {
+        setMusicHelpDrawer(false, { instant: true });
+      }
       const drawer = document.getElementById("music-add-drawer");
       const toggleBtn = document.getElementById("music-add-toggle-btn");
 
@@ -5269,6 +5333,11 @@
       fsPlaylistBtn?.addEventListener("click", (e) => {
         e.stopPropagation();
         setMusicPopover(!musicState.popoverOpen, { instant: e.detail === 0 });
+      });
+
+      document.getElementById("music-help-toggle-btn")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setMusicHelpDrawer(!musicState.helpDrawerOpen, { instant: e.detail === 0 });
       });
 
       document.getElementById("music-add-toggle-btn")?.addEventListener("click", (e) => {
