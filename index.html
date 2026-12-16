@@ -4038,7 +4038,7 @@
       applyPanTransform({ clamp: true });
 
       if (showBadge) {
-        showZoomBadge(state.fillZoom <= 1.03 ? "Zoomed to fill" : `${state.fillZoom.toFixed(1)}×`);
+        showZoomBadge(state.fillZoom <= 1.03 ? "Fit to screen" : `${state.fillZoom.toFixed(1)}×`);
       }
     }
 
@@ -4065,9 +4065,9 @@
       if (state.fullscreenFill) {
         const vw = window.innerWidth;
         const vh = window.innerHeight;
-        const scale = Math.max(vw / natW, vh / natH);
-        const dispW = Math.ceil(natW * scale);
-        const dispH = Math.ceil(natH * scale);
+        const scale = Math.min(vw / natW, vh / natH);
+        const dispW = Math.round(natW * scale);
+        const dispH = Math.round(natH * scale);
 
         state.coverW = dispW;
         state.coverH = dispH;
@@ -4189,7 +4189,7 @@
 
       if (state.fullscreenFill) {
         showFullscreenControls();
-        if (showBadge) showZoomBadge("Zoomed to fill");
+        if (showBadge) showZoomBadge("Fit to screen");
       } else {
         clearFullscreenIdleTimer();
         if (showBadge && wasFill && state.fullscreenActive) showZoomBadge("Framed");
@@ -4622,19 +4622,6 @@
       well?.addEventListener("pointerleave", (e) => {
         if (e.pointerType === "mouse") {
           lens?.classList.remove("visible");
-        }
-      });
-
-      well?.addEventListener("dblclick", (e) => {
-        if (state.fullscreenActive && state.fullscreenFill && !state.magnifierActive) {
-          stopPanPhysics();
-          if (state.fillZoom > 1.05 || Math.abs(state.panX) > 4 || Math.abs(state.panY) > 4) {
-            state.panX = 0;
-            state.panY = 0;
-            zoomFillTo(1, window.innerWidth / 2, window.innerHeight / 2, { animate: true, showBadge: true });
-          } else {
-            zoomFillTo(2.2, e.clientX, e.clientY, { animate: true, showBadge: true });
-          }
         }
       });
 
