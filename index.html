@@ -3797,6 +3797,31 @@
       }
     }
 
+    function clearDetailsLayoutAnims() {
+      if (Array.isArray(state.detailsLayoutAnims)) {
+        while (state.detailsLayoutAnims.length) {
+          try {
+            state.detailsLayoutAnims.pop().cancel();
+          } catch (_) {}
+        }
+      } else {
+        state.detailsLayoutAnims = [];
+      }
+      const aside = document.getElementById("showroom-inspector-aside");
+      if (aside) {
+        aside.style.position = "";
+        aside.style.left = "";
+        aside.style.top = "";
+        aside.style.width = "";
+        aside.style.height = "";
+        aside.style.margin = "";
+        aside.style.pointerEvents = "";
+        aside.style.zIndex = "";
+        aside.style.opacity = "";
+        aside.style.display = "";
+      }
+    }
+
     function setDetailsHidden(hidden, options = {}) {
       const { instant = false } = options;
       const next = Boolean(hidden);
@@ -3804,7 +3829,9 @@
       state.detailsHidden = next;
 
       const showroomEl = document.getElementById("view-showroom");
-      const gridEl = document.getElementById("showroom-grid");
+      const frameWrap = document.querySelector("#showroom-stage .frame-shadow-wrap");
+      const placardBar = document.getElementById("showroom-placard-bar");
+      const aside = document.getElementById("showroom-inspector-aside");
       const btn = document.getElementById("details-toggle-btn");
 
       const apply = () => {
@@ -3818,21 +3845,68 @@
         }
       };
 
-      if (instant || !changed || !gridEl) {
-        cancelFadeSlot("showroom-layout");
+      clearDetailsLayoutAnims();
+      cancelFadeSlot("showroom-layout");
+
+      if (instant || !changed || !frameWrap || prefersReducedMotion()) {
         apply();
         return;
       }
 
-      runFadeSwap(
-        "showroom-layout",
-        gridEl,
-        apply,
-        {
-          fadeOutMs: FADE_TIMING.contentOut,
-          fadeInMs: FADE_TIMING.contentIn
+      const firstFrameRect = frameWrap.getBoundingClientRect();
+      const firstBarRect = placardBar?.getBoundingClientRect();
+      const asideRect = next && aside ? aside.getBoundingClientRect() : null;
+
+      apply();
+
+      const lastFrameRect = frameWrap.getBoundingClientRect();
+      const lastBarRect = placardBar?.getBoundingClientRect();
+
+      // Glide painting & toolbar smoothly to/from center
+      playFlip(frameWrap, firstFrameRect, lastFrameRect, { duration: 420, reducedFade: false });
+      if (placardBar && firstBarRect && lastBarRect) {
+        playFlip(placardBar, firstBarRect, lastBarRect, { duration: 420, reducedFade: false });
+      }
+
+      // Fade detail box out or in over 220ms without fading the painting
+      if (aside && typeof aside.animate === "function") {
+        if (next && asideRect && asideRect.width > 0) {
+          aside.style.display = "block";
+          aside.style.position = "fixed";
+          aside.style.left = `${asideRect.left}px`;
+          aside.style.top = `${asideRect.top}px`;
+          aside.style.width = `${asideRect.width}px`;
+          aside.style.height = `${asideRect.height}px`;
+          aside.style.margin = "0";
+          aside.style.pointerEvents = "none";
+          aside.style.zIndex = "1";
+
+          const fadeOut = aside.animate(
+            [{ opacity: 1 }, { opacity: 0 }],
+            { duration: 220, easing: "ease-out", fill: "forwards" }
+          );
+          state.detailsLayoutAnims.push(fadeOut);
+          fadeOut.onfinish = () => {
+            if (!state.detailsHidden) return;
+            aside.style.position = "";
+            aside.style.left = "";
+            aside.style.top = "";
+            aside.style.width = "";
+            aside.style.height = "";
+            aside.style.margin = "";
+            aside.style.pointerEvents = "";
+            aside.style.zIndex = "";
+            aside.style.opacity = "";
+            aside.style.display = "";
+          };
+        } else if (!next) {
+          const fadeIn = aside.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: 220, delay: 90, easing: EASE_OUT_QUINT, fill: "backwards" }
+          );
+          state.detailsLayoutAnims.push(fadeIn);
         }
-      );
+      }
     }
 
     function positionMagnifier(clientX, clientY, pointerType = "mouse") {
