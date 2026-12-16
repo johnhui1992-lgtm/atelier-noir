@@ -782,6 +782,282 @@
       }
     }
 
+    /* ==================== GALLERY: CINEMATIC FILMSTRIP + INDEX CATALOGUE ==================== */
+    @keyframes museumSoftFade {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .museum-soft-fade {
+      animation: museumSoftFade 220ms var(--ease-out-quint) both;
+    }
+
+    .hero-artwork-frame {
+      border: 1px solid rgba(212, 178, 111, 0.24);
+      box-shadow:
+        0 30px 72px rgba(0, 0, 0, 0.86),
+        0 8px 24px rgba(0, 0, 0, 0.6);
+      transition: border-color 220ms ease, transform 280ms var(--ease-out-quint);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hero-artwork-trigger:hover .hero-artwork-frame {
+        border-color: rgba(212, 178, 111, 0.5);
+        transform: scale(1.012);
+      }
+    }
+
+    .editorial-btn-gold {
+      border: 1px solid rgba(212, 178, 111, 0.52);
+      color: #e6cf9b;
+      background: transparent;
+      transition:
+        scale 140ms var(--ease-out-quint),
+        background-color 180ms ease,
+        border-color 180ms ease,
+        color 180ms ease;
+    }
+
+    .editorial-btn-gold:active {
+      scale: 0.97;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .editorial-btn-gold:hover {
+        border-color: var(--gold);
+        background: rgba(212, 178, 111, 0.11);
+        color: #f5f5f7;
+      }
+    }
+
+    .editorial-btn-gold:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    .filmstrip-track {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      padding: 4px 2px;
+    }
+
+    .filmstrip-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filmstrip-thumb {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      position: relative;
+      overflow: hidden;
+      background: #09090d;
+      border: 1px solid rgba(255, 255, 255, 0.13);
+      opacity: 0.54;
+      transition:
+        opacity 200ms ease,
+        border-color 200ms ease,
+        box-shadow 200ms ease,
+        scale 140ms var(--ease-out-quint);
+    }
+
+    .filmstrip-thumb:active {
+      scale: 0.97;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .filmstrip-thumb:hover {
+        opacity: 0.92;
+        border-color: rgba(212, 178, 111, 0.5);
+      }
+    }
+
+    .filmstrip-thumb.is-active {
+      opacity: 1;
+      border-color: var(--gold);
+      box-shadow:
+        0 0 0 1px rgba(212, 178, 111, 0.35),
+        0 10px 26px rgba(0, 0, 0, 0.65);
+    }
+
+    .filmstrip-thumb:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      opacity: 1;
+    }
+
+    .filmstrip-dot {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: var(--gold);
+      box-shadow: 0 0 8px rgba(212, 178, 111, 0.8);
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+
+    .filmstrip-thumb.is-active .filmstrip-dot {
+      opacity: 1;
+    }
+
+    .filmstrip-arrow {
+      color: rgba(245, 245, 247, 0.45);
+      transition: color 180ms ease, scale 140ms var(--ease-out-quint);
+    }
+
+    .filmstrip-arrow:active {
+      scale: 0.92;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .filmstrip-arrow:hover {
+        color: var(--gold);
+      }
+    }
+
+    .filmstrip-arrow:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .gallery-search-shell {
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 6px;
+      padding: 0.6rem 0.85rem;
+      background: rgba(255, 255, 255, 0.025);
+      transition: border-color 180ms ease, background-color 180ms ease;
+    }
+
+    .gallery-search-shell:focus-within {
+      border-color: rgba(212, 178, 111, 0.72);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    @media (min-width: 768px) {
+      .gallery-search-shell {
+        border: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 0;
+        padding: 0.4rem 0;
+        background: transparent;
+      }
+
+      .gallery-search-shell:focus-within {
+        border-bottom-color: rgba(212, 178, 111, 0.78);
+        background: transparent;
+      }
+    }
+
+    .century-link {
+      color: #8e8e95;
+      border-bottom: 1px solid transparent;
+      padding: 0.25rem 0 0.45rem;
+      transition: color 160ms ease, border-color 160ms ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .century-link:hover {
+        color: #f5f5f7;
+      }
+    }
+
+    .century-link[aria-selected="true"] {
+      color: #f5f5f7;
+      border-bottom-color: var(--gold);
+    }
+
+    .century-link:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 4px;
+      border-radius: 2px;
+    }
+
+    .catalogue-row {
+      position: relative;
+      width: 100%;
+      text-align: left;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.085);
+      transition: background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .catalogue-row-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--gold);
+      opacity: 0;
+      transition: opacity 160ms ease;
+    }
+
+    .catalogue-row-num,
+    .catalogue-row-title,
+    .catalogue-row-meta {
+      transition: color 180ms ease;
+    }
+
+    @media (min-width: 1024px) {
+      .catalogue-row.is-active,
+      .catalogue-row:focus-visible {
+        background: linear-gradient(90deg, rgba(212, 178, 111, 0.09) 0%, rgba(212, 178, 111, 0.015) 100%);
+        border-bottom-color: rgba(212, 178, 111, 0.45);
+      }
+
+      .catalogue-row.is-active .catalogue-row-dot,
+      .catalogue-row:focus-visible .catalogue-row-dot {
+        opacity: 1;
+      }
+
+      .catalogue-row.is-active .catalogue-row-num,
+      .catalogue-row.is-active .catalogue-row-title,
+      .catalogue-row.is-active .catalogue-row-meta,
+      .catalogue-row:focus-visible .catalogue-row-num,
+      .catalogue-row:focus-visible .catalogue-row-title,
+      .catalogue-row:focus-visible .catalogue-row-meta {
+        color: var(--gold);
+      }
+    }
+
+    .catalogue-row:active {
+      background: rgba(212, 178, 111, 0.08);
+    }
+
+    .catalogue-row:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: -2px;
+    }
+
+    .catalogue-preview-frame {
+      border: 1px solid rgba(212, 178, 111, 0.26);
+      box-shadow:
+        0 28px 68px rgba(0, 0, 0, 0.85),
+        0 8px 20px rgba(0, 0, 0, 0.55);
+      transition: border-color 200ms ease, transform 260ms var(--ease-out-quint);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .catalogue-preview-btn:hover .catalogue-preview-frame {
+        border-color: rgba(212, 178, 111, 0.56);
+        transform: scale(1.012);
+      }
+    }
+
+    .catalogue-preview-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 6px;
+    }
+
     .view-panel:focus {
       outline: none;
     }
@@ -795,24 +1071,39 @@
       .vision-card,
       .vision-card:active,
       .detail-dot,
-      .detail-dot:active {
+      .detail-dot:active,
+      .editorial-btn-gold,
+      .editorial-btn-gold:active,
+      .filmstrip-thumb,
+      .filmstrip-thumb:active,
+      .filmstrip-arrow,
+      .filmstrip-arrow:active {
         scale: 1;
         transform: none;
       }
 
+      .filmstrip-track {
+        scroll-behavior: auto;
+      }
+
       .vision-card,
       .vision-card img,
-      .hero-img-zoom {
+      .hero-img-zoom,
+      .hero-artwork-frame,
+      .catalogue-preview-frame {
         transition: border-color 160ms ease, box-shadow 160ms ease;
       }
 
       .vision-card:hover,
       .vision-card:hover img,
-      .hero-trigger:hover .hero-img-zoom {
+      .hero-trigger:hover .hero-img-zoom,
+      .hero-artwork-trigger:hover .hero-artwork-frame,
+      .catalogue-preview-btn:hover .catalogue-preview-frame {
         transform: none;
       }
 
-      .card-filter-enter {
+      .card-filter-enter,
+      .museum-soft-fade {
         animation: heroFadeIn 160ms ease-out both;
         animation-delay: 0ms;
       }
@@ -1190,14 +1481,14 @@
 
     <!-- ==================== GALLERY VIEW ==================== -->
     <section id="view-gallery" tabindex="-1" class="view-panel spatial-wall">
-      <!-- Hero: Today's Recommendation -->
-      <div id="hero-section" class="max-w-7xl mx-auto px-5 sm:px-9 pt-3 sm:pt-6 pb-7 sm:pb-8"></div>
+      <!-- B: Cinematic Filmstrip Hero -->
+      <div id="hero-section" class="max-w-7xl mx-auto px-5 sm:px-9 pt-6 sm:pt-10 pb-8 sm:pb-11"></div>
 
-      <!-- Spotlight Search + Century Filter Bar -->
-      <div class="max-w-7xl mx-auto px-5 sm:px-9 pb-8">
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-white/[0.08]">
-          <div class="spotlight-input flex items-center gap-3 px-4 py-2.5 rounded-full w-full md:max-w-sm">
-            <svg class="w-4 h-4 text-[#a1a1a8] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <!-- Hairline Search + Century Filter Bar -->
+      <div class="border-y border-white/[0.08]">
+        <div class="max-w-7xl mx-auto px-5 sm:px-9 py-4 sm:py-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="gallery-search-shell flex items-center gap-3 w-full md:max-w-sm">
+            <svg class="w-4 h-4 text-[#71717a] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <path d="m21 21-4.3-4.3"></path>
             </svg>
@@ -1212,36 +1503,53 @@
               id="clear-search-btn"
               type="button"
               aria-label="Clear search"
-              class="pressable hidden text-xs text-[#a1a1a8] hover:text-white px-2 py-0.5 rounded-full bg-white/10 transition-colors cursor-pointer"
+              class="pressable hidden text-[11px] uppercase tracking-[0.14em] text-[#a1a1a8] hover:text-[#d4b26f] px-1.5 py-0.5 transition-colors cursor-pointer shrink-0"
             >
               Clear
             </button>
           </div>
 
-          <div id="century-filters" class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0" role="tablist" aria-label="Filter by century"></div>
+          <div
+            id="century-filters"
+            class="flex items-center gap-6 overflow-x-auto pb-0.5 md:pb-0"
+            role="tablist"
+            aria-label="Filter by century"
+          ></div>
         </div>
+      </div>
 
-        <div class="flex items-center justify-between mt-7 mb-5">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#a1a1a8] font-medium">Permanent Collection</p>
-            <h2 class="font-serif-display text-2xl sm:text-3xl text-[#f5f5f7] mt-1">Masterpieces Across Centuries</h2>
+      <!-- D: Split-Screen Index Catalogue -->
+      <div class="max-w-7xl mx-auto px-5 sm:px-9">
+        <div id="catalogue-split" class="grid grid-cols-1 lg:grid-cols-12 items-start">
+          <!-- Left Column: Numbered Archive List (Mobile includes compact row thumbnails) -->
+          <div class="lg:col-span-6 lg:pr-10 lg:border-r lg:border-white/[0.08] py-7 sm:py-10">
+            <div class="flex items-center justify-between mb-5">
+              <p class="text-[11px] uppercase tracking-[0.24em] text-[#d4b26f] font-medium">
+                Index Catalogue <span class="text-white/25 mx-1.5">·</span> <span id="collection-count" class="tabular-nums">08 Works</span>
+              </p>
+            </div>
+
+            <div id="paintings-grid" role="list" class="border-t border-white/[0.08]"></div>
           </div>
-          <p id="collection-count" class="text-xs sm:text-sm text-[#a1a1a8] tabular-nums"></p>
-        </div>
 
-        <!-- Paintings Grid -->
-        <div id="paintings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6"></div>
+          <!-- Right Column: Sticky Live Painting Preview (Desktop) -->
+          <div
+            id="catalogue-preview-panel"
+            class="hidden lg:flex lg:col-span-6 lg:pl-12 py-10 sticky top-20 flex-col items-center justify-center min-h-[500px]"
+            aria-live="polite"
+          ></div>
+        </div>
 
         <!-- Empty State -->
-        <div id="empty-state" class="hidden text-center py-20 vision-glass rounded-[32px] mt-4">
+        <div id="empty-state" class="hidden text-center py-20 my-8 border border-white/[0.08]">
           <p class="font-serif-display text-2xl text-[#f5f5f7]">No paintings match your search</p>
-          <p class="text-sm text-[#a1a1a8] mt-2">Try searching for Rembrandt, Vermeer, Van Gogh, or reset your filter.</p>
+          <p class="text-sm text-[#8e8e95] mt-2">Try searching for Rembrandt, Vermeer, Van Gogh, or reset your filter.</p>
           <button
             id="reset-filters-btn"
             type="button"
-            class="pressable mt-6 px-6 py-2.5 rounded-full text-xs font-medium tracking-wide bg-[#f5f5f7] text-[#040406] hover:bg-white transition-colors cursor-pointer"
+            class="editorial-btn-gold mt-6 px-6 py-2.5 text-xs uppercase tracking-[0.16em] cursor-pointer"
           >
-            Show All Masterpieces
+            Show All Works
           </button>
         </div>
       </div>
@@ -2116,6 +2424,8 @@
       view: "gallery",
       search: "",
       century: "All",
+      heroIndex: Math.max(0, PAINTINGS.findIndex((p) => p.featured)),
+      cataloguePreviewId: PAINTINGS[0]?.id || "",
       activePainting: PAINTINGS[0],
       activeDetailIndex: 0,
       activeFrameId: "baroque",
@@ -2298,69 +2608,214 @@
       }, { instant, sourceImg, targetImg, targetView: viewName });
     }
 
+    function formatArchiveIndex(index) {
+      return String(index + 1).padStart(2, "0");
+    }
+
+    function updateHeroSelection(nextIndex, options = {}) {
+      const { scrollThumb = true, animate = true } = options;
+      const total = PAINTINGS.length;
+      if (!total) return;
+
+      const clamped = ((nextIndex % total) + total) % total;
+      state.heroIndex = clamped;
+      const featured = PAINTINGS[clamped];
+
+      const stageWrap = document.getElementById("hero-image-trigger");
+      const heroImg = document.getElementById("hero-stage-img");
+      const countEl = document.getElementById("hero-index-counter");
+      const titleEl = document.getElementById("hero-title");
+      const metaEl = document.getElementById("hero-meta");
+      const summaryEl = document.getElementById("hero-summary");
+      const copyBlock = document.getElementById("hero-editorial-copy");
+
+      if (heroImg) {
+        heroImg.src = featured.image;
+        heroImg.alt = `${featured.title} by ${featured.artist}`;
+        if (animate && !prefersReducedMotion()) {
+          heroImg.classList.remove("museum-soft-fade");
+          void heroImg.offsetWidth;
+          heroImg.classList.add("museum-soft-fade");
+        }
+      }
+      if (stageWrap) {
+        stageWrap.setAttribute("aria-label", `Enter Showroom for ${featured.title} by ${featured.artist}`);
+      }
+      if (countEl) {
+        countEl.textContent = `${formatArchiveIndex(clamped)} / ${String(total).padStart(2, "0")}`;
+      }
+      if (titleEl) titleEl.textContent = featured.title;
+      if (metaEl) metaEl.textContent = `${featured.artist} · ${featured.year}`;
+      if (summaryEl) summaryEl.textContent = featured.summary;
+
+      if (copyBlock && animate && !prefersReducedMotion()) {
+        copyBlock.classList.remove("museum-soft-fade");
+        void copyBlock.offsetWidth;
+        copyBlock.classList.add("museum-soft-fade");
+      }
+
+      const strip = document.getElementById("hero-filmstrip-track");
+      strip?.querySelectorAll("button[data-hero-index]").forEach((btn) => {
+        const idx = Number(btn.getAttribute("data-hero-index"));
+        const isActive = idx === clamped;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-pressed", String(isActive));
+        if (isActive && scrollThumb) {
+          btn.scrollIntoView({
+            behavior: prefersReducedMotion() ? "auto" : "smooth",
+            block: "nearest",
+            inline: "center"
+          });
+        }
+      });
+    }
+
     function renderHero() {
       const heroContainer = document.getElementById("hero-section");
-      if (!heroContainer) return;
-      const featured = PAINTINGS.find((p) => p.featured) || PAINTINGS[0];
+      if (!heroContainer || !PAINTINGS.length) return;
+
+      const idx = Math.max(0, Math.min(PAINTINGS.length - 1, state.heroIndex));
+      state.heroIndex = idx;
+      const featured = PAINTINGS[idx];
+      const totalStr = String(PAINTINGS.length).padStart(2, "0");
 
       heroContainer.innerHTML = `
-        <div class="hero-entrance vision-glass rounded-[32px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-stretch">
-          <div class="hero-trigger lg:col-span-7 relative min-h-[280px] sm:min-h-[370px] lg:min-h-[430px] bg-[#08080c] overflow-hidden cursor-pointer" id="hero-image-trigger">
-            <img
-              src="${featured.image}"
-              alt="${featured.title} by ${featured.artist}"
-              fetchpriority="high"
-              class="hero-img-zoom w-full h-full object-cover object-center"
-            />
-            <div class="absolute inset-0 bg-gradient-to-t from-[#040406]/85 via-transparent to-black/20 lg:bg-gradient-to-r lg:from-transparent lg:via-transparent lg:to-[#18181f]/85"></div>
-            <span class="absolute top-5 left-5 px-3.5 py-1.5 rounded-full text-[10px] font-semibold uppercase tracking-[0.22em] bg-black/55 backdrop-blur-xl text-[#f5f5f7] border border-white/15">
-              Today's Recommendation
-            </span>
+        <div class="hero-entrance">
+          <!-- Featured Painting + Editorial Panel -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+            <div class="lg:col-span-7 flex items-center justify-center">
+              <button
+                id="hero-image-trigger"
+                type="button"
+                aria-label="Enter Showroom for ${featured.title} by ${featured.artist}"
+                class="hero-artwork-trigger w-full h-[270px] sm:h-[380px] lg:h-[460px] flex items-center justify-center bg-transparent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4b26f]"
+              >
+                <img
+                  id="hero-stage-img"
+                  src="${featured.image}"
+                  alt="${featured.title} by ${featured.artist}"
+                  fetchpriority="high"
+                  class="hero-artwork-frame max-h-full max-w-full w-auto h-auto object-contain"
+                />
+              </button>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col items-start lg:pl-4">
+              <div id="hero-editorial-copy" class="w-full">
+                <div class="flex items-center gap-3 text-xs tracking-[0.2em] text-[#d4b26f] tabular-nums">
+                  <span id="hero-index-counter">${formatArchiveIndex(idx)} / ${totalStr}</span>
+                  <span class="inline-block w-10 h-px bg-[#d4b26f]/55" aria-hidden="true"></span>
+                </div>
+
+                <h1
+                  id="hero-title"
+                  class="font-serif-display text-3xl sm:text-4xl lg:text-[44px] text-[#f5f5f7] mt-4 leading-[1.08]"
+                >
+                  ${featured.title}
+                </h1>
+
+                <p id="hero-meta" class="text-sm sm:text-[15px] text-[#d4b26f]/90 mt-3 tracking-wide">
+                  ${featured.artist} · ${featured.year}
+                </p>
+
+                <p
+                  id="hero-summary"
+                  class="font-serif-display italic text-sm sm:text-[15px] text-[#a1a1a8] mt-4 leading-relaxed max-w-md"
+                >
+                  ${featured.summary}
+                </p>
+              </div>
+
+              <button
+                id="hero-enter-showroom-btn"
+                type="button"
+                class="editorial-btn-gold inline-flex items-center gap-2.5 px-6 py-2.5 mt-7 text-xs sm:text-[13px] tracking-[0.08em] cursor-pointer"
+              >
+                <span>Enter Showroom</span>
+                <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"></path>
+                  <path d="m12 5 7 7-7 7"></path>
+                </svg>
+              </button>
+            </div>
           </div>
 
-          <div class="lg:col-span-5 p-7 sm:p-10 flex flex-col justify-between gap-6">
-            <div>
-              <p class="text-[11px] uppercase tracking-[0.24em] text-[#a1a1a8]">${featured.movement} · ${featured.year}</p>
-              <h1 class="font-serif-display text-3xl sm:text-5xl text-[#f5f5f7] mt-2.5 leading-[1.08]">
-                ${featured.title}
-              </h1>
-              <p class="text-sm sm:text-base text-[#d4b26f] mt-2 font-medium">${featured.artist}</p>
-              <p class="text-sm text-[#c7c7cc] mt-4 leading-relaxed">
-                ${featured.summary}
-              </p>
+          <!-- Horizontal Thumbnail Filmstrip -->
+          <div class="mt-8 sm:mt-10 flex items-center gap-2.5 sm:gap-4" role="region" aria-label="Featured works filmstrip">
+            <button
+              id="filmstrip-prev-btn"
+              type="button"
+              aria-label="Previous painting in showcase"
+              class="filmstrip-arrow hidden sm:flex w-8 h-8 items-center justify-center shrink-0 cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6"></path>
+              </svg>
+            </button>
+
+            <div id="hero-filmstrip-track" class="filmstrip-track flex-1 min-w-0 justify-start xl:justify-center">
+              ${PAINTINGS.map((p, i) => {
+                const isActive = i === idx;
+                return `
+                  <button
+                    type="button"
+                    data-hero-index="${i}"
+                    aria-pressed="${isActive}"
+                    aria-label="Preview ${p.title} by ${p.artist}"
+                    class="filmstrip-thumb ${isActive ? "is-active" : ""} w-[92px] h-[64px] sm:w-[116px] sm:h-[80px] cursor-pointer"
+                  >
+                    <img
+                      src="${p.image}"
+                      alt=""
+                      loading="${i < 4 ? "eager" : "lazy"}"
+                      class="w-full h-full object-cover"
+                    />
+                    <span class="filmstrip-dot" aria-hidden="true"></span>
+                  </button>
+                `;
+              }).join("")}
             </div>
 
-            <div class="space-y-4">
-              <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[#a1a1a8] pt-4 border-t border-white/[0.1]">
-                <span>${featured.museum}</span>
-                <span class="text-white/25">·</span>
-                <span>${featured.dimensions}</span>
-              </div>
-              <div class="flex flex-wrap items-center gap-3">
-                <button
-                  id="hero-enter-showroom-btn"
-                  type="button"
-                  class="pressable inline-flex items-center gap-2 px-6 py-3 rounded-full text-sm font-medium bg-[#f5f5f7] text-[#040406] hover:bg-white transition-colors cursor-pointer"
-                >
-                  Enter Showroom
-                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14"></path>
-                    <path d="m12 5 7 7-7 7"></path>
-                  </svg>
-                </button>
-                <span class="text-xs text-[#a1a1a8]">${featured.details.length} optical cutouts</span>
-              </div>
-            </div>
+            <button
+              id="filmstrip-next-btn"
+              type="button"
+              aria-label="Next painting in showcase"
+              class="filmstrip-arrow hidden sm:flex w-8 h-8 items-center justify-center shrink-0 cursor-pointer"
+            >
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6"></path>
+              </svg>
+            </button>
           </div>
         </div>
       `;
 
-      const heroImg = heroContainer.querySelector("#hero-image-trigger img");
       document.getElementById("hero-enter-showroom-btn")?.addEventListener("click", (e) => {
-        openShowroom(featured.id, { sourceImg: heroImg, instant: e.detail === 0 });
+        const current = PAINTINGS[state.heroIndex] || PAINTINGS[0];
+        const heroImg = document.getElementById("hero-stage-img");
+        openShowroom(current.id, { sourceImg: heroImg, instant: e.detail === 0 });
       });
-      document.getElementById("hero-image-trigger")?.addEventListener("click", () => {
-        openShowroom(featured.id, { sourceImg: heroImg });
+
+      document.getElementById("hero-image-trigger")?.addEventListener("click", (e) => {
+        const current = PAINTINGS[state.heroIndex] || PAINTINGS[0];
+        const heroImg = document.getElementById("hero-stage-img");
+        openShowroom(current.id, { sourceImg: heroImg, instant: e.detail === 0 });
+      });
+
+      document.getElementById("filmstrip-prev-btn")?.addEventListener("click", () => {
+        updateHeroSelection(state.heroIndex - 1, { scrollThumb: true, animate: true });
+      });
+
+      document.getElementById("filmstrip-next-btn")?.addEventListener("click", () => {
+        updateHeroSelection(state.heroIndex + 1, { scrollThumb: true, animate: true });
+      });
+
+      heroContainer.querySelectorAll("button[data-hero-index]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetIndex = Number(btn.getAttribute("data-hero-index"));
+          if (targetIndex === state.heroIndex) return;
+          updateHeroSelection(targetIndex, { scrollThumb: true, animate: true });
+        });
       });
     }
 
@@ -2370,19 +2825,18 @@
 
       container.innerHTML = CENTURIES.map((century) => {
         const active = state.century === century;
+        const label = century === "All" ? "All Works" : century;
         return `
           <button
             type="button"
             role="tab"
             aria-selected="${active}"
             data-century="${century}"
-            class="pressable shrink-0 px-4 py-2 rounded-full text-xs font-medium tracking-wide transition-colors cursor-pointer ${
-              active
-                ? "bg-[#f5f5f7] text-[#040406]"
-                : "bg-white/[0.06] text-[#a1a1a8] hover:text-white hover:bg-white/[0.12] border border-white/[0.1]"
+            class="century-link shrink-0 whitespace-nowrap text-xs sm:text-[13px] tracking-wide cursor-pointer ${
+              active ? "font-medium" : "font-normal"
             }"
           >
-            ${century}
+            ${label}
           </button>
         `;
       }).join("");
@@ -2415,7 +2869,71 @@
       });
     }
 
+    function renderCataloguePreview(painting, options = {}) {
+      const { animate = false } = options;
+      const panel = document.getElementById("catalogue-preview-panel");
+      if (!panel) return;
+      if (!painting) {
+        panel.innerHTML = "";
+        return;
+      }
+
+      const archiveIdx = PAINTINGS.findIndex((item) => item.id === painting.id);
+      const numLabel = formatArchiveIndex(archiveIdx >= 0 ? archiveIdx : 0);
+
+      panel.innerHTML = `
+        <button
+          id="catalogue-preview-trigger"
+          type="button"
+          aria-label="Enter Showroom for ${painting.title} by ${painting.artist}"
+          class="catalogue-preview-btn w-full max-w-[520px] flex flex-col items-center text-center bg-transparent cursor-pointer ${animate ? "museum-soft-fade" : ""}"
+        >
+          <div class="w-full h-[380px] flex items-center justify-center">
+            <img
+              src="${painting.image}"
+              alt="${painting.title} by ${painting.artist}"
+              class="catalogue-preview-frame max-h-full max-w-full w-auto h-auto object-contain"
+            />
+          </div>
+          <p class="mt-6 text-[11px] uppercase tracking-[0.22em] text-[#d4b26f] tabular-nums">
+            View Work — No. ${numLabel}
+            <span class="text-white/25 mx-2">·</span>
+            <span class="normal-case tracking-normal text-[#c7c7cc] text-xs font-normal">${painting.title}, ${painting.year}</span>
+          </p>
+          <p class="mt-1.5 text-xs text-[#71717a]">
+            ${painting.museum} · ${painting.dimensions}
+          </p>
+        </button>
+      `;
+
+      const trigger = document.getElementById("catalogue-preview-trigger");
+      const previewImg = trigger?.querySelector("img");
+      trigger?.addEventListener("click", (e) => {
+        openShowroom(painting.id, { sourceImg: previewImg, instant: e.detail === 0 });
+      });
+    }
+
+    function setCataloguePreview(paintingId, options = {}) {
+      const { animate = true } = options;
+      const painting = PAINTINGS.find((p) => p.id === paintingId);
+      if (!painting) return;
+
+      const changed = state.cataloguePreviewId !== painting.id;
+      state.cataloguePreviewId = painting.id;
+
+      const grid = document.getElementById("paintings-grid");
+      grid?.querySelectorAll("button[data-painting-id]").forEach((row) => {
+        const isCurrent = row.getAttribute("data-painting-id") === painting.id;
+        row.classList.toggle("is-active", isCurrent);
+      });
+
+      if (changed || !document.getElementById("catalogue-preview-trigger")) {
+        renderCataloguePreview(painting, { animate: animate && changed });
+      }
+    }
+
     function renderPaintingsGrid(animate = false) {
+      const splitEl = document.getElementById("catalogue-split");
       const grid = document.getElementById("paintings-grid");
       const countEl = document.getElementById("collection-count");
       const emptyEl = document.getElementById("empty-state");
@@ -2428,58 +2946,89 @@
       }
       state.lastRenderedGridIds = nextIds;
 
-      countEl.textContent = `${list.length} ${list.length === 1 ? "work" : "works"}`;
+      const countStr = String(list.length).padStart(2, "0");
+      countEl.textContent = `${countStr} ${list.length === 1 ? "Work" : "Works"}`;
 
       if (list.length === 0) {
         grid.innerHTML = "";
+        splitEl?.classList.add("hidden");
         emptyEl.classList.remove("hidden");
         return;
       }
 
+      splitEl?.classList.remove("hidden");
       emptyEl.classList.add("hidden");
-      grid.innerHTML = list.map((p, index) => `
-        <article
-          data-painting-id="${p.id}"
-          tabindex="0"
-          role="button"
-          aria-label="Open ${p.title} by ${p.artist} in Showroom"
-          style="${animate ? `--stagger-i: ${index}` : ""}"
-          class="vision-card ${animate ? "card-filter-enter" : ""} rounded-[28px] overflow-hidden flex flex-col cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
-        >
-          <div class="aspect-[4/3] bg-[#0a0a0e] overflow-hidden relative">
-            <img
-              src="${p.image}"
-              alt="${p.title} by ${p.artist}"
-              loading="lazy"
-              class="w-full h-full object-cover"
-            />
-            <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full text-[10px] font-medium bg-black/55 backdrop-blur-xl text-[#f5f5f7] border border-white/15">
-              ${p.year}
-            </span>
-          </div>
-          <div class="p-5 flex-1 flex flex-col justify-between gap-3">
-            <div>
-              <p class="text-[10px] uppercase tracking-[0.2em] text-[#d4b26f]">${p.century}</p>
-              <h3 class="font-serif-display text-xl text-[#f5f5f7] mt-1 leading-snug">${p.title}</h3>
-              <p class="text-xs text-[#a1a1a8] mt-1">${p.artist}</p>
-            </div>
-            <div class="flex items-center justify-between pt-3 border-t border-white/[0.08] text-[11px] text-[#a1a1a8]">
-              <span>${p.movement}</span>
-              <span class="text-[#f5f5f7] font-medium">Inspect →</span>
-            </div>
-          </div>
-        </article>
-      `).join("");
 
-      grid.querySelectorAll("article[data-painting-id]").forEach((card) => {
-        const id = card.getAttribute("data-painting-id");
-        const cardImg = card.querySelector("img");
-        card.addEventListener("click", () => openShowroom(id, { sourceImg: cardImg }));
-        card.addEventListener("keydown", (e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            openShowroom(id, { instant: true });
-          }
+      if (!list.some((p) => p.id === state.cataloguePreviewId)) {
+        state.cataloguePreviewId = list[0].id;
+      }
+
+      grid.innerHTML = list.map((p, idx) => {
+        const archiveIdx = PAINTINGS.findIndex((item) => item.id === p.id);
+        const numLabel = formatArchiveIndex(archiveIdx >= 0 ? archiveIdx : idx);
+        const isActive = p.id === state.cataloguePreviewId;
+
+        return `
+          <button
+            type="button"
+            role="listitem"
+            data-painting-id="${p.id}"
+            aria-label="Open ${p.title} by ${p.artist} in Showroom"
+            style="${animate ? `--stagger-i: ${idx}` : ""}"
+            class="catalogue-row ${isActive ? "is-active" : ""} ${animate ? "card-filter-enter" : ""} flex items-center justify-between gap-3.5 sm:gap-5 py-4 lg:py-[18px] px-1 lg:px-3 cursor-pointer"
+          >
+            <!-- Left cluster: mobile thumbnail / desktop active dot + numeral + serif title -->
+            <div class="flex items-center gap-3.5 min-w-0">
+              <div class="lg:hidden w-14 h-11 rounded-[3px] overflow-hidden border border-white/[0.14] bg-[#0a0a0e] shrink-0">
+                <img
+                  src="${p.image}"
+                  alt=""
+                  loading="lazy"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+
+              <span class="catalogue-row-dot hidden lg:inline-block shrink-0" aria-hidden="true"></span>
+              <span class="catalogue-row-num hidden lg:inline-block w-6 text-xs text-[#71717a] tabular-nums shrink-0">${numLabel}</span>
+
+              <div class="min-w-0">
+                <span class="catalogue-row-title block font-serif-display text-[17px] sm:text-[19px] text-[#f5f5f7] leading-snug truncate">
+                  ${p.title}
+                </span>
+                <span class="lg:hidden block text-xs text-[#8e8e95] mt-0.5 truncate">
+                  ${p.artist} · ${p.year}
+                </span>
+              </div>
+            </div>
+
+            <!-- Right cluster: desktop artist & year / mobile numeral + arrow -->
+            <div class="shrink-0 flex items-center">
+              <span class="catalogue-row-meta hidden lg:inline text-xs text-[#8e8e95] whitespace-nowrap">
+                ${p.artist}, ${p.year}
+              </span>
+              <span class="lg:hidden inline-flex items-center gap-1.5 text-xs text-[#d4b26f] tabular-nums">
+                <span>${numLabel}</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      const activePainting = list.find((p) => p.id === state.cataloguePreviewId) || list[0];
+      renderCataloguePreview(activePainting, { animate: false });
+
+      grid.querySelectorAll("button[data-painting-id]").forEach((row) => {
+        const id = row.getAttribute("data-painting-id");
+        row.addEventListener("pointerenter", (e) => {
+          if (e.pointerType === "touch") return;
+          setCataloguePreview(id, { animate: true });
+        });
+        row.addEventListener("focus", () => {
+          setCataloguePreview(id, { animate: true });
+        });
+        row.addEventListener("click", (e) => {
+          openShowroom(id, { instant: e.detail === 0 });
         });
       });
     }
