@@ -150,7 +150,7 @@
 
     /* First-load hero fade-in */
     .hero-entrance {
-      animation: heroFadeIn 260ms var(--ease-out-quint) both;
+      animation: heroFadeIn 360ms var(--ease-out-quint) both;
     }
 
     @keyframes heroFadeIn {
@@ -162,21 +162,9 @@
       }
     }
 
-    /* Staggered card entrance used only when filtering/searching */
+    /* Pure opacity fade-in used when filtering/searching */
     .card-filter-enter {
-      animation: cardRiseIn 220ms var(--ease-out-quint) both;
-      animation-delay: calc(var(--stagger-i, 0) * 30ms);
-    }
-
-    @keyframes cardRiseIn {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      animation: heroFadeIn 240ms var(--ease-out-quint) both;
     }
 
     /* VisionOS circular icon button */
@@ -768,9 +756,9 @@
       animation-duration: 0ms !important;
     }
 
-    /* Soft 240ms page fade for Gallery, Showroom, and About Us */
+    /* Slow cinematic page fade fallback for Gallery, Showroom, and About Us */
     .view-fade-fallback {
-      animation: viewSimpleFade 240ms var(--ease-out-quint) both;
+      animation: viewSimpleFade 360ms var(--ease-out-quint) both;
     }
 
     @keyframes viewSimpleFade {
@@ -793,7 +781,7 @@
     }
 
     .museum-soft-fade {
-      animation: museumSoftFade 220ms var(--ease-out-quint) both;
+      animation: museumSoftFade 240ms var(--ease-out-quint) both;
     }
 
     .hero-artwork-frame {
@@ -2597,17 +2585,168 @@
       anim.oncancel = cleanup;
     }
 
-    function runViewTransition(updateDom, options = {}) {
-      const { instant = false, targetView = null } = options;
+    const FADE_TIMING = {
+      pageOut: 260,
+      pageHold: 60,
+      pageIn: 360,
+      contentOut: 160,
+      contentHold: 0,
+      contentIn: 240,
+      reducedOut: 100,
+      reducedIn: 140
+    };
 
-      updateDom();
-      const viewEl = targetView ? views[targetView] : views[state.view];
-      if (!instant && viewEl) {
-        viewEl.classList.remove("view-fade-fallback");
-        void viewEl.offsetWidth;
-        viewEl.classList.add("view-fade-fallback");
+    const fadeControllers = new Map();
+    let fadeTokenCounter = 0;
+
+    function cancelFadeSlot(slotKey) {
+      const ctrl = fadeControllers.get(slotKey);
+      if (!ctrl) return;
+      ctrl.cancelled = true;
+      if (ctrl.timerId) {
+        clearTimeout(ctrl.timerId);
+        ctrl.timerId = null;
       }
-      viewEl?.focus?.({ preventScroll: true });
+      ctrl.anims.forEach((anim) => {
+        try {
+          anim.cancel();
+        } catch (_) {}
+      });
+      ctrl.anims = [];
+      ctrl.elements.forEach((el) => {
+        if (el) el.style.opacity = "";
+      });
+      fadeControllers.delete(slotKey);
+    }
+
+    function runFadeSwap(slotKey, outElements, swapFn, options = {}) {
+      const {
+        instant = false,
+        fadeOutMs = FADE_TIMING.contentOut,
+        holdMs = FADE_TIMING.contentHold,
+        fadeInMs = FADE_TIMING.contentIn,
+        getInElements = null,
+        onComplete = null
+      } = options;
+
+      cancelFadeSlot(slotKey);
+
+      const outList = (Array.isArray(outElements) ? outElements : [outElements]).filter(Boolean);
+      const canAnimate = !instant && outList.length > 0 && typeof outList[0].animate === "function";
+
+      if (!canAnimate) {
+        swapFn();
+        onComplete?.();
+        return;
+      }
+
+      const reduced = prefersReducedMotion();
+      const outDuration = reduced ? Math.min(fadeOutMs, FADE_TIMING.reducedOut) : fadeOutMs;
+      const holdDuration = reduced ? 0 : holdMs;
+      const inDuration = reduced ? Math.min(fadeInMs, FADE_TIMING.reducedIn) : fadeInMs;
+      const inEasing = reduced ? "ease-out" : EASE_OUT_QUINT;
+
+      const token = ++fadeTokenCounter;
+      const ctrl = {
+        token,
+        cancelled: false,
+        timerId: null,
+        anims: [],
+        elements: new Set(outList)
+      };
+      fadeControllers.set(slotKey, ctrl);
+
+      const isStale = () => ctrl.cancelled || fadeControllers.get(slotKey)?.token !== token;
+
+      const startFadeIn = () => {
+        if (isStale()) return;
+
+        ctrl.anims.forEach((anim) => {
+          try {
+            anim.cancel();
+          } catch (_) {}
+        });
+        ctrl.anims = [];
+        outList.forEach((el) => {
+          el.style.opacity = "";
+        });
+
+        swapFn();
+
+        const inRaw = typeof getInElements === "function" ? getInElements() : outList;
+        const inList = (Array.isArray(inRaw) ? inRaw : [inRaw]).filter(Boolean);
+        inList.forEach((el) => ctrl.elements.add(el));
+
+        if (!inList.length) {
+          fadeControllers.delete(slotKey);
+          onComplete?.();
+          return;
+        }
+
+        const inAnims = inList.map((el) => {
+          el.style.opacity = "";
+          return el.animate(
+            [{ opacity: 0 }, { opacity: 1 }],
+            { duration: inDuration, easing: inEasing }
+          );
+        });
+        ctrl.anims = inAnims;
+
+        Promise.all(inAnims.map((a) => a.finished.catch(() => {}))).then(() => {
+          if (isStale()) return;
+          inList.forEach((el) => {
+            el.style.opacity = "";
+          });
+          fadeControllers.delete(slotKey);
+          onComplete?.();
+        });
+      };
+
+      const outAnims = outList.map((el) => {
+        const currentOpacity = parseFloat(getComputedStyle(el).opacity);
+        const startOpacity = Number.isFinite(currentOpacity) ? currentOpacity : 1;
+        return el.animate(
+          [{ opacity: startOpacity }, { opacity: 0 }],
+          { duration: outDuration, easing: "ease-out", fill: "forwards" }
+        );
+      });
+      ctrl.anims = outAnims;
+
+      Promise.all(outAnims.map((a) => a.finished.catch(() => {}))).then(() => {
+        if (isStale()) return;
+        if (holdDuration > 0) {
+          ctrl.timerId = setTimeout(() => {
+            ctrl.timerId = null;
+            startFadeIn();
+          }, holdDuration);
+        } else {
+          startFadeIn();
+        }
+      });
+    }
+
+    function runViewTransition(updateDom, options = {}) {
+      const { instant = false, fromView = null, targetView = null } = options;
+      const outEl = fromView && views[fromView] && !views[fromView].classList.contains("hidden")
+        ? views[fromView]
+        : Object.values(views).find((el) => el && !el.classList.contains("hidden"));
+
+      runFadeSwap(
+        "view",
+        outEl,
+        () => {
+          updateDom();
+          const viewEl = targetView ? views[targetView] : views[state.view];
+          viewEl?.focus?.({ preventScroll: true });
+        },
+        {
+          instant: instant || !outEl,
+          fadeOutMs: FADE_TIMING.pageOut,
+          holdMs: FADE_TIMING.pageHold,
+          fadeInMs: FADE_TIMING.pageIn,
+          getInElements: () => (targetView ? views[targetView] : views[state.view])
+        }
+      );
     }
 
     function updateNavStyles() {
@@ -2638,7 +2777,10 @@
       }
       if (state.view === viewName && !sourceImg) return;
 
+      const prevView = state.view;
       state.view = viewName;
+      updateNavStyles();
+
       runViewTransition(() => {
         Object.entries(views).forEach(([key, el]) => {
           if (!el) return;
@@ -2647,7 +2789,7 @@
         });
         updateNavStyles();
         window.scrollTo({ top: 0, behavior: "instant" });
-      }, { instant, sourceImg, targetImg, targetView: viewName });
+      }, { instant, sourceImg, targetImg, fromView: prevView, targetView: viewName });
     }
 
     function formatArchiveIndex(index) {
@@ -2664,39 +2806,6 @@
       state.heroIndex = clamped;
       const featured = heroList[clamped];
 
-      const stageWrap = document.getElementById("hero-image-trigger");
-      const heroImg = document.getElementById("hero-stage-img");
-      const countEl = document.getElementById("hero-index-counter");
-      const titleEl = document.getElementById("hero-title");
-      const metaEl = document.getElementById("hero-meta");
-      const summaryEl = document.getElementById("hero-summary");
-      const copyBlock = document.getElementById("hero-editorial-copy");
-
-      if (heroImg) {
-        heroImg.src = featured.image;
-        heroImg.alt = `${featured.title} by ${featured.artist}`;
-        if (animate && !prefersReducedMotion()) {
-          heroImg.classList.remove("museum-soft-fade");
-          void heroImg.offsetWidth;
-          heroImg.classList.add("museum-soft-fade");
-        }
-      }
-      if (stageWrap) {
-        stageWrap.setAttribute("aria-label", `Enter Showroom for ${featured.title} by ${featured.artist}`);
-      }
-      if (countEl) {
-        countEl.textContent = `${formatArchiveIndex(clamped)} / ${String(total).padStart(2, "0")}`;
-      }
-      if (titleEl) titleEl.textContent = featured.title;
-      if (metaEl) metaEl.textContent = `${featured.artist} · ${featured.year}`;
-      if (summaryEl) summaryEl.textContent = featured.summary;
-
-      if (copyBlock && animate && !prefersReducedMotion()) {
-        copyBlock.classList.remove("museum-soft-fade");
-        void copyBlock.offsetWidth;
-        copyBlock.classList.add("museum-soft-fade");
-      }
-
       const strip = document.getElementById("hero-filmstrip-track");
       strip?.querySelectorAll("button[data-hero-index]").forEach((btn) => {
         const idx = Number(btn.getAttribute("data-hero-index"));
@@ -2711,6 +2820,39 @@
           });
         }
       });
+
+      const stageWrap = document.getElementById("hero-image-trigger");
+      const heroImg = document.getElementById("hero-stage-img");
+      const countEl = document.getElementById("hero-index-counter");
+      const titleEl = document.getElementById("hero-title");
+      const metaEl = document.getElementById("hero-meta");
+      const summaryEl = document.getElementById("hero-summary");
+      const copyBlock = document.getElementById("hero-editorial-copy");
+
+      runFadeSwap(
+        "hero",
+        [heroImg, copyBlock],
+        () => {
+          if (heroImg) {
+            heroImg.src = featured.image;
+            heroImg.alt = `${featured.title} by ${featured.artist}`;
+          }
+          if (stageWrap) {
+            stageWrap.setAttribute("aria-label", `Enter Showroom for ${featured.title} by ${featured.artist}`);
+          }
+          if (countEl) {
+            countEl.textContent = `${formatArchiveIndex(clamped)} / ${String(total).padStart(2, "0")}`;
+          }
+          if (titleEl) titleEl.textContent = featured.title;
+          if (metaEl) metaEl.textContent = `${featured.artist} · ${featured.year}`;
+          if (summaryEl) summaryEl.textContent = featured.summary;
+        },
+        {
+          instant: !animate,
+          fadeOutMs: FADE_TIMING.contentOut,
+          fadeInMs: FADE_TIMING.contentIn
+        }
+      );
     }
 
     function renderHero() {
@@ -2865,6 +3007,31 @@
       });
     }
 
+    function renderCatalogueWithFade(options = {}) {
+      const { instant = false } = options;
+      const splitEl = document.getElementById("catalogue-split");
+      const emptyEl = document.getElementById("empty-state");
+      const activeEl = splitEl && !splitEl.classList.contains("hidden") ? splitEl : emptyEl;
+
+      runFadeSwap(
+        "catalogue-list",
+        activeEl,
+        () => {
+          renderPaintingsGrid(false);
+        },
+        {
+          instant,
+          fadeOutMs: FADE_TIMING.contentOut,
+          fadeInMs: FADE_TIMING.contentIn,
+          getInElements: () => {
+            const s = document.getElementById("catalogue-split");
+            const e = document.getElementById("empty-state");
+            return s && !s.classList.contains("hidden") ? s : e;
+          }
+        }
+      );
+    }
+
     function renderCenturyFilters() {
       const container = document.getElementById("century-filters");
       if (!container) return;
@@ -2888,12 +3055,12 @@
       }).join("");
 
       container.querySelectorAll("button[data-century]").forEach((btn) => {
-        btn.addEventListener("click", () => {
+        btn.addEventListener("click", (e) => {
           const next = btn.getAttribute("data-century") || "All";
           if (next === state.century) return;
           state.century = next;
           renderCenturyFilters();
-          renderPaintingsGrid(true);
+          renderCatalogueWithFade({ instant: e.detail === 0 });
         });
       });
     }
@@ -2915,8 +3082,7 @@
       });
     }
 
-    function renderCataloguePreview(painting, options = {}) {
-      const { animate = false } = options;
+    function renderCataloguePreview(painting) {
       const panel = document.getElementById("catalogue-preview-panel");
       if (!panel) return;
       if (!painting) {
@@ -2932,7 +3098,7 @@
           id="catalogue-preview-trigger"
           type="button"
           aria-label="Enter Showroom for ${painting.title} by ${painting.artist}"
-          class="catalogue-preview-btn w-full max-w-[520px] flex flex-col items-center text-center bg-transparent cursor-pointer ${animate ? "museum-soft-fade" : ""}"
+          class="catalogue-preview-btn w-full max-w-[520px] flex flex-col items-center text-center bg-transparent cursor-pointer"
         >
           <div class="w-full h-[380px] flex items-center justify-center">
             <img
@@ -2973,8 +3139,22 @@
         row.classList.toggle("is-active", isCurrent);
       });
 
+      const panel = document.getElementById("catalogue-preview-panel");
+      if (!panel) return;
+
       if (changed || !document.getElementById("catalogue-preview-trigger")) {
-        renderCataloguePreview(painting, { animate: animate && changed });
+        runFadeSwap(
+          "catalogue-preview",
+          panel,
+          () => {
+            renderCataloguePreview(painting);
+          },
+          {
+            instant: !animate || !changed,
+            fadeOutMs: FADE_TIMING.contentOut,
+            fadeInMs: FADE_TIMING.contentIn
+          }
+        );
       }
     }
 
@@ -3148,8 +3328,10 @@
       if (!painting) return;
 
       const paintingImg = document.getElementById("showroom-painting");
-      const fromGallery = state.view === "gallery";
+      const prevView = state.view;
+      const fromGallery = prevView === "gallery";
       state.view = "showroom";
+      updateNavStyles();
 
       const populateShowroom = () => {
         state.activePainting = painting;
@@ -3198,6 +3380,7 @@
         sourceImg: fromGallery ? sourceImg : null,
         targetImg: paintingImg,
         instant,
+        fromView: prevView,
         targetView: "showroom"
       });
     }
@@ -3311,49 +3494,29 @@
         }
       };
 
-      if (instant) {
+      updateDots();
+
+      if (instant || direction === 0) {
+        cancelFadeSlot("showroom-detail");
         runInstant([cutoutImg, dots], () => {
           applyCopyAndLoupe();
-          updateDots();
         });
         return;
       }
 
-      // Snap loupe transformOrigin cleanly before running the synchronized crossfade/slide
-      runInstant(cutoutImg, () => {
-        applyCopyAndLoupe();
-      });
-      updateDots();
-
-      if (direction !== 0) {
-        const reduced = prefersReducedMotion();
-        const slideX = reduced ? 0 : direction * 6;
-        const duration = reduced ? 160 : 200;
-        const easing = reduced ? "ease-out" : EASE_OUT_QUINT;
-
-        [eyebrow, copyBlock].forEach((el) => {
-          if (!el || typeof el.animate !== "function") return;
-          const keyframes = reduced
-            ? [{ opacity: 0 }, { opacity: 1 }]
-            : [
-                { opacity: 0, transform: `translate3d(${slideX}px, 0, 0)` },
-                { opacity: 1, transform: "translate3d(0, 0, 0)" }
-              ];
-          const anim = el.animate(keyframes, { duration, easing });
-          state.detailAnims.push(anim);
-        });
-
-        if (cutoutImg && typeof cutoutImg.animate === "function") {
-          const loupeFrames = reduced
-            ? [{ opacity: 0.2 }, { opacity: 1 }]
-            : [
-                { opacity: 0.25, transform: `translate3d(${slideX}px, 0, 0) scale(${detail.zoom * 0.96})` },
-                { opacity: 1, transform: `translate3d(0, 0, 0) scale(${detail.zoom})` }
-              ];
-          const anim = cutoutImg.animate(loupeFrames, { duration, easing });
-          state.detailAnims.push(anim);
+      runFadeSwap(
+        "showroom-detail",
+        [cutoutImg, eyebrow, copyBlock],
+        () => {
+          runInstant(cutoutImg, () => {
+            applyCopyAndLoupe();
+          });
+        },
+        {
+          fadeOutMs: FADE_TIMING.contentOut,
+          fadeInMs: FADE_TIMING.contentIn
         }
-      }
+      );
     }
 
     function setMagnifier(active, options = {}) {
@@ -4023,21 +4186,21 @@
         renderPaintingsGrid(true);
       });
 
-      clearBtn?.addEventListener("click", () => {
+      clearBtn?.addEventListener("click", (e) => {
         state.search = "";
         if (searchInput) searchInput.value = "";
         clearBtn.classList.add("hidden");
-        renderPaintingsGrid(true);
+        renderCatalogueWithFade({ instant: e.detail === 0 });
         searchInput?.focus();
       });
 
-      document.getElementById("reset-filters-btn")?.addEventListener("click", () => {
+      document.getElementById("reset-filters-btn")?.addEventListener("click", (e) => {
         state.search = "";
         state.century = "All";
         if (searchInput) searchInput.value = "";
         clearBtn?.classList.add("hidden");
         renderCenturyFilters();
-        renderPaintingsGrid(true);
+        renderCatalogueWithFade({ instant: e.detail === 0 });
       });
 
       // Detail prev / next
