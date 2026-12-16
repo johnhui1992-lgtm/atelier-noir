@@ -1459,7 +1459,7 @@
             type="button"
             class="pressable whitespace-nowrap text-xs sm:text-sm tracking-wide transition-colors cursor-pointer py-1 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded"
           >
-            About Us
+            About
           </button>
         </nav>
 
@@ -1589,70 +1589,141 @@
       </footer>
     </section>
 
-    <!-- ==================== ABOUT US VIEW ==================== -->
-    <section id="view-about" tabindex="-1" class="hidden view-panel spatial-wall min-h-[calc(100vh-4rem)]">
-      <div class="max-w-5xl mx-auto px-5 sm:px-9 py-10 sm:py-16">
-        <p class="text-xs uppercase tracking-[0.28em] text-[#a1a1a8] font-medium">About Us</p>
-        <h1 class="font-serif-display text-4xl sm:text-6xl text-[#f5f5f7] mt-4 leading-[1.08]">
-          A spatial dark room for quiet looking,<br class="hidden sm:inline" />
-          without a single pin in the way.
-        </h1>
-        <p class="text-base sm:text-lg text-[#a1a1a8] mt-6 max-w-2xl leading-relaxed">
-          Classical oil paintings were created for candlelight, shadow, and slow contemplation.
-          Most digital archives surround them with bright white chrome, floating pins, and crowded captions.
-          CHAMBER &amp; CANVAS places each canvas under a calm museum spotlight, pairing it with a floating spatial glass
-          loupe so pigment, chiaroscuro, and brushwork command the room.
-        </p>
+    <!-- ==================== ABOUT VIEW (MAGAZINE SPREAD) ==================== -->
+    <section id="view-about" tabindex="-1" class="hidden view-panel spatial-wall min-h-[calc(100vh-4rem)] flex flex-col justify-between">
+      <div>
+        <!-- Top Split Spread: Mission + Rotating Framed Painting Plate -->
+        <div class="max-w-7xl mx-auto px-5 sm:px-9 pt-10 sm:pt-14 pb-10 sm:pb-14">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div class="lg:col-span-7">
+              <p class="text-[11px] uppercase tracking-[0.26em] text-[#d4b26f] font-medium">
+                About Chamber &amp; Canvas
+              </p>
+              <h1 class="font-serif-display text-3xl sm:text-5xl lg:text-[54px] text-[#f5f5f7] mt-4 leading-[1.08]">
+                Beyond the velvet rope,<br class="hidden sm:inline" />
+                in your own quiet room.
+              </h1>
+              <p class="text-sm sm:text-[16px] text-[#b4b4bc] mt-6 max-w-xl leading-relaxed">
+                Great paintings were made for stillness, close looking, and unhurried time—yet museum crowds
+                and distance often keep us at arm's length.
+              </p>
+              <p class="text-sm sm:text-[16px] text-[#9a9aa2] mt-4 max-w-xl leading-relaxed">
+                Chamber &amp; Canvas brings high-resolution masterworks and classical music together in a
+                dark-room sanctuary, so you can study every brushstroke even when you cannot walk the museum
+                halls in person.
+              </p>
+            </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-12">
-          <article class="vision-glass rounded-[28px] p-7">
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#d4b26f]">01 · Dark Void</p>
-            <h2 class="font-serif-display text-2xl text-[#f5f5f7] mt-3">Overhead Museum Spotlight</h2>
-            <p class="text-sm text-[#a1a1a8] mt-3 leading-relaxed">
-              Our #040406 dark-room backdrop reduces glare and lets warm ochres, ultramarine lapis,
-              and carved antique gold breathe with true gallery depth.
-            </p>
-          </article>
-
-          <article class="vision-glass rounded-[28px] p-7">
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#d4b26f]">02 · Pin-Free Canvas</p>
-            <h2 class="font-serif-display text-2xl text-[#f5f5f7] mt-3">Unobstructed Masterworks</h2>
-            <p class="text-sm text-[#a1a1a8] mt-3 leading-relaxed">
-              Nothing is ever pinned on top of a painting. Move your cursor naturally across the canvas—or step
-              through chapters—to inspect hidden stories in the floating glass loupe.
-            </p>
-          </article>
-
-          <article class="vision-glass rounded-[28px] p-7">
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#d4b26f]">03 · Optical Focus</p>
-            <h2 class="font-serif-display text-2xl text-[#f5f5f7] mt-3">Circular Loupe Cutouts</h2>
-            <p class="text-sm text-[#a1a1a8] mt-3 leading-relaxed">
-              Every work is paired with a magnified circular optical lens revealing the stories hidden in mirrors,
-              pearls, gestures, and brushwork from the 15th through 19th centuries.
-            </p>
-          </article>
+            <div class="lg:col-span-5 flex flex-col items-center lg:items-end">
+              <button
+                id="about-plate-trigger"
+                type="button"
+                aria-label="Inspect featured painting in Showroom"
+                class="hero-artwork-trigger group flex flex-col items-center lg:items-end w-full max-w-[420px] bg-transparent cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4b26f]"
+              >
+                <div class="w-full h-[290px] sm:h-[360px] flex items-center justify-center lg:justify-end">
+                  <img
+                    id="about-plate-img"
+                    src=""
+                    alt=""
+                    class="hero-artwork-frame max-h-full max-w-full w-auto h-auto object-contain"
+                  />
+                </div>
+                <p id="about-plate-caption" class="mt-3.5 text-xs text-[#8e8e95] group-hover:text-[#d4b26f] transition-colors text-center lg:text-right font-serif-display italic"></p>
+              </button>
+            </div>
+          </div>
         </div>
 
-        <div class="vision-glass rounded-[32px] p-8 sm:p-10 mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-          <div>
-            <p class="text-[11px] uppercase tracking-[0.24em] text-[#a1a1a8]">Curatorial Note</p>
-            <h3 class="font-serif-display text-2xl sm:text-3xl text-[#f5f5f7] mt-2">
-              Eight defining oil paintings, curated for intimate study.
-            </h3>
-            <p class="text-sm text-[#a1a1a8] mt-2 max-w-xl leading-relaxed">
-              From Jan van Eyck's convex mirror in 1434 to Vincent van Gogh's turbulent cypress in 1889,
-              step into the Showroom to explore each canvas detail by detail.
-            </p>
+        <!-- Middle Hairline Band: 4-Column Showroom Pillars -->
+        <div class="border-y border-white/[0.08]">
+          <div class="max-w-7xl mx-auto px-5 sm:px-9">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 lg:divide-x divide-white/[0.08]">
+              <article class="py-7 sm:py-9 lg:pr-7">
+                <p class="font-serif-display text-lg text-[#d4b26f] tabular-nums">01</p>
+                <h2 class="text-[11px] uppercase tracking-[0.2em] text-[#f5f5f7] font-medium mt-3">
+                  Optical Loupe &amp; Notes
+                </h2>
+                <p class="text-xs sm:text-[13px] text-[#8e8e95] mt-2.5 leading-relaxed">
+                  Zero pins ever obstruct the canvas. Inspect hidden details through the circular optical loupe
+                  and hover zones, paired with concise notes verified against museum scholarship.
+                </p>
+              </article>
+
+              <article class="py-7 sm:py-9 sm:pl-6 lg:px-7">
+                <p class="font-serif-display text-lg text-[#d4b26f] tabular-nums">02</p>
+                <h2 class="text-[11px] uppercase tracking-[0.2em] text-[#f5f5f7] font-medium mt-3">
+                  Chamber Music
+                </h2>
+                <p class="text-xs sm:text-[13px] text-[#8e8e95] mt-2.5 leading-relaxed">
+                  Listen to Bach's Cello Suite—or paste your own YouTube links into a private playlist saved
+                  only in your browser. Audio plays seamlessly across Gallery, Showroom, and Full Screen.
+                </p>
+              </article>
+
+              <article class="py-7 sm:py-9 sm:border-t sm:border-white/[0.08] lg:border-t-0 lg:px-7">
+                <p class="font-serif-display text-lg text-[#d4b26f] tabular-nums">03</p>
+                <h2 class="text-[11px] uppercase tracking-[0.2em] text-[#f5f5f7] font-medium mt-3">
+                  4K Full Screen
+                </h2>
+                <p class="text-xs sm:text-[13px] text-[#8e8e95] mt-2.5 leading-relaxed">
+                  Step into an uncluttered full-screen view that fits the entire painting to your display, then
+                  zoom up to 5× with scroll or pinch to examine pigment, glaze, and craquelure.
+                </p>
+              </article>
+
+              <article class="py-7 sm:py-9 sm:pl-6 sm:border-t sm:border-white/[0.08] lg:border-t-0 lg:pl-7">
+                <p class="font-serif-display text-lg text-[#d4b26f] tabular-nums">04</p>
+                <h2 class="text-[11px] uppercase tracking-[0.2em] text-[#f5f5f7] font-medium mt-3">
+                  Frames &amp; Quiet Mode
+                </h2>
+                <p class="text-xs sm:text-[13px] text-[#8e8e95] mt-2.5 leading-relaxed">
+                  Switch between historical carved museum frames or hide the detail panel (<span class="text-[#c7c7cc]">D</span>)
+                  to let a single painting command the center of the room.
+                </p>
+              </article>
+            </div>
           </div>
-          <button
-            id="about-enter-gallery-btn"
-            type="button"
-            class="pressable shrink-0 px-6 py-3 rounded-full text-sm font-medium bg-[#f5f5f7] text-[#040406] hover:bg-white transition-colors cursor-pointer"
-          >
-            Explore the Gallery
-          </button>
+        </div>
+
+        <!-- Bottom Curator's Note + Ko-fi Placeholder + Enter Gallery -->
+        <div class="max-w-7xl mx-auto px-5 sm:px-9 py-9 sm:py-11 flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div class="max-w-xl">
+            <p class="font-serif-display italic text-sm sm:text-[15px] text-[#9a9aa2] leading-relaxed">
+              <span class="text-[#d4b26f] not-italic text-[11px] uppercase tracking-[0.2em] mr-2 font-sans">Curator's Note</span>
+              An independent, ad-free sanctuary curated for quiet looking and chamber music—built so anyone can
+              sit closely with the old masters from anywhere.
+            </p>
+            <p id="about-kofi-status" class="hidden text-xs text-[#d4b26f] mt-2" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button
+              id="about-kofi-btn"
+              type="button"
+              class="pressable inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-[0.08em] text-[#c7c7cc] hover:text-[#f5f5f7] border border-white/[0.14] hover:border-[#d4b26f]/55 transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#d4b26f]"
+            >
+              <span>Support on Ko-fi</span>
+            </button>
+            <button
+              id="about-enter-gallery-btn"
+              type="button"
+              class="editorial-btn-gold inline-flex items-center gap-2.5 px-6 py-2.5 text-xs sm:text-[13px] tracking-[0.08em] cursor-pointer"
+            >
+              <span>Enter the Gallery</span>
+              <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
+
+      <footer class="max-w-7xl mx-auto w-full px-5 sm:px-9 py-7 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#71717a]">
+        <span>CHAMBER &amp; CANVAS · Spatial Dark-Room Archive</span>
+        <span>Public Domain Works via Wikimedia Commons</span>
+      </footer>
     </section>
 
     <!-- ==================== SHOWROOM VIEW (SPATIAL VISIONOS) ==================== -->
@@ -2911,6 +2982,32 @@
       });
     }
 
+    const KOFI_URL = "";
+
+    function renderAboutPlate() {
+      if (!PAINTINGS.length) return;
+      const candidates = PAINTINGS.length > 1
+        ? PAINTINGS.filter((p) => p.id !== state.aboutPaintingId)
+        : PAINTINGS;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)] || PAINTINGS[0];
+      state.aboutPaintingId = pick.id;
+
+      const img = document.getElementById("about-plate-img");
+      const caption = document.getElementById("about-plate-caption");
+      const trigger = document.getElementById("about-plate-trigger");
+
+      if (img) {
+        img.src = pick.image;
+        img.alt = `${pick.title} by ${pick.artist}`;
+      }
+      if (caption) {
+        caption.textContent = `${pick.artist}, ${pick.title}, ${pick.year}`;
+      }
+      if (trigger) {
+        trigger.setAttribute("aria-label", `Enter Showroom for ${pick.title} by ${pick.artist}`);
+      }
+    }
+
     function navigateTo(viewName, options = {}) {
       const { instant = false, sourceImg = null, targetImg = null } = options;
 
@@ -2930,6 +3027,10 @@
       updateNavStyles();
 
       runViewTransition(() => {
+        if (viewName === "about") {
+          renderAboutPlate();
+          document.getElementById("about-kofi-status")?.classList.add("hidden");
+        }
         Object.entries(views).forEach(([key, el]) => {
           if (!el) return;
           el.classList.remove("view-fade-fallback");
@@ -4366,6 +4467,21 @@
       navBtns.gallery?.addEventListener("click", (e) => navigateTo("gallery", { instant: e.detail === 0 }));
       navBtns.about?.addEventListener("click", (e) => navigateTo("about", { instant: e.detail === 0 }));
       document.getElementById("about-enter-gallery-btn")?.addEventListener("click", (e) => navigateTo("gallery", { instant: e.detail === 0 }));
+      document.getElementById("about-plate-trigger")?.addEventListener("click", (e) => {
+        if (!state.aboutPaintingId) return;
+        openShowroom(state.aboutPaintingId, { instant: e.detail === 0 });
+      });
+      document.getElementById("about-kofi-btn")?.addEventListener("click", () => {
+        if (KOFI_URL) {
+          window.open(KOFI_URL, "_blank", "noopener,noreferrer");
+          return;
+        }
+        const statusEl = document.getElementById("about-kofi-status");
+        if (statusEl) {
+          statusEl.textContent = "Ko-fi patron page coming soon — thank you for your quiet support.";
+          statusEl.classList.remove("hidden");
+        }
+      });
 
       // Search
       const searchInput = document.getElementById("gallery-search");
