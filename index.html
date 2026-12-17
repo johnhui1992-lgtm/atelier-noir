@@ -470,7 +470,7 @@
     }
 
     @media (min-width: 1024px) {
-      #view-showroom.details-hidden .showroom-painting-img {
+      body:not(.fullscreen-painting-mode) #view-showroom.details-hidden .showroom-painting-img {
         max-height: min(66vh, 620px);
         max-width: min(84vw, 960px);
       }
@@ -604,7 +604,7 @@
       max-width: none;
       max-height: none;
       flex-shrink: 0;
-      object-fit: fill;
+      object-fit: contain;
       transform-origin: center center;
       will-change: transform;
     }
@@ -3592,8 +3592,21 @@
         const initialSrc = getBestPaintingSrc(painting);
 
         if (paintingImg) {
+          if (state.fullscreenActive) {
+            stopPanPhysics();
+            state.fillZoom = 1;
+            state.panX = 0;
+            state.panY = 0;
+            paintingImg.classList.remove("is-zoom-animating");
+            paintingImg.style.width = "";
+            paintingImg.style.height = "";
+            paintingImg.style.transform = "";
+          }
           paintingImg.src = initialSrc;
           paintingImg.alt = `${painting.title} by ${painting.artist}`;
+          if (state.fullscreenActive && paintingImg.complete && paintingImg.naturalWidth) {
+            fitFullscreenPainting();
+          }
         }
         if (cutoutImg) {
           cutoutImg.src = initialSrc;
